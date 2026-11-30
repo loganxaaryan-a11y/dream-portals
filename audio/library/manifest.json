@@ -22,5 +22,37 @@
   "tao_water": {
     "durationSec": 401.9,
     "voice": "nicole70_heart30"
+  },
+  "library_alexandria": {
+    "durationSec": 295.4,
+    "voice": "bm_george"
+  },
+  "edo_night_watch": {
+    "durationSec": 302.4,
+    "voice": "nicole70_heart30"
+  },
+  "calm_biases": {
+    "durationSec": 284.4,
+    "voice": "bm_george"
+  },
+  "deep_sea_trenches": {
+    "durationSec": 285.1,
+    "voice": "nicole70_heart30"
+  },
+  "secret_trees": {
+    "durationSec": 299.8,
+    "voice": "nicole70_heart30"
+  },
+  "orpheus_constellations": {
+    "durationSec": 242.1,
+    "voice": "bm_george"
+  },
+  "starlight_clockmaker": {
+    "durationSec": 323.4,
+    "voice": "nicole70_heart30"
+  },
+  "how_stars_are_born": {
+    "durationSec": 246.7,
+    "voice": "bm_george"
   }
 }

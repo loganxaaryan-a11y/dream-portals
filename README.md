@@ -20,8 +20,8 @@ Live site: <https://loganxaaryan-a11y.github.io/dream-portals/>
 
 Optional pre-flights: `+ 3m Body Unwind` (10 steps) and `+ 5m Mind Shuffle` (25 randomized cognitive shuffle prompts).
 
-### 2. Night Library (Kokoro-Voiced Bedtime Listening + Mix & Match)
-Calm, intellectually soothing bedtime episodes spanning **Philosophy**, **Sleepy History**, **Psychology & Mind**, **Cosmology**, and **Folklore Stories** — voiced with Kokoro-82M (`bm_george` & `70% af_nicole + 30% af_heart` blend) and pairable with **any of the 10 procedural soundscapes** (or voice only), complete with scrubbing, auto-resume, and 1-tap offline caching.
+### 2. Night Library (14 Kokoro-Voiced Bedtime Episodes + Mix & Match)
+Calm, intellectually soothing bedtime listens spanning **Philosophy**, **History**, **Psychology**, **Cosmology**, **Nature & Earth**, and **Stories & Myth** — voiced with Kokoro-82M (`bm_george` & `70% af_nicole + 30% af_heart` blend) and pairable with **any of the 10 procedural soundscapes** (or voice only), complete with scrubbing, auto-resume, and 1-tap offline caching.
 
 ### 3. Sleep Proof Log & Smart Pick
 100% local, private next-morning 1-tap check-in (*Fell asleep fast / Took a while / Still awake*) that tracks which portals work best for you and powers **Smart Pick for Tonight**.
