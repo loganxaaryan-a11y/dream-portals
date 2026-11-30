@@ -1,0 +1,26 @@
+{
+  "stoic_evening": {
+    "durationSec": 431.2,
+    "voice": "bm_george"
+  },
+  "silk_road_caravans": {
+    "durationSec": 382.5,
+    "voice": "bm_george"
+  },
+  "sleeping_brain": {
+    "durationSec": 432.2,
+    "voice": "nicole70_heart30"
+  },
+  "voyager_interstellar": {
+    "durationSec": 367.1,
+    "voice": "bm_george"
+  },
+  "bamboo_cutter": {
+    "durationSec": 457.1,
+    "voice": "nicole70_heart30"
+  },
+  "tao_water": {
+    "durationSec": 401.9,
+    "voice": "nicole70_heart30"
+  }
+}
