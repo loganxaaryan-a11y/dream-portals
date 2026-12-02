@@ -54,5 +54,29 @@
   "how_stars_are_born": {
     "durationSec": 246.7,
     "voice": "bm_george"
+  },
+  "nidra_deep_sleep": {
+    "durationSec": 571.6,
+    "voice": "bm_george"
+  },
+  "nidra_resilience": {
+    "durationSec": 447.9,
+    "voice": "bm_george"
+  },
+  "nidra_personal_restoration": {
+    "durationSec": 281.3,
+    "voice": "nicole70_heart30"
+  },
+  "savasana_winddown": {
+    "durationSec": 223.8,
+    "voice": "nicole70_heart30"
+  },
+  "meditation_body_scan": {
+    "durationSec": 248.2,
+    "voice": "bm_george"
+  },
+  "meditation_478_anxiety": {
+    "durationSec": 262.2,
+    "voice": "nicole70_heart30"
   }
 }

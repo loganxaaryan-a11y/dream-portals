@@ -1,11 +1,11 @@
 {
   "name": "Dream Portals",
   "short_name": "Dream Portals",
-  "description": "Ten OLED-black guided sleep journeys with procedural ambient soundscapes.",
+  "description": "Ad-free clinical Yoga Nidra, Savasana, deep meditation, Night Library listens, and 10 sleep soundscapes.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#070709",
+  "theme_color": "#070709",
   "icons": [
     {
       "src": "icon.svg",

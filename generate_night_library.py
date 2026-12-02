@@ -664,6 +664,357 @@ Let yourself drift weightlessly among those soft clouds of starlight tonight. [P
 Slow, ancient, peaceful, and held gently inside the quiet turning of the universe while you sleep. [PAUSE: 3.0]
 """,
     },
+    {
+        "id": "nidra_deep_sleep",
+        "title": "Yoga Nidra for Deep Sleep",
+        "category": "Yoga Nidra",
+        "voice": "bm_george",
+        "lang": "en-gb",
+        "speed": 0.81,
+        "script": """
+Welcome to Yoga Nidra for deep, restorative sleep. [PAUSE: 2.8]
+Take a quiet moment now to arrange your body so that you feel completely supported. [PAUSE: 2.4]
+Let the pillow cradle the weight of your head. [PAUSE: 2.2]
+Allow your legs to rest comfortably apart, your feet falling softly outward. [PAUSE: 2.4]
+Let your arms rest away from your sides, palms soft, fingers gently curled. [PAUSE: 2.8]
+Close your eyes, and know that for the next quiet stretch of time, there is nothing you need to solve, earn, or hold together. [PAUSE: 3.2]
+
+Take one slow, generous breath in through your nose. [PAUSE: 3.2]
+And as you breathe out, let your shoulders melt down into the mattress. [PAUSE: 3.4]
+One more slow inhale, feeling the ribcage widen gently. [PAUSE: 3.2]
+And a long, unhurried exhale, releasing the whole weight of the day. [PAUSE: 3.8]
+
+Now let your breath return to its own natural, effortless rhythm. [PAUSE: 2.8]
+Notice the steady points of contact beneath you. [PAUSE: 2.4]
+The back of your heels resting downward. [PAUSE: 2.2]
+The calves, the backs of your thighs, and the heavy warmth of your pelvis. [PAUSE: 2.8]
+Your shoulder blades, the backs of your hands, and the quiet weight of your skull. [PAUSE: 3.0]
+The surface beneath you is completely steady. [PAUSE: 2.2]
+You do not have to hold yourself up anymore. [PAUSE: 3.4]
+
+Before we move through the body, sense a quiet inner sanctuary inside you — a place of simple safety and ease. [PAUSE: 2.8]
+It might be a warm dimly lit room, a quiet forest clearing at dusk, or simply the feeling of being wrapped in a soft blanket. [PAUSE: 3.0]
+Know that you can return to this felt sense of safety at any moment. [PAUSE: 3.2]
+
+Now, if it feels natural, welcome a brief, heartfelt intention — your sankalpa — stated silently in the present tense. [PAUSE: 2.8]
+Something simple, such as: I am safe, I am whole, and I rest deeply. [PAUSE: 3.2]
+Repeat your quiet intention softly to yourself three times, without strain, as if placing a seed gently into warm dark soil. [PAUSE: 5.0]
+
+Now we begin the rotation of consciousness through the body. [PAUSE: 2.4]
+You do not need to move any muscle or try to relax. [PAUSE: 2.2]
+Simply let your awareness touch each place lightly, like moonlight brushing across still water. [PAUSE: 3.0]
+
+Bring your attention to your right hand. [PAUSE: 2.4]
+Sense the right thumb. [PAUSE: 2.0]
+Index finger. [PAUSE: 1.8]
+Middle finger. [PAUSE: 1.8]
+Ring finger. [PAUSE: 1.8]
+Little finger. [PAUSE: 2.0]
+The palm of the right hand, and the back of the right hand. [PAUSE: 2.4]
+Right wrist, forearm, elbow, and upper arm. [PAUSE: 2.6]
+The right shoulder, heavy and quiet. [PAUSE: 2.4]
+Right side of the chest, right ribs, right waist, and right hip. [PAUSE: 2.8]
+Right thigh, knee, shin, and calf. [PAUSE: 2.6]
+Right ankle, heel, sole of the foot, and all five toes together. [PAUSE: 3.0]
+Feel the entire right side of your body resting heavily and quietly. [PAUSE: 3.6]
+
+Now bring your awareness gently to your left hand. [PAUSE: 2.4]
+Sense the left thumb. [PAUSE: 2.0]
+Index finger. [PAUSE: 1.8]
+Middle finger. [PAUSE: 1.8]
+Ring finger. [PAUSE: 1.8]
+Little finger. [PAUSE: 2.0]
+The palm of the left hand, and the back of the left hand. [PAUSE: 2.4]
+Left wrist, forearm, elbow, and upper arm. [PAUSE: 2.6]
+The left shoulder, soft and unburdened. [PAUSE: 2.4]
+Left side of the chest, left ribs, left waist, and left hip. [PAUSE: 2.8]
+Left thigh, knee, shin, and calf. [PAUSE: 2.6]
+Left ankle, heel, sole of the foot, and all five toes together. [PAUSE: 3.0]
+Feel the entire left side of your body resting heavily and quietly. [PAUSE: 3.6]
+
+Now sense the back of the body as a single warm wave. [PAUSE: 2.4]
+Heels, calves, hamstrings, lower back, mid-back, shoulder blades, back of the neck, and the back of the head. [PAUSE: 3.2]
+Now sense the front of the body. [PAUSE: 2.2]
+Crown of the head, forehead wide and smooth, eyebrows softening apart. [PAUSE: 2.8]
+Both eyes resting quietly back in their sockets. [PAUSE: 2.6]
+Cheeks, nose, lips, and the jaw gently unhinged, tongue resting softly on the floor of the mouth. [PAUSE: 3.2]
+Throat, collarbones, heart center, and the soft rise and fall of the belly. [PAUSE: 3.2]
+Now feel the whole body — the entire body at once — resting in quiet stillness. [PAUSE: 4.2]
+
+Let your awareness rest gently on the natural tide of your breath. [PAUSE: 2.8]
+Do not change it. Simply notice the belly rising on the inhale, and softening down on the exhale. [PAUSE: 3.2]
+Count your breaths backward silently from nine down to one. [PAUSE: 2.6]
+Inhale rising, exhale softening — nine. [PAUSE: 3.6]
+Inhale rising, exhale softening — eight. [PAUSE: 3.8]
+Inhale rising, exhale softening — seven. [PAUSE: 4.0]
+If you lose count, smile inwardly — it simply means sleep is already welcoming you. [PAUSE: 4.5]
+
+Now invite the sensation of gentle heaviness throughout the body. [PAUSE: 2.8]
+As if your limbs were made of warm stone, sinking comfortably down into the earth. [PAUSE: 3.6]
+Now sense the quiet opposite — a soft, effortless weightlessness. [PAUSE: 2.8]
+As if your body were floating gently on warm dark water beneath a still night sky. [PAUSE: 3.6]
+Rest in the spacious stillness where both heaviness and lightness dissolve together. [PAUSE: 4.0]
+
+Silently remember your heartfelt intention one last time. [PAUSE: 2.8]
+I am safe. I am whole. I rest deeply. [PAUSE: 3.8]
+
+There is no need to return or wake from this practice. [PAUSE: 2.8]
+Let my voice grow softer and drift away into the background sound. [PAUSE: 3.2]
+Let every remaining thought loosen like mist over a quiet lake. [PAUSE: 3.4]
+Rest deeply. Sleep well. Goodnight. [PAUSE: 4.5]
+""",
+    },
+    {
+        "id": "nidra_resilience",
+        "title": "Yoga Nidra for Resilience & Integration",
+        "category": "Yoga Nidra",
+        "voice": "bm_george",
+        "lang": "en-gb",
+        "speed": 0.82,
+        "script": """
+Welcome to Yoga Nidra for resilience and nervous-system integration. [PAUSE: 2.6]
+Find a comfortable position lying on your back, or seated with full support behind your head and spine. [PAUSE: 2.6]
+Resilience is not the absence of stress or difficulty. [PAUSE: 2.2]
+It is the quiet capacity of your nervous system to come home to steadiness, again and again. [PAUSE: 3.0]
+
+Let your eyes close softly, or rest your gaze downward. [PAUSE: 2.4]
+Notice the sounds in the room around you, simply arriving and passing without needing any story. [PAUSE: 2.8]
+Now shift your attention inward to the solid ground beneath your body. [PAUSE: 2.6]
+Feel gravity holding every bone, every joint, and every tired muscle. [PAUSE: 3.0]
+
+Take a slow, unforced inhale through the nose. [PAUSE: 3.0]
+And exhale slightly longer, letting the jaw unclench and the shoulders drop half an inch lower. [PAUSE: 3.4]
+Again — breathing in calm steadiness. [PAUSE: 3.0]
+Breathing out anything your body no longer needs to carry into this hour. [PAUSE: 3.6]
+
+Now call to mind a quiet inner resource — a felt sense of grounding and safety. [PAUSE: 2.6]
+It may be a memory of a peaceful place in nature, the warmth of sunlight on your skin, or the quiet presence of someone who cares for you. [PAUSE: 3.0]
+Notice where in your body that feeling of ease lives — perhaps a warmth in the chest, or a softening across the belly. [PAUSE: 3.4]
+Let that inner sanctuary anchor you throughout our practice. [PAUSE: 3.0]
+
+Now welcome a brief intention for your resilience and integration. [PAUSE: 2.6]
+Perhaps: I meet what arises with steadiness and clarity. [PAUSE: 3.0]
+Or simply: My nervous system restores itself effortlessly. [PAUSE: 3.2]
+Hold that intention lightly, without force, for a few quiet breaths. [PAUSE: 4.2]
+
+Now let awareness travel steadily through the body, integrating each region with quiet presence. [PAUSE: 2.6]
+Begin at the mouth — noticing the jaw, tongue, gums, and cheeks softening. [PAUSE: 2.6]
+Notice both ears, the temples, the bridge of the nose, and the space behind the eyes. [PAUSE: 2.8]
+Feel the forehead widen and smooth out. [PAUSE: 2.6]
+Sense the back of the head resting heavily on its support. [PAUSE: 2.8]
+
+Move awareness down the throat and into the right shoulder. [PAUSE: 2.4]
+Right upper arm, elbow, forearm, wrist, and palm of the right hand. [PAUSE: 2.8]
+All five fingers of the right hand glowing softly with quiet sensation. [PAUSE: 2.8]
+Now shift across the collarbones to the left shoulder. [PAUSE: 2.4]
+Left upper arm, elbow, forearm, wrist, and palm of the left hand. [PAUSE: 2.8]
+All five fingers of the left hand resting open and warm. [PAUSE: 2.8]
+
+Bring awareness into the center of the chest, the upper back, and the steady rhythm of the heart. [PAUSE: 3.0]
+Sense the ribs expanding gently to the sides, the solar plexus softening, and the lower belly rising and falling. [PAUSE: 3.0]
+Sense the pelvis, heavy and grounded. [PAUSE: 2.6]
+Right hip, thigh, knee, calf, ankle, and the entire right foot. [PAUSE: 2.8]
+Left hip, thigh, knee, calf, ankle, and the entire left foot. [PAUSE: 2.8]
+Now feel the whole body — head to toes, front to back, left and right — resting as one unified, breathing whole. [PAUSE: 4.0]
+
+Now notice your breath moving effortlessly through the nostrils. [PAUSE: 2.6]
+Cool air entering on the inhale, warm air releasing on the exhale. [PAUSE: 3.0]
+Notice the tiny, peaceful pause at the bottom of each out-breath — a still point where nothing is demanded of you. [PAUSE: 4.2]
+
+Now invite the felt sense of warmth throughout the body — gentle, steady, restorative warmth, as if resting near evening embers. [PAUSE: 3.6]
+Now invite the quiet opposite — a clean, refreshing coolness, like clear mountain air across your brow. [PAUSE: 3.6]
+Notice how your awareness is wide enough to hold both warmth and coolness, tension and ease, effort and rest, without being overwhelmed by either. [PAUSE: 3.8]
+
+Let your mind picture a tall, deep-rooted tree standing calmly in a twilight meadow. [PAUSE: 2.8]
+A breeze passes through its upper leaves, moving them gently, while its trunk stays steady and its roots drink deeply from the cool dark earth below. [PAUSE: 3.6]
+Weather passes through the sky, yet the sky itself remains clear, open, and undamaged. [PAUSE: 3.8]
+
+Silently welcome your intention once more, feeling it settle deeply into your cells. [PAUSE: 3.2]
+If you are listening at night, allow yourself to drift smoothly from this integrated stillness straight into deep sleep. [PAUSE: 3.2]
+If you are resting during the day, take your time — deepen one gentle breath, wiggle your fingers and toes softly, and carry this quiet resilience with you into the hours ahead. [PAUSE: 4.2]
+""",
+    },
+    {
+        "id": "nidra_personal_restoration",
+        "title": "Personal Restoration & Nervous System Reset (NSDR)",
+        "category": "Yoga Nidra",
+        "voice": "nicole70_heart30",
+        "lang": "en-us",
+        "speed": 0.83,
+        "script": """
+Welcome to Personal Restoration — a quiet non-sleep deep rest reset for mind and body. [PAUSE: 2.6]
+Whether your day has been loud, demanding, or mentally crowded, give yourself permission to step completely off the clock for these next quiet minutes. [PAUSE: 2.8]
+
+Settle back comfortably and allow your eyelids to close. [PAUSE: 2.4]
+Take a gentle double inhale through your nose — one full breath, followed by a tiny extra sip of air at the top. [PAUSE: 3.0]
+And now sigh out slowly through softened lips, letting all muscular holding dissolve. [PAUSE: 3.6]
+Once more — a calm double inhale through the nose. [PAUSE: 2.8]
+And a long, quiet exhale, letting the chest soften downward. [PAUSE: 3.6]
+
+Feel the full weight of your body giving itself over to gravity. [PAUSE: 2.6]
+Unclench the hinges of your jaw. [PAUSE: 2.4]
+Let the tongue drop gently away from the roof of your mouth. [PAUSE: 2.6]
+Soften the small muscles around the corners of your eyes. [PAUSE: 2.8]
+Let your shoulders widen and sink back away from your ears. [PAUSE: 3.0]
+
+Now let your attention sweep smoothly through the body like warm sunlight moving across a quiet floor. [PAUSE: 2.6]
+Notice the crown of the head and the scalp relaxing. [PAUSE: 2.4]
+The brow, eyelids, cheeks, and throat softening. [PAUSE: 2.6]
+Notice both shoulders, heavy and warm. [PAUSE: 2.6]
+Both upper arms, elbows, forearms, wrists, and palms resting completely still. [PAUSE: 3.0]
+Notice the heart space and lungs moving easily without your effort. [PAUSE: 2.8]
+Notice the abdomen softening, releasing any hidden knot of urgency. [PAUSE: 3.0]
+Notice the lower back, hips, thighs, knees, calves, and the soles of both feet. [PAUSE: 3.2]
+
+Feel the quiet hum of aliveness inside the stillness of your whole body. [PAUSE: 3.6]
+Notice that even when you do absolutely nothing, your body knows exactly how to repair, recalibrate, and restore its own energy. [PAUSE: 3.4]
+
+Rest your attention on five slow, effortless exhales. [PAUSE: 2.4]
+Let each out-breath carry you a little deeper into quiet restoration. [PAUSE: 3.8]
+Five. [PAUSE: 3.8]
+Four. [PAUSE: 3.8]
+Three. [PAUSE: 3.8]
+Two. [PAUSE: 4.0]
+One. [PAUSE: 4.5]
+
+Stay nestled in this clear, unhurried quiet for a few timeless moments. [PAUSE: 4.5]
+Nothing to chase. Nothing to fix. Simply restoring from the inside out. [PAUSE: 4.2]
+
+When you are ready, you may either stay here and drift smoothly into sleep, or begin to invite one deeper breath into the lungs — feeling refreshed, clear-headed, and quietly restored. [PAUSE: 4.0]
+""",
+    },
+    {
+        "id": "savasana_winddown",
+        "title": "Savasana — Post-Yoga Grounding & Release",
+        "category": "Meditation",
+        "voice": "nicole70_heart30",
+        "lang": "en-us",
+        "speed": 0.82,
+        "script": """
+Come into Savasana — resting flat on your back, letting your whole practice settle into stillness. [PAUSE: 2.8]
+Allow your feet to open naturally toward the edges of the mat or mattress. [PAUSE: 2.4]
+Turn your palms gently upward so the chest and collarbones remain open and unhurried. [PAUSE: 2.8]
+Tuck your chin just a fraction of an inch so the back of your neck stays long and soft. [PAUSE: 2.8]
+
+Take one deep, spacious breath in, feeling the echo of movement across your body. [PAUSE: 3.2]
+And as you exhale, surrender every last trace of effort. [PAUSE: 3.6]
+In yoga, Savasana is not an afterthought. [PAUSE: 2.2]
+It is where the body absorbs the quiet wisdom of everything you just practiced. [PAUSE: 3.0]
+
+Notice the heels resting heavily against the floor. [PAUSE: 2.6]
+Let the ankles soften and the calves melt downward. [PAUSE: 2.6]
+Let the backs of the knees open and the thighs grow warm and heavy. [PAUSE: 2.8]
+Feel the pelvis settle like a wide bowl resting on solid earth. [PAUSE: 3.0]
+Allow the lower belly to soften completely — no holding, no shaping the breath. [PAUSE: 3.2]
+
+Feel the shoulder blades spread gently across the ground. [PAUSE: 2.8]
+Let the upper arms, elbows, and wrists sink down with zero resistance. [PAUSE: 2.8]
+Notice the subtle warmth or tingling in the palms of your hands and the tips of your fingers. [PAUSE: 3.2]
+Soften the throat, soften the jaw, and let the eyes grow quiet and dark behind closed lids. [PAUSE: 3.4]
+
+Now let go of controlling the breath altogether. [PAUSE: 2.8]
+Allow yourself to be breathed — effortlessly, quietly, like gentle waves brushing a dark shore. [PAUSE: 4.0]
+Every inhale arrives on its own. [PAUSE: 3.2]
+Every exhale leaves on its own. [PAUSE: 3.8]
+
+Rest here in open, spacious stillness. [PAUSE: 4.5]
+Nothing left to stretch, nothing left to balance, nothing left to prove. [PAUSE: 4.0]
+Only the quiet earth beneath you, the soft air around you, and the deep calm settling through every cell. [PAUSE: 4.5]
+Rest as long as you wish. [PAUSE: 4.5]
+""",
+    },
+    {
+        "id": "meditation_body_scan",
+        "title": "Classic Deep Body Scan Meditation",
+        "category": "Meditation",
+        "voice": "bm_george",
+        "lang": "en-gb",
+        "speed": 0.83,
+        "script": """
+Settle into stillness for a classic, grounded body scan meditation. [PAUSE: 2.6]
+Whether you are lying down for sleep or sitting quietly at the end of the evening, let your posture feel dignified yet completely at ease. [PAUSE: 2.8]
+Allow your eyes to close, and bring a warm, curious attention to the simple fact of being inside your body right now. [PAUSE: 3.0]
+
+Start by noticing the breath moving gently in and out of the body. [PAUSE: 2.8]
+No need to breathe deeply or force calm. [PAUSE: 2.2]
+Simply notice each inhale arriving, and each exhale letting go. [PAUSE: 3.2]
+
+Now guide your attention all the way up to the crown of your head. [PAUSE: 2.6]
+Notice any sensation there — warmth, coolness, lightness, or simply quiet space. [PAUSE: 2.8]
+Let awareness drift down across your forehead, smoothing away the day's concentration. [PAUSE: 2.8]
+Feel the eyelids resting gently together, the muscles around the eyes loosening. [PAUSE: 2.8]
+Soften the cheeks, the nostrils, and the jaw, allowing a tiny space between your upper and lower teeth. [PAUSE: 3.2]
+
+Let your attention glide down the neck and across the tops of both shoulders. [PAUSE: 2.8]
+So much of our unspoken tension gathers right here. [PAUSE: 2.4]
+With your next exhale, invite the shoulders to drop and soften without force. [PAUSE: 3.4]
+
+Notice both arms at once — upper arms, elbows, forearms, wrists, and hands. [PAUSE: 3.0]
+Feel the warmth resting inside your palms. [PAUSE: 2.8]
+
+Now bring warm awareness into the chest and upper back. [PAUSE: 2.6]
+Feel the gentle rise and fall of the ribcage, sheltering the steady beat of your heart. [PAUSE: 3.2]
+Let attention travel downward into the abdomen and lower back. [PAUSE: 2.8]
+Allow the belly to be completely soft, rising easily as breath enters and settling quietly as breath leaves. [PAUSE: 3.4]
+
+Now sense the hips and pelvis resting heavily against your support. [PAUSE: 2.8]
+Move smoothly down through both thighs, noticing the weight of the muscles letting go. [PAUSE: 2.8]
+Notice both knees, shins, and calves softening downward. [PAUSE: 2.8]
+Finally, bring attention to both ankles, heels, arches, and all ten toes. [PAUSE: 3.2]
+
+Now widen your awareness to hold the entire body at once — from the soles of your feet to the crown of your head. [PAUSE: 3.6]
+Breathing quietly, resting steadily, completely anchored in the present moment. [PAUSE: 4.0]
+If thoughts drift by, let them pass like distant traffic outside a quiet window, and gently return to the steady feel of the body breathing. [PAUSE: 4.2]
+Rest peacefully. [PAUSE: 4.5]
+""",
+    },
+    {
+        "id": "meditation_478_anxiety",
+        "title": "4-7-8 Breath & Quiet Mind Meditation",
+        "category": "Meditation",
+        "voice": "nicole70_heart30",
+        "lang": "en-us",
+        "speed": 0.83,
+        "script": """
+Welcome to 4-7-8 Breath and Open Awareness — a calm reset for a busy, racing mind. [PAUSE: 2.6]
+When thoughts feel fast and loud at night, arguing with them only wakes the brain up further. [PAUSE: 2.4]
+Instead, we gently signal safety directly through the breath, letting your nervous system shift gears on its own. [PAUSE: 3.0]
+
+Let your shoulders drop and your eyes close softly. [PAUSE: 2.4]
+We will move through four unhurried rounds of 4-7-8 breathing together — inhaling gently for four, resting softly for seven, and exhaling slowly for eight. [PAUSE: 2.8]
+If any count ever feels too long, simply shorten it so your breath stays smooth and effortless. [PAUSE: 2.6]
+
+Let's begin by exhaling completely through softly parted lips. [PAUSE: 3.0]
+
+Round one. Inhale quietly through your nose — two, three, four. [PAUSE: 1.4]
+Hold gently — two, three, four, five, six, seven. [PAUSE: 1.4]
+Exhale slowly and smoothly — two, three, four, five, six, seven, eight. [PAUSE: 2.4]
+
+Round two. Inhale softly — two, three, four. [PAUSE: 1.4]
+Rest gently at the top — two, three, four, five, six, seven. [PAUSE: 1.4]
+Exhale long and unhurried — two, three, four, five, six, seven, eight. [PAUSE: 2.6]
+
+Round three. Inhale calmly — two, three, four. [PAUSE: 1.4]
+Hold softly without tension — two, three, four, five, six, seven. [PAUSE: 1.4]
+Exhale completely, shoulders melting — two, three, four, five, six, seven, eight. [PAUSE: 2.8]
+
+Final round. Inhale smoothly — two, three, four. [PAUSE: 1.4]
+Rest in the stillness — two, three, four, five, six, seven. [PAUSE: 1.4]
+And release a long, soft exhale — two, three, four, five, six, seven, eight. [PAUSE: 3.4]
+
+Now release all counting and let your breath settle into its own quiet rhythm. [PAUSE: 3.0]
+Notice how much slower the room already feels. [PAUSE: 2.8]
+
+For these remaining quiet minutes, rest in simple open awareness. [PAUSE: 2.6]
+Imagine your mind is a wide night sky above a calm valley. [PAUSE: 2.8]
+Whenever a thought, memory, or tomorrow's plan floats into view, you do not need to push it away or climb aboard it. [PAUSE: 2.8]
+Simply notice it — ah, a thought — and let it drift slowly across the wide sky like a soft evening cloud. [PAUSE: 3.6]
+
+Every sound, every breath, every passing thought comes and goes on its own. [PAUSE: 3.2]
+And underneath all of it, your awareness remains calm, spacious, and unbothered. [PAUSE: 3.8]
+Let yourself sink into that quiet sky now, safe and unhurried, as sleep gathers softly around you. [PAUSE: 4.5]
+""",
+    },
 ]
 
 

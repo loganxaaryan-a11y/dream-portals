@@ -271,6 +271,17 @@ export class DreamAudioEngine {
     }
   }
 
+  setVoiceSpeed(rate) {
+    const clamped = Math.max(0.75, Math.min(1.15, Number(rate) || 1));
+    this.voiceSpeed = clamped;
+    if (this.episodeEl) {
+      try {
+        this.episodeEl.preservesPitch = true;
+        this.episodeEl.playbackRate = clamped;
+      } catch {}
+    }
+  }
+
   setOutputMode(mode) {
     this.outputMode = mode === 'speaker' ? 'speaker' : 'headphones';
     this._applyOutputMode();
@@ -300,7 +311,7 @@ export class DreamAudioEngine {
     }
   }
 
-  // --- Sleep Timer ---
+  // --- Sleep Timer (Staggered Voice-First Fade) ---
   setSleepTimer(minutes) {
     this.sleepTimerMinutes = Math.max(0, Number(minutes) || 0);
     this.sleepFadeTriggered = false;
@@ -335,9 +346,10 @@ export class DreamAudioEngine {
       this.sleepRemainingMs = Math.max(0, this.sleepRemainingMs - delta);
       this.onTimerTick(this.sleepRemainingMs);
 
-      if (!this.sleepFadeTriggered && this.sleepRemainingMs <= 20000) {
+      // Staggered fade: start 45s before timer ends — voice fades gently first (10s), ambience dissolves smoothly over full 45s
+      if (!this.sleepFadeTriggered && this.sleepRemainingMs <= 45000) {
         this.sleepFadeTriggered = true;
-        this._triggerSleepTimerFade(token, Math.max(2, this.sleepRemainingMs / 1000));
+        this._triggerSleepTimerFade(token, Math.max(4, this.sleepRemainingMs / 1000));
       }
       if (this.sleepRemainingMs <= 0) {
         clearInterval(this.sleepIntervalId);
@@ -350,9 +362,9 @@ export class DreamAudioEngine {
   _triggerSleepTimerFade(token, fadeSeconds) {
     if (!this.audioCtx || token !== this.sessionToken) return;
     const now = this.audioCtx.currentTime;
-    this.onStatus('Sleep timer fading to silence...');
+    this.onStatus('Voice softening first · ambience fading to silence...');
+    if (this.voiceBusGain) rampParam(this.voiceBusGain.gain, 0.0001, Math.min(fadeSeconds * 0.35, 10), now);
     if (this.masterGain) rampParam(this.masterGain.gain, 0.0001, fadeSeconds, now);
-    if (this.voiceBusGain) rampParam(this.voiceBusGain.gain, 0.0001, Math.min(fadeSeconds, 8), now);
   }
 
   // --- Keepalive & Media Session ---
@@ -397,6 +409,8 @@ export class DreamAudioEngine {
       navigator.mediaSession.setActionHandler('play', () => this.resume());
       navigator.mediaSession.setActionHandler('pause', () => this.pause());
       navigator.mediaSession.setActionHandler('stop', () => this.stop('Journey ended'));
+      navigator.mediaSession.setActionHandler('seekbackward', () => this.seekEpisodeBy(-15));
+      navigator.mediaSession.setActionHandler('seekforward', () => this.seekEpisodeBy(15));
     } catch {}
   }
 
@@ -1993,6 +2007,8 @@ export class DreamAudioEngine {
     el.preload = 'auto';
     el.setAttribute('playsinline', '');
     el.crossOrigin = 'anonymous';
+    el.preservesPitch = true;
+    el.playbackRate = this.voiceSpeed || 1;
     this.episodeEl = el;
 
     const srcNode = this.audioCtx.createMediaElementSource(el);

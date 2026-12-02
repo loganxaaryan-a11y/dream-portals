@@ -1,6 +1,7 @@
-// Main UI controller for Dream Portals v2:
-// Portals, Night Library (Mix & Match), Sleep Proof Insights, Immersive Canvas Animations,
-// Headphone/Speaker mix, Favorites, and Offline PWA caching.
+// Main UI controller for Dream Portals v3:
+// Clinical Yoga Nidra, Savasana, Deep Meditation & Night Library (Mix & Match),
+// Sound Portals, Sleep Proof Insights, Voice Pace, Auto-Rewind, OLED Auto-Dim,
+// Offline PWA caching, and Dream Portals+ Stripe-ready Membership.
 
 import { PORTALS, PORTAL_BY_ID } from './portals.js';
 import {
@@ -22,13 +23,34 @@ import {
   getFavorites,
   toggleFavorite,
 } from './sleep-log.js';
+import {
+  PLANS,
+  getMembership,
+  isPro,
+  isPortalLocked,
+  isEpisodeLocked,
+  startFreeTrial,
+  redeemPassCode,
+  getCheckoutUrl,
+  checkUrlUnlock,
+} from './membership.js';
 import { DreamAudioEngine } from './audio-engine.js';
 import { NightVisualEngine } from './visuals.js';
+
+const AUDIO_CACHE_NAME = 'dream-portals-audio-v3';
+const DEFAULT_PLUS_CONTEXT =
+  'Unlock the full studio Yoga Nidra, Savasana, deep meditation, and Night Library collection — mixed live with any soundscape, completely ad-free.';
+
+const PLAY_ICON_SVG =
+  '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+const LOCK_ICON_SVG =
+  '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
 const $ = (sel) => document.querySelector(sel);
 
 // Navigation & main sections
 const tabBtns = document.querySelectorAll('.tab-btn');
+const moodBtns = document.querySelectorAll('.mood-card[data-mood]');
 const views = {
   portals: $('#view-portals'),
   library: $('#view-library'),
@@ -49,6 +71,19 @@ const timerBadge = $('#timer-badge');
 const destinationEl = $('#destination');
 const pillUnwind = $('#pill-unwind');
 const pillShuffle = $('#pill-shuffle');
+
+// Membership modal & trigger
+const plusTrigger = $('#plus-trigger');
+const plusTriggerLabel = $('#plus-trigger-label');
+const plusModal = $('#plus-modal');
+const plusClose = $('#plus-close');
+const plusContext = $('#plus-context');
+const planGrid = $('#plan-grid');
+const plusCta = $('#plus-cta');
+const plusReassure = $('#plus-reassure');
+const redeemForm = $('#redeem-form');
+const redeemInput = $('#redeem-input');
+const redeemMsg = $('#redeem-msg');
 
 // Bedside modal & controls
 const night = $('#night');
@@ -72,6 +107,7 @@ const epElapsed = $('#ep-elapsed');
 const epDuration = $('#ep-duration');
 const seekBackBtn = $('#seek-back');
 const seekFwdBtn = $('#seek-fwd');
+const paceBtns = document.querySelectorAll('.pace-btn[data-speed]');
 const sessionSoundscapeSelect = $('#sessionSoundscape');
 
 const voiceMixInput = $('#voiceMix');
@@ -86,9 +122,11 @@ const endBtn = $('#end');
 
 let revealTimer = null;
 let wakeLock = null;
-let lastStatus = 'Ready for departure';
-let activeTab = 'portals';
+let lastStatus = 'Ready for rest';
+let activeTab = 'library';
 let selectedCategory = 'All';
+let selectedPlanId = 'annual';
+let voiceSpeed = 1;
 let libraryManifest = {};
 let isScrubbing = false;
 let cachedAudioUrls = new Set();
@@ -151,16 +189,17 @@ function syncVisualsAndWakeLock() {
   syncWakeLock(active && immersive);
 
   if (active && immersive && document.visibilityState === 'visible') {
-    const portalId = engine.activeSoundscapeId && engine.activeSoundscapeId !== 'none'
-      ? engine.activeSoundscapeId
-      : engine.activePortalId || 'moon_bus';
+    const portalId =
+      engine.activeSoundscapeId && engine.activeSoundscapeId !== 'none'
+        ? engine.activeSoundscapeId
+        : engine.activePortalId || 'moon_bus';
     const accent =
       engine.sessionKind === 'episode' && engine.activeEpisodeId
         ? EPISODE_BY_ID[engine.activeEpisodeId]?.accent
         : PORTAL_BY_ID[portalId]?.accent;
     visuals.configure({
       sceneId: portalId,
-      accent: accent || '#7aa2f7',
+      accent: accent || '#dec08a',
       animate: motionInput.checked,
       breathMode: breathModeSelect.value,
     });
@@ -233,7 +272,109 @@ const engine = new DreamAudioEngine({
   },
 });
 
-// --- Tabs ---
+// --- Dream Portals+ Membership UI ---
+function updateMembershipBadge() {
+  const m = getMembership();
+  if (m.tier === 'pro') {
+    plusTrigger.classList.add('is-pro');
+    plusTriggerLabel.textContent = 'Plus Active';
+  } else if (m.tier === 'trial') {
+    plusTrigger.classList.add('is-pro');
+    plusTriggerLabel.textContent = `Trial · ${m.daysLeft}d left`;
+  } else {
+    plusTrigger.classList.remove('is-pro');
+    plusTriggerLabel.textContent = 'Portals+';
+  }
+}
+
+function renderPlanCards() {
+  const frag = document.createDocumentFragment();
+  for (const plan of PLANS) {
+    const selected = plan.id === selectedPlanId;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `plan-card${selected ? ' selected' : ''}`;
+    card.setAttribute('role', 'radio');
+    card.setAttribute('aria-checked', selected ? 'true' : 'false');
+
+    const left = document.createElement('span');
+    const nameRow = document.createElement('span');
+    nameRow.className = 'plan-name-row';
+
+    const nameEl = document.createElement('span');
+    nameEl.className = 'plan-name';
+    nameEl.textContent = plan.name;
+    nameRow.appendChild(nameEl);
+
+    if (plan.badge) {
+      const badgeEl = document.createElement('span');
+      badgeEl.className = 'plan-badge';
+      badgeEl.textContent = plan.badge;
+      nameRow.appendChild(badgeEl);
+    }
+
+    const subEl = document.createElement('span');
+    subEl.className = 'plan-sub';
+    subEl.textContent = plan.sub;
+    left.append(nameRow, subEl);
+
+    const right = document.createElement('span');
+    right.className = 'plan-price-wrap';
+    const priceEl = document.createElement('span');
+    priceEl.className = 'plan-price';
+    priceEl.textContent = plan.price;
+    const cadenceEl = document.createElement('span');
+    cadenceEl.className = 'plan-cadence';
+    cadenceEl.textContent = plan.cadence;
+    right.append(priceEl, cadenceEl);
+
+    card.append(left, right);
+    card.addEventListener('click', () => {
+      selectedPlanId = plan.id;
+      renderPlanCards();
+    });
+    frag.appendChild(card);
+  }
+  planGrid.replaceChildren(frag);
+
+  const m = getMembership();
+  const activePlan = PLANS.find((p) => p.id === selectedPlanId) || PLANS[0];
+  const checkoutUrl = getCheckoutUrl(activePlan.id);
+
+  if (m.tier === 'pro') {
+    plusCta.textContent = 'Dream Portals+ Active — Continue';
+    plusReassure.textContent = 'Thank you for supporting ad-free rest.';
+  } else if (checkoutUrl) {
+    plusCta.textContent = activePlan.cta;
+    plusReassure.textContent = 'Apple Pay, Google Pay & cards via Stripe · Cancel anytime';
+  } else if (m.tier === 'trial') {
+    plusCta.textContent = `Continue 7-Day Trial (${m.daysLeft}d remaining)`;
+    plusReassure.textContent = 'All 20 guided sessions & 10 portals are unlocked during your preview.';
+  } else {
+    plusCta.textContent =
+      activePlan.id === 'annual' ? 'Start 7-Day Free Trial' : `${activePlan.cta} · Free 7-Day Preview`;
+    plusReassure.textContent = 'Instant 7-day full access · Ready for Apple Pay & Stripe checkout';
+  }
+}
+
+function openPlusModal(contextText = DEFAULT_PLUS_CONTEXT) {
+  plusContext.textContent = contextText;
+  redeemMsg.textContent = '';
+  redeemMsg.className = 'redeem-msg';
+  renderPlanCards();
+  if (!plusModal.open) plusModal.showModal();
+}
+
+function refreshMembershipViews(statusMessage) {
+  updateMembershipBadge();
+  renderPlanCards();
+  renderSmartPick();
+  renderPortalCards();
+  renderLibraryCards();
+  if (statusMessage) setStatus(statusMessage);
+}
+
+// --- Tabs & Mood Quick-Start ---
 function switchTab(tabId) {
   activeTab = tabId;
   tabBtns.forEach((btn) => {
@@ -253,6 +394,27 @@ tabBtns.forEach((btn) => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
 });
 
+moodBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const mood = btn.dataset.mood;
+    if (mood === 'portals') {
+      switchTab('portals');
+      views.portals.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    switchTab('library');
+    if (mood === 'nidra') selectedCategory = 'Yoga Nidra';
+    else if (mood === 'calm') selectedCategory = 'Meditation';
+    else if (mood === 'stories') selectedCategory = 'History';
+    else selectedCategory = 'All';
+
+    renderCategories();
+    renderLibraryCards();
+    views.library.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
 // --- Check-In Banner ---
 function renderCheckIn() {
   const pending = getPendingCheckIn();
@@ -263,7 +425,7 @@ function renderCheckIn() {
   }
 
   checkinCard.hidden = false;
-  checkinCard.innerHTML = '';
+  checkinCard.replaceChildren();
 
   const head = document.createElement('div');
   head.className = 'checkin-head';
@@ -298,7 +460,7 @@ function renderCheckIn() {
   ].forEach(([rating, label]) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'pill';
+    btn.className = 'btn-secondary';
     btn.textContent = label;
     btn.addEventListener('click', () => {
       rateSession(pending.id, rating);
@@ -315,6 +477,7 @@ function renderCheckIn() {
 // --- Smart Pick ---
 function renderSmartPick() {
   const { portal, reason } = getSmartPick();
+  const locked = isPortalLocked(portal.id);
   smartPickSlot.replaceChildren();
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -326,7 +489,7 @@ function renderSmartPick() {
       <span class="smart-pick-title">${portal.emoji} ${portal.title}</span>
       <span class="smart-pick-reason">${reason}</span>
     </span>
-    <span class="smart-pick-go">Drift</span>
+    <span class="smart-pick-go">${locked ? `${LOCK_ICON_SVG} Unlock` : `${PLAY_ICON_SVG} Drift`}</span>
   `;
   btn.addEventListener('click', () => startPortal(portal.id));
   smartPickSlot.appendChild(btn);
@@ -335,15 +498,20 @@ function renderSmartPick() {
 // --- Portal Cards (with Favorites pinned to top) ---
 function renderPortalCards() {
   const favs = getFavorites();
+  const pro = isPro();
   const sorted = [...PORTALS].sort((a, b) => {
     const af = favs.has(`portal:${a.id}`) ? 1 : 0;
     const bf = favs.has(`portal:${b.id}`) ? 1 : 0;
-    return bf - af;
+    if (bf !== af) return bf - af;
+    const al = isPortalLocked(a.id) ? 1 : 0;
+    const bl = isPortalLocked(b.id) ? 1 : 0;
+    return al - bl;
   });
 
   const frag = document.createDocumentFragment();
   for (const portal of sorted) {
     const isFav = favs.has(`portal:${portal.id}`);
+    const locked = isPortalLocked(portal.id);
     const row = document.createElement('div');
     row.className = 'portal-row';
     if (engine.isPlaying && engine.sessionKind === 'portal' && engine.activePortalId === portal.id) {
@@ -361,21 +529,38 @@ function renderPortalCards() {
     const info = document.createElement('span');
     info.className = 'portal-info';
 
+    const headLine = document.createElement('span');
+    headLine.className = 'portal-head-line';
+
     const title = document.createElement('span');
     title.className = 'portal-title';
     title.textContent = `${portal.emoji} ${portal.title}`;
+    headLine.appendChild(title);
+
+    if (!pro) {
+      const tier = document.createElement('span');
+      tier.className = `tier-tag ${locked ? 'is-plus' : 'is-free'}`;
+      tier.textContent = locked ? 'Plus' : 'Free';
+      headLine.appendChild(tier);
+    }
 
     const sub = document.createElement('span');
     sub.className = 'portal-sub';
     sub.textContent = portal.subtitle;
 
-    info.append(title, sub);
+    info.append(headLine, sub);
 
-    const dot = document.createElement('span');
-    dot.className = 'status-dot';
-    dot.setAttribute('aria-hidden', 'true');
+    const indicator = document.createElement('span');
+    if (locked) {
+      indicator.style.color = 'var(--accent)';
+      indicator.style.display = 'inline-flex';
+      indicator.innerHTML = LOCK_ICON_SVG;
+    } else {
+      indicator.className = 'status-dot';
+      indicator.setAttribute('aria-hidden', 'true');
+    }
 
-    btn.append(info, dot);
+    btn.append(info, indicator);
     btn.addEventListener('click', () => startPortal(portal.id));
 
     const favBtn = document.createElement('button');
@@ -399,7 +584,7 @@ function renderPortalCards() {
 // --- Night Library Controls & Cards ---
 function populateSoundscapeSelects() {
   const baseOptions = [
-    { value: 'default', label: 'Matched to episode (Recommended)' },
+    { value: 'default', label: 'Matched to session' },
     { value: 'none', label: 'Voice only (quiet room)' },
     ...PORTALS.map((p) => ({ value: p.id, label: `${p.emoji} ${p.title}` })),
   ];
@@ -442,7 +627,7 @@ async function refreshCachedAudioSet() {
   cachedAudioUrls = new Set();
   if (!('caches' in window)) return;
   try {
-    const cache = await caches.open('dream-portals-audio-v2');
+    const cache = await caches.open(AUDIO_CACHE_NAME);
     const keys = await cache.keys();
     for (const req of keys) {
       cachedAudioUrls.add(new URL(req.url).pathname);
@@ -451,6 +636,12 @@ async function refreshCachedAudioSet() {
 }
 
 async function saveEpisodeOffline(episode, btn) {
+  if (!isPro()) {
+    openPlusModal(
+      'Save any Yoga Nidra, meditation, or Night Library episode for true Airplane Mode offline playback with Dream Portals+.'
+    );
+    return;
+  }
   if (!('caches' in window)) {
     setStatus('Offline storage not supported in this browser');
     return;
@@ -458,7 +649,7 @@ async function saveEpisodeOffline(episode, btn) {
   btn.disabled = true;
   btn.textContent = 'Saving...';
   try {
-    const cache = await caches.open('dream-portals-audio-v2');
+    const cache = await caches.open(AUDIO_CACHE_NAME);
     const res = await fetch(episode.audioPath);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     await cache.put(episode.audioPath, res);
@@ -473,6 +664,7 @@ async function saveEpisodeOffline(episode, btn) {
 
 function renderLibraryCards() {
   const favs = getFavorites();
+  const pro = isPro();
   const progressMap = getAllEpisodeProgress();
   const filtered = EPISODES.filter(
     (e) => selectedCategory === 'All' || e.category === selectedCategory
@@ -485,6 +677,7 @@ function renderLibraryCards() {
   const frag = document.createDocumentFragment();
   for (const ep of filtered) {
     const isFav = favs.has(`episode:${ep.id}`);
+    const locked = isEpisodeLocked(ep.id);
     const prog = progressMap[ep.id];
     const manifestEntry = libraryManifest[ep.id];
     const durLabel = manifestEntry?.durationSec
@@ -498,19 +691,43 @@ function renderLibraryCards() {
       card.classList.add('playing');
     }
     card.dataset.episode = ep.id;
+    card.dataset.category = ep.category;
     card.style.setProperty('--portal-accent', ep.accent);
 
     const top = document.createElement('div');
     top.className = 'episode-top';
 
     const copy = document.createElement('div');
-    const badges = document.createElement('div');
-    badges.className = 'episode-badges';
-    badges.innerHTML = `
-      <span class="badge">${ep.emoji} ${ep.category}</span>
-      <span class="badge badge-muted">${durLabel}</span>
-      <span class="badge badge-muted">${ep.voiceLabel}</span>
-    `;
+    copy.className = 'episode-copy';
+
+    const metaLine = document.createElement('div');
+    metaLine.className = 'episode-meta-line';
+
+    const catTag = document.createElement('span');
+    catTag.className = 'cat-tag';
+    catTag.textContent = ep.category;
+    metaLine.appendChild(catTag);
+
+    const sep1 = document.createElement('span');
+    sep1.setAttribute('aria-hidden', 'true');
+    sep1.textContent = '·';
+    const durEl = document.createElement('span');
+    durEl.textContent = durLabel;
+
+    const sep2 = document.createElement('span');
+    sep2.setAttribute('aria-hidden', 'true');
+    sep2.textContent = '·';
+    const voiceEl = document.createElement('span');
+    voiceEl.textContent = ep.voiceLabel;
+
+    metaLine.append(sep1, durEl, sep2, voiceEl);
+
+    if (!pro) {
+      const tier = document.createElement('span');
+      tier.className = `tier-tag ${locked ? 'is-plus' : 'is-free'}`;
+      tier.textContent = locked ? 'Plus' : 'Free';
+      metaLine.appendChild(tier);
+    }
 
     const title = document.createElement('h2');
     title.className = 'episode-title';
@@ -520,12 +737,13 @@ function renderLibraryCards() {
     desc.className = 'episode-desc';
     desc.textContent = ep.subtitle;
 
-    copy.append(badges, title, desc);
+    copy.append(metaLine, title, desc);
 
     const favBtn = document.createElement('button');
     favBtn.type = 'button';
     favBtn.className = `fav-btn${isFav ? ' is-fav' : ''}`;
     favBtn.setAttribute('aria-label', `${isFav ? 'Remove' : 'Add'} ${ep.title} favorite`);
+    favBtn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
     favBtn.textContent = isFav ? '★' : '☆';
     favBtn.addEventListener('click', () => {
       toggleFavorite(`episode:${ep.id}`);
@@ -550,19 +768,31 @@ function renderLibraryCards() {
 
     const playBtn = document.createElement('button');
     playBtn.type = 'button';
-    playBtn.className = 'episode-play-btn';
+    playBtn.className = `episode-play-btn${locked ? ' is-locked' : ''}`;
     playBtn.id = `ep-play-${ep.id}`;
-    playBtn.textContent = prog ? `Resume · ${formatClock(prog.currentTime)}` : 'Listen tonight';
+    if (locked) {
+      playBtn.innerHTML = `${LOCK_ICON_SVG}<span>Unlock with Plus</span>`;
+    } else if (prog) {
+      playBtn.innerHTML = `${PLAY_ICON_SVG}<span>Resume · ${formatClock(prog.currentTime)}</span>`;
+    } else {
+      const label =
+        ep.category === 'Yoga Nidra' || ep.category === 'Meditation' ? 'Begin session' : 'Listen tonight';
+      playBtn.innerHTML = `${PLAY_ICON_SVG}<span>${label}</span>`;
+    }
     playBtn.addEventListener('click', () => startEpisode(ep.id));
 
     const offBtn = document.createElement('button');
     offBtn.type = 'button';
     offBtn.className = `offline-btn${isCached ? ' cached' : ''}`;
-    offBtn.textContent = isCached ? 'Saved offline ✓' : 'Save offline';
-    if (!isCached) {
+    if (!pro) {
+      offBtn.textContent = 'Offline · Plus';
       offBtn.addEventListener('click', () => saveEpisodeOffline(ep, offBtn));
-    } else {
+    } else if (isCached) {
+      offBtn.textContent = 'Saved offline ✓';
       offBtn.disabled = true;
+    } else {
+      offBtn.textContent = 'Save offline';
+      offBtn.addEventListener('click', () => saveEpisodeOffline(ep, offBtn));
     }
 
     footer.append(playBtn, offBtn);
@@ -582,7 +812,7 @@ function renderSleepInsights() {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
     empty.innerHTML =
-      'No sleep sessions logged yet.<br>Start any Portal or Night Library episode tonight — next time you open the app, you can tap a 1-second sleep rating to discover what helps you fall asleep fastest.';
+      'No sleep sessions logged yet.<br>Start any Yoga Nidra, Night Library session, or Sound Portal tonight — next time you open the app, you can tap a 1-second sleep rating to discover what helps you fall asleep fastest.';
     sleepInsightsRoot.appendChild(empty);
     return;
   }
@@ -686,12 +916,20 @@ sessionModeSelect.innerHTML = modeSelect.innerHTML;
 sessionOutputSelect.innerHTML = outputSelect.innerHTML;
 sessionTimerSelect.innerHTML = sleepTimerSelect.innerHTML;
 
+function syncVoicePaceButtons() {
+  paceBtns.forEach((btn) => {
+    const active = Math.abs(Number(btn.dataset.speed) - voiceSpeed) < 0.01;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
 function loadPreferences() {
   try {
     const display = JSON.parse(localStorage.getItem('dream-display') || '{}');
     modeSelect.value = display.mode === 'immersive' ? 'immersive' : 'sleep';
     brightnessInput.value = String(Number(display.brightness) || 55);
-    motionInput.checked = display.motion !== false; // default gentle animation ON when in Immersive
+    motionInput.checked = display.motion !== false;
     breathModeSelect.value = ['off', '4-6', '4-7-8'].includes(display.breathMode) ? display.breathMode : 'off';
   } catch {}
 
@@ -701,13 +939,16 @@ function loadPreferences() {
     const bed = Number.isFinite(audio.bedMix) ? audio.bedMix : 100;
     const timer = Number.isFinite(audio.sleepTimer) ? audio.sleepTimer : 0;
     const out = audio.outputMode === 'speaker' ? 'speaker' : 'headphones';
+    const speed = [0.85, 0.92, 1].includes(Number(audio.voiceSpeed)) ? Number(audio.voiceSpeed) : 1;
     voiceMixInput.value = String(Math.max(0, Math.min(150, voice)));
     bedMixInput.value = String(Math.max(0, Math.min(150, bed)));
     sleepTimerSelect.value = String(timer);
     sessionTimerSelect.value = String(timer);
     outputSelect.value = out;
     sessionOutputSelect.value = out;
+    voiceSpeed = speed;
   } catch {}
+  syncVoicePaceButtons();
 }
 
 function applyDisplay() {
@@ -744,6 +985,7 @@ function applyAudioPrefs(updateTimer = false) {
   engine.setVoiceMix(voicePct / 100);
   engine.setBedMix(bedPct / 100);
   engine.setOutputMode(outputMode);
+  engine.setVoiceSpeed(voiceSpeed);
   if (updateTimer && engine.isPlaying) {
     engine.setSleepTimer(timerMins);
   }
@@ -756,6 +998,7 @@ function applyAudioPrefs(updateTimer = false) {
         bedMix: bedPct,
         sleepTimer: timerMins,
         outputMode,
+        voiceSpeed,
       })
     );
   } catch {}
@@ -781,7 +1024,7 @@ function showControls() {
 
 function openNight({ title, accent, isEpisode = false, soundscapeId = 'moon_bus' }) {
   destinationEl.textContent = title;
-  night.style.setProperty('--glow', accent || '#7aa2f7');
+  night.style.setProperty('--glow', accent || '#dec08a');
   episodeControls.hidden = !isEpisode;
   if (isEpisode) {
     sessionSoundscapeSelect.value = soundscapeId || 'none';
@@ -789,7 +1032,7 @@ function openNight({ title, accent, isEpisode = false, soundscapeId = 'moon_bus'
   controls.hidden = false;
   if (!night.open) night.showModal();
   syncVisualsAndWakeLock();
-  scheduleHide(4000);
+  scheduleHide(4500);
 }
 
 function startPortal(portalId) {
@@ -799,6 +1042,13 @@ function startPortal(portalId) {
   }
   const portal = PORTAL_BY_ID[portalId];
   if (!portal) return;
+
+  if (isPortalLocked(portal.id)) {
+    openPlusModal(
+      `Unlock "${portal.title}" and all 10 bespoke sleep soundscapes with independent voice & ambience mixing.`
+    );
+    return;
+  }
 
   const preflights = {
     unwind: pillUnwind.classList.contains('active'),
@@ -828,10 +1078,28 @@ function startEpisode(episodeId) {
   const ep = EPISODE_BY_ID[episodeId];
   if (!ep) return;
 
+  if (isEpisodeLocked(ep.id)) {
+    openPlusModal(
+      `Unlock "${ep.title}" and all 20 ad-free Yoga Nidra, Savasana, deep meditation, and Night Library sessions.`
+    );
+    return;
+  }
+
   const chosen = librarySoundscapeSelect.value;
   const soundscapeId = chosen === 'default' ? ep.defaultSoundscape : chosen;
   const savedProg = getEpisodeProgress(ep.id);
   const timerMins = Number(sleepTimerSelect.value) || 0;
+
+  // Bedside Auto-Rewind: pull back 2m on long resumes so you never lose the thread
+  let startAt = savedProg?.currentTime || 0;
+  let resumeNote = '';
+  if (startAt > 150) {
+    startAt = Math.max(0, startAt - 120);
+    resumeNote = 'Resuming 2m back so you never lose the thread';
+  } else if (startAt > 20) {
+    startAt = Math.max(0, startAt - 15);
+    resumeNote = 'Resuming 15s back for a gentle re-entry';
+  }
 
   recordSession({
     kind: 'episode',
@@ -841,21 +1109,24 @@ function startEpisode(episodeId) {
     timerMinutes: timerMins,
   });
 
-  epElapsed.textContent = formatClock(savedProg?.currentTime || 0);
+  epElapsed.textContent = formatClock(startAt);
   epDuration.textContent = formatClock(savedProg?.duration || libraryManifest[ep.id]?.durationSec || ep.approxMin * 60);
-  episodeScrubber.value = String(savedProg?.currentTime || 0);
+  episodeScrubber.value = String(Math.floor(startAt));
 
   engine.startEpisode(ep.id, soundscapeId, {
-    startAt: savedProg?.currentTime || 0,
+    startAt,
     sleepTimerMinutes: timerMins,
   });
+  engine.setVoiceSpeed(voiceSpeed);
 
   openNight({
-    title: `${ep.emoji} ${ep.title}`,
+    title: ep.title,
     accent: ep.accent,
     isEpisode: true,
     soundscapeId,
   });
+
+  if (resumeNote) setStatus(resumeNote);
 }
 
 // --- Event Wiring ---
@@ -881,6 +1152,14 @@ sessionTimerSelect.addEventListener('change', () => {
   applyAudioPrefs(true);
 });
 
+paceBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    voiceSpeed = Number(btn.dataset.speed) || 1;
+    syncVoicePaceButtons();
+    applyAudioPrefs(false);
+  });
+});
+
 sessionSoundscapeSelect.addEventListener('change', () => {
   const nextBed = sessionSoundscapeSelect.value;
   engine.switchSoundscape(nextBed);
@@ -902,7 +1181,7 @@ seekFwdBtn.addEventListener('click', () => engine.seekEpisodeBy(15));
 
 veil.addEventListener('click', showControls);
 hideBtn.addEventListener('click', hideControls);
-endBtn.addEventListener('click', () => engine.stop('Journey ended'));
+endBtn.addEventListener('click', () => engine.stop('Session ended'));
 pauseBtn.addEventListener('click', () => {
   engine.togglePause();
   if (engine.isPaused) clearTimeout(revealTimer);
@@ -926,12 +1205,55 @@ night.addEventListener('keydown', (event) => {
   }
 });
 
+// Dream Portals+ modal events
+plusTrigger.addEventListener('click', () => openPlusModal());
+plusClose.addEventListener('click', () => plusModal.close());
+plusModal.addEventListener('click', (event) => {
+  if (event.target === plusModal) plusModal.close();
+});
+
+plusCta.addEventListener('click', () => {
+  const m = getMembership();
+  if (m.tier === 'pro') {
+    plusModal.close();
+    return;
+  }
+  const checkoutUrl = getCheckoutUrl(selectedPlanId);
+  if (checkoutUrl) {
+    window.location.href = checkoutUrl;
+    return;
+  }
+  if (m.tier === 'trial') {
+    plusModal.close();
+    return;
+  }
+  startFreeTrial();
+  plusModal.close();
+  refreshMembershipViews('7-day Dream Portals+ trial active — all 20 sessions & 10 portals unlocked.');
+});
+
+redeemForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const result = redeemPassCode(redeemInput.value);
+  redeemMsg.textContent = result.message;
+  redeemMsg.className = `redeem-msg ${result.ok ? 'ok' : 'err'}`;
+  if (result.ok) {
+    redeemInput.value = '';
+    refreshMembershipViews('Dream Portals+ unlocked — welcome to uninterrupted rest.');
+    setTimeout(() => {
+      if (plusModal.open) plusModal.close();
+    }, 650);
+  }
+});
+
 // --- Register Offline Service Worker ---
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
 // --- Boot ---
+const unlockedViaUrl = checkUrlUnlock();
+updateMembershipBadge();
 populateSoundscapeSelects();
 renderCategories();
 renderSmartPick();
@@ -942,6 +1264,10 @@ bindTogglePill(pillShuffle);
 loadPreferences();
 applyDisplay();
 applyAudioPrefs(false);
+switchTab('library');
+if (unlockedViaUrl) {
+  setStatus('Welcome to Dream Portals+ — full library unlocked.');
+}
 
 Promise.all([loadLibraryManifest(), refreshCachedAudioSet()]).then(([manifest]) => {
   libraryManifest = manifest || {};

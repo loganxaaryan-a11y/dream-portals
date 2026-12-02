@@ -3,39 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Dream Portals — Guided Sleep Journeys & Night Library</title>
+  <title>Dream Portals — Yoga Nidra, Deep Sleep &amp; Night Library</title>
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dream Portals — Guided Sleep Journeys & Night Library" />
-  <meta property="og:description" content="Ten atmospheric ambient sleep journeys plus a Kokoro-voiced Night Library of philosophy, history, psychology, cosmology, and bedtime stories." />
+  <meta property="og:title" content="Dream Portals — Yoga Nidra, Deep Sleep &amp; Night Library" />
+  <meta property="og:description" content="Clinical Yoga Nidra, Savasana, deep meditation, atmospheric sleep soundscapes, and a Kokoro-voiced Night Library of philosophy, history, and bedtime stories. 100% ad-free." />
   <meta property="og:url" content="https://loganxaaryan-a11y.github.io/dream-portals/" />
   <meta property="og:image" content="https://loganxaaryan-a11y.github.io/dream-portals/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dream Portals — Guided Sleep Journeys & Night Library" />
-  <meta name="twitter:description" content="Ten atmospheric ambient sleep journeys plus a Kokoro-voiced Night Library of philosophy, history, psychology, cosmology, and bedtime stories." />
+  <meta name="twitter:title" content="Dream Portals — Yoga Nidra, Deep Sleep &amp; Night Library" />
+  <meta name="twitter:description" content="Clinical Yoga Nidra, Savasana, deep meditation, atmospheric sleep soundscapes, and a Kokoro-voiced Night Library. 100% ad-free." />
   <meta name="twitter:image" content="https://loganxaaryan-a11y.github.io/dream-portals/og-image.jpg" />
-  <meta name="description" content="Ten atmospheric ambient sleep journeys plus a Kokoro-voiced Night Library of philosophy, history, psychology, cosmology, and bedtime stories." />
-  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Clinical Yoga Nidra, Savasana, deep meditation, atmospheric sleep soundscapes, and a Kokoro-voiced Night Library of philosophy, history, and bedtime stories. 100% ad-free." />
+  <meta name="theme-color" content="#070709" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="canonical" href="https://loganxaaryan-a11y.github.io/dream-portals/" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="ambient-wash" aria-hidden="true"></div>
+
   <div class="app-shell">
-    <header class="header">
-      <h1>Dream Portals</h1>
-      <p>Tap a destination and close your eyes</p>
+    <!-- Top Masthead -->
+    <header class="masthead">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </span>
+        <div>
+          <h1>Dream Portals</h1>
+          <p class="tagline">Ad-free Yoga Nidra, guided rest &amp; nocturnal worlds</p>
+        </div>
+      </div>
+
+      <button type="button" class="plus-trigger" id="plus-trigger" aria-label="Open Dream Portals Plus membership">
+        <span class="plus-dot" aria-hidden="true"></span>
+        <span id="plus-trigger-label">Portals+</span>
+      </button>
     </header>
+
+    <!-- 1-Tap Mood Start Strip -->
+    <section class="mood-strip" aria-label="Quick start by mood">
+      <button type="button" class="mood-card" data-mood="nidra">
+        <span class="mood-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+        </span>
+        <span class="mood-copy">
+          <span class="mood-title">Yoga Nidra</span>
+          <span class="mood-sub">Sleep &amp; NSDR</span>
+        </span>
+      </button>
+
+      <button type="button" class="mood-card" data-mood="calm">
+        <span class="mood-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
+          </svg>
+        </span>
+        <span class="mood-copy">
+          <span class="mood-title">Quiet Mind</span>
+          <span class="mood-sub">Savasana &amp; breath</span>
+        </span>
+      </button>
+
+      <button type="button" class="mood-card" data-mood="stories">
+        <span class="mood-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+        </span>
+        <span class="mood-copy">
+          <span class="mood-title">Night Library</span>
+          <span class="mood-sub">History &amp; essays</span>
+        </span>
+      </button>
+
+      <button type="button" class="mood-card" data-mood="portals">
+        <span class="mood-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+          </svg>
+        </span>
+        <span class="mood-copy">
+          <span class="mood-title">Soundscapes</span>
+          <span class="mood-sub">10 sleep worlds</span>
+        </span>
+      </button>
+    </section>
 
     <!-- Primary View Switcher -->
     <nav class="tab-bar" role="tablist" aria-label="App sections">
-      <button type="button" class="tab-btn active" role="tab" id="tab-portals" aria-selected="true" aria-controls="view-portals" data-tab="portals">Portals</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-library" aria-selected="false" aria-controls="view-library" data-tab="library">Night Library</button>
+      <button type="button" class="tab-btn active" role="tab" id="tab-library" aria-selected="true" aria-controls="view-library" data-tab="library">Guided &amp; Library</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-portals" aria-selected="false" aria-controls="view-portals" data-tab="portals">Sound Portals</button>
       <button type="button" class="tab-btn" role="tab" id="tab-sleep" aria-selected="false" aria-controls="view-sleep" data-tab="sleep">Sleep Log</button>
     </nav>
 
@@ -44,26 +118,26 @@
 
     <!-- Quick Bedtime Setup Bar -->
     <div class="setup-bar" id="setup-bar">
-      <label class="display-choice" for="displayMode">
-        Display
+      <label class="setup-chip" for="displayMode">
+        <span class="setup-lbl">Display</span>
         <select id="displayMode">
-          <option value="sleep">Sleep · OLED black</option>
-          <option value="immersive">Immersive · animations</option>
+          <option value="sleep">OLED Black</option>
+          <option value="immersive">Immersive</option>
         </select>
       </label>
 
-      <label class="display-choice" for="outputMode">
-        Mix
+      <label class="setup-chip" for="outputMode">
+        <span class="setup-lbl">Audio</span>
         <select id="outputMode">
           <option value="headphones">Headphones</option>
-          <option value="speaker">Nightstand speaker</option>
+          <option value="speaker">Speaker</option>
         </select>
       </label>
 
-      <label class="display-choice" for="sleepTimer">
-        Timer
+      <label class="setup-chip" for="sleepTimer">
+        <span class="setup-lbl">Timer</span>
         <select id="sleepTimer">
-          <option value="0">End of journey</option>
+          <option value="0">End of track</option>
           <option value="15">15 min</option>
           <option value="30">30 min</option>
           <option value="45">45 min</option>
@@ -72,29 +146,42 @@
       </label>
     </div>
 
-    <!-- TAB 1: Dream Portals -->
-    <section id="view-portals" role="tabpanel" aria-labelledby="tab-portals">
+    <!-- TAB 1: Guided Rest, Yoga Nidra & Night Library -->
+    <section id="view-library" role="tabpanel" aria-labelledby="tab-library">
+      <div class="library-controls">
+        <div class="category-bar" id="category-bar" role="group" aria-label="Filter topics"></div>
+        <label class="mix-select-row" for="librarySoundscape">
+          <span class="mix-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            Ambient bed
+          </span>
+          <select id="librarySoundscape"></select>
+        </label>
+      </div>
+
+      <div class="library-grid" id="library-grid" aria-label="Guided rest and Night Library episodes"></div>
+    </section>
+
+    <!-- TAB 2: Sound Portals -->
+    <section id="view-portals" role="tabpanel" aria-labelledby="tab-portals" hidden>
       <div id="smart-pick-slot"></div>
 
       <div class="toggles" role="group" aria-label="Optional pre-flight exercises">
-        <button type="button" class="pill" id="pill-unwind" aria-pressed="false">+ 3m Body Unwind</button>
-        <button type="button" class="pill" id="pill-shuffle" aria-pressed="false">+ 5m Mind Shuffle</button>
+        <button type="button" class="toggle-btn" id="pill-unwind" aria-pressed="false">
+          <span class="toggle-dot" aria-hidden="true"></span>
+          <span>+ 3m Body Unwind</span>
+        </button>
+        <button type="button" class="toggle-btn" id="pill-shuffle" aria-pressed="false">
+          <span class="toggle-dot" aria-hidden="true"></span>
+          <span>+ 5m Mind Shuffle</span>
+        </button>
       </div>
 
       <main class="portal-grid" id="portal-grid" aria-label="Sleep journeys"></main>
-    </section>
-
-    <!-- TAB 2: Night Library (Storyteller & Intelligent Listening) -->
-    <section id="view-library" role="tabpanel" aria-labelledby="tab-library" hidden>
-      <div class="library-controls">
-        <label class="mix-select-row" for="librarySoundscape">
-          <span>Pair with ambient soundscape</span>
-          <select id="librarySoundscape"></select>
-        </label>
-        <div class="category-bar" id="category-bar" role="group" aria-label="Filter topics"></div>
-      </div>
-
-      <div class="library-grid" id="library-grid" aria-label="Night Library episodes"></div>
     </section>
 
     <!-- TAB 3: Sleep Log & Insights -->
@@ -102,8 +189,14 @@
       <div id="sleep-insights-root"></div>
     </section>
 
-    <div id="stage-readout" role="status" aria-live="polite">Ready for departure</div>
-    <footer class="quiet-footer">10 portals • 14 Night Library listens • Offline-ready</footer>
+    <div id="stage-readout" role="status" aria-live="polite">Ready for rest</div>
+    <footer class="quiet-footer">
+      <span>20 Guided &amp; Night Library sessions</span>
+      <span aria-hidden="true">·</span>
+      <span>10 Sound Portals</span>
+      <span aria-hidden="true">·</span>
+      <span>100% Ad-Free &amp; Offline-Ready</span>
+    </footer>
   </div>
 
   <!-- Fullscreen Sleep / Immersive Playback Modal -->
@@ -121,16 +214,24 @@
         <span id="timer-badge" class="timer-badge" hidden></span>
       </div>
 
-      <!-- Episode Scrubber & Live Mix-and-Match Soundscape (Night Library only) -->
+      <!-- Episode Scrubber, Voice Pace & Live Mix-and-Match Soundscape -->
       <div id="episode-controls" class="episode-controls" hidden>
         <div class="scrubber-row">
-          <button type="button" class="mini-btn" id="seek-back" aria-label="Rewind 15 seconds">-15s</button>
+          <button type="button" class="transport-btn" id="seek-back" aria-label="Rewind 15 seconds">−15s</button>
           <input id="episode-scrubber" type="range" min="0" max="100" value="0" aria-label="Episode progress" />
-          <button type="button" class="mini-btn" id="seek-fwd" aria-label="Forward 15 seconds">+15s</button>
+          <button type="button" class="transport-btn" id="seek-fwd" aria-label="Forward 15 seconds">+15s</button>
         </div>
         <div class="time-row">
           <span id="ep-elapsed">0:00</span>
           <span id="ep-duration">0:00</span>
+        </div>
+        <div class="pace-row" role="group" aria-label="Narrator pace">
+          <span class="pace-lbl">Voice pace</span>
+          <div class="pace-seg">
+            <button type="button" class="pace-btn" data-speed="0.85" aria-pressed="false">0.85×</button>
+            <button type="button" class="pace-btn" data-speed="0.92" aria-pressed="false">0.92×</button>
+            <button type="button" class="pace-btn active" data-speed="1" aria-pressed="true">1.0×</button>
+          </div>
         </div>
         <label class="control-field" for="sessionSoundscape">
           Background soundscape
@@ -161,7 +262,7 @@
           <select id="sessionOutput"></select>
         </label>
         <label class="control-field control-field-wide" for="sessionTimer">
-          Sleep timer
+          Sleep timer (voice fades first)
           <select id="sessionTimer"></select>
         </label>
       </div>
@@ -189,13 +290,55 @@
       </div>
 
       <div class="session-actions">
-        <button type="button" class="pill" id="pause-btn" aria-pressed="false">Pause</button>
-        <button type="button" class="pill" id="hide">Hide</button>
-        <button type="button" class="pill pill-danger" id="end">End journey</button>
+        <button type="button" class="btn-primary" id="pause-btn" aria-pressed="false">Pause</button>
+        <button type="button" class="btn-secondary" id="hide">Dim screen</button>
+        <button type="button" class="btn-ghost-danger" id="end">End</button>
       </div>
 
-      <p class="tap-hint">Tap anywhere to show or hide controls</p>
+      <p class="tap-hint">Tap the dark screen anytime to reveal controls</p>
     </section>
+  </dialog>
+
+  <!-- Dream Portals+ Membership Modal (Stripe + Apple Pay Ready) -->
+  <dialog id="plus-modal" class="plus-modal" aria-labelledby="plus-title">
+    <div class="plus-sheet">
+      <div class="plus-head">
+        <div>
+          <p class="plus-kicker">Dream Portals+</p>
+          <h2 id="plus-title">Uninterrupted sleep, every night.</h2>
+        </div>
+        <button type="button" class="icon-close" id="plus-close" aria-label="Close membership dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="plus-lead" id="plus-context">
+        Unlock the full studio Yoga Nidra, Savasana, deep meditation, and Night Library collection — mixed live with any soundscape, completely ad-free.
+      </p>
+
+      <ul class="plus-perks">
+        <li>All 20 Kokoro-voiced listens — Yoga Nidra, NSDR, Meditation, Philosophy &amp; History</li>
+        <li>All 10 bespoke ambient portals with independent Voice &amp; Ambience mixing</li>
+        <li>Offline Airplane Mode downloads, custom voice pace &amp; staggered fade-out</li>
+        <li>Zero mid-roll ads, zero noisy feeds — built strictly for deep rest</li>
+      </ul>
+
+      <div class="plan-grid" id="plan-grid" role="radiogroup" aria-label="Choose a plan"></div>
+
+      <button type="button" class="btn-primary plus-cta" id="plus-cta">Start 7-Day Free Trial</button>
+      <p class="plus-reassure" id="plus-reassure">Apple Pay, Google Pay &amp; cards via Stripe · Cancel anytime</p>
+
+      <details class="redeem-box">
+        <summary>Already have a pass code or founder key?</summary>
+        <form class="redeem-form" id="redeem-form">
+          <input type="text" id="redeem-input" placeholder="e.g. DP-XXXX-XXXX" autocomplete="off" aria-label="Pass code" />
+          <button type="submit" class="btn-secondary">Unlock</button>
+        </form>
+        <p class="redeem-msg" id="redeem-msg" role="status" aria-live="polite"></p>
+      </details>
+    </div>
   </dialog>
 
   <script type="module" src="js/app.js"></script>
