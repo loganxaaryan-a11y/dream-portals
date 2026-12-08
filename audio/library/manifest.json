@@ -1,82 +1,82 @@
 {
   "stoic_evening": {
     "durationSec": 431.2,
-    "voice": "bm_george"
+    "voice": "narration"
   },
   "silk_road_caravans": {
     "durationSec": 382.5,
-    "voice": "bm_george"
+    "voice": "narration"
   },
   "sleeping_brain": {
     "durationSec": 432.2,
-    "voice": "nicole70_heart30"
+    "voice": "narration"
   },
   "voyager_interstellar": {
     "durationSec": 367.1,
-    "voice": "bm_george"
+    "voice": "narration"
   },
   "bamboo_cutter": {
     "durationSec": 457.1,
-    "voice": "nicole70_heart30"
+    "voice": "narration"
   },
   "tao_water": {
     "durationSec": 401.9,
-    "voice": "nicole70_heart30"
+    "voice": "narration"
   },
   "library_alexandria": {
     "durationSec": 295.4,
-    "voice": "bm_george"
+    "voice": "narration"
   },
   "edo_night_watch": {
     "durationSec": 302.4,
-    "voice": "nicole70_heart30"
+    "voice": "narration"
   },
   "calm_biases": {
     "durationSec": 284.4,
-    "voice": "bm_george"
+    "voice": "narration"
   },
   "deep_sea_trenches": {
     "durationSec": 285.1,
-    "voice": "nicole70_heart30"
+    "voice": "narration"
   },
   "secret_trees": {
     "durationSec": 299.8,
-    "voice": "nicole70_heart30"
+    "voice": "narration"
   },
   "orpheus_constellations": {
     "durationSec": 242.1,
-    "voice": "bm_george"
+    "voice": "narration"
   },
   "starlight_clockmaker": {
     "durationSec": 323.4,
-    "voice": "nicole70_heart30"
+    "voice": "narration"
   },
   "how_stars_are_born": {
     "durationSec": 246.7,
-    "voice": "bm_george"
+    "voice": "narration"
   },
   "nidra_deep_sleep": {
-    "durationSec": 571.6,
-    "voice": "bm_george"
+    "durationSec": 597.0,
+    "voice": "guide"
   },
   "nidra_resilience": {
-    "durationSec": 447.9,
-    "voice": "bm_george"
+    "durationSec": 549.5,
+    "voice": "guide"
   },
   "nidra_personal_restoration": {
-    "durationSec": 281.3,
-    "voice": "nicole70_heart30"
+    "durationSec": 342.5,
+    "voice": "guide"
   },
   "savasana_winddown": {
-    "durationSec": 223.8,
-    "voice": "nicole70_heart30"
+    "durationSec": 270.4,
+    "voice": "guide"
   },
   "meditation_body_scan": {
-    "durationSec": 248.2,
-    "voice": "bm_george"
+    "durationSec": 336.0,
+    "voice": "guide"
   },
   "meditation_478_anxiety": {
-    "durationSec": 262.2,
-    "voice": "nicole70_heart30"
+    "durationSec": 324.2,
+    "voice": "guide"
   }
 }

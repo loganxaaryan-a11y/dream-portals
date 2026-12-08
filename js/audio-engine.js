@@ -2001,7 +2001,7 @@ export class DreamAudioEngine {
       this.duckBed(true, token);
     }
 
-    // Stream Kokoro episode MP3 through Web Audio low-pass + voice bus
+    // Stream episode audio through Web Audio low-pass + voice bus
     const el = document.createElement('audio');
     el.src = episode.audioPath;
     el.preload = 'auto';

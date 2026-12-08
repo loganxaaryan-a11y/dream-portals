@@ -1,6 +1,6 @@
 // Main UI controller for Dream Portals v3:
-// Clinical Yoga Nidra, Savasana, Deep Meditation & Night Library (Mix & Match),
-// Sound Portals, Sleep Proof Insights, Voice Pace, Auto-Rewind, OLED Auto-Dim,
+// Yoga Nidra, Savasana, guided meditation & Night Library,
+// Sound Portals, Sleep Log, Voice Pace, Auto-Rewind, OLED Auto-Dim,
 // Offline PWA caching, and Dream Portals+ Stripe-ready Membership.
 
 import { PORTALS, PORTAL_BY_ID } from './portals.js';
@@ -14,6 +14,10 @@ import {
 } from './library.js';
 import {
   recordSession,
+  updateSessionEnd,
+  recordVoiceFeedback,
+  dismissVoiceFeedback,
+  getPendingVoiceFeedback,
   rateSession,
   dismissCheckIn,
   clearSleepLog,
@@ -37,9 +41,38 @@ import {
 import { DreamAudioEngine } from './audio-engine.js';
 import { NightVisualEngine } from './visuals.js';
 
-const AUDIO_CACHE_NAME = 'dream-portals-audio-v3';
+const AUDIO_CACHE_NAME = 'dream-portals-audio-v4';
+
+// Active session tracking for immediate voice feedback (ask after one real listen)
+let activeSessionId = null;
+let activeListenedSec = 0;
+let activeDurationSec = 0;
+let listenTicker = null;
+
+function startListenTicker() {
+  stopListenTicker();
+  listenTicker = setInterval(() => {
+    if (engine.isPlaying && !engine.isPaused) activeListenedSec += 5;
+  }, 5000);
+}
+
+function stopListenTicker() {
+  if (listenTicker) clearInterval(listenTicker);
+  listenTicker = null;
+}
+
+function finalizeActiveSession() {
+  stopListenTicker();
+  if (!activeSessionId) return;
+  const completed =
+    activeDurationSec > 0 && activeListenedSec >= Math.max(0, activeDurationSec - 8);
+  updateSessionEnd(activeSessionId, { listenedSec: activeListenedSec, completed });
+  activeSessionId = null;
+  activeListenedSec = 0;
+  activeDurationSec = 0;
+}
 const DEFAULT_PLUS_CONTEXT =
-  'Unlock the full studio Yoga Nidra, Savasana, deep meditation, and Night Library collection — mixed live with any soundscape, completely ad-free.';
+  'Unlock the full collection of Yoga Nidra, Savasana, guided meditation, and Night Library listens. Mix any voice with any soundscape, or listen to the voice alone. No ads.';
 
 const PLAY_ICON_SVG =
   '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
@@ -227,6 +260,10 @@ const engine = new DreamAudioEngine({
     }
   },
   onEpisodeProgress: ({ currentTime, duration }) => {
+    if (duration > 0) {
+      activeDurationSec = duration;
+      activeListenedSec = Math.max(activeListenedSec, currentTime);
+    }
     if (!episodeControls || episodeControls.hidden) return;
     if (!isScrubbing && duration > 0) {
       episodeScrubber.max = String(Math.floor(duration));
@@ -254,6 +291,7 @@ const engine = new DreamAudioEngine({
     }
 
     if (!isPlaying) {
+      finalizeActiveSession();
       clearTimeout(revealTimer);
       visuals.stop();
       if (night.open) night.close();
@@ -417,6 +455,61 @@ moodBtns.forEach((btn) => {
 
 // --- Check-In Banner ---
 function renderCheckIn() {
+  // Immediate voice feedback comes first: catch a bad voice after one session,
+  // not several nights later. Sleep-outcome check-in follows after.
+  const pendingVoice = !engine.isPlaying ? getPendingVoiceFeedback() : null;
+  if (pendingVoice) {
+    checkinCard.hidden = false;
+    checkinCard.replaceChildren();
+
+    const head = document.createElement('div');
+    head.className = 'checkin-head';
+    const left = document.createElement('div');
+    const title = document.createElement('p');
+    title.className = 'checkin-title';
+    title.textContent = 'How did that voice feel?';
+    const sub = document.createElement('p');
+    sub.className = 'checkin-sub';
+    sub.textContent = `"${pendingVoice.title}" · One tap helps pick better nights`;
+    left.append(title, sub);
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'checkin-close';
+    closeBtn.setAttribute('aria-label', 'Dismiss voice feedback');
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', () => {
+      dismissVoiceFeedback(pendingVoice.id);
+      renderCheckIn();
+    });
+    head.append(left, closeBtn);
+
+    const actions = document.createElement('div');
+    actions.className = 'checkin-actions';
+    [
+      ['soothing', 'Soothing'],
+      ['okay', 'Okay'],
+      ['harsh', 'Too harsh'],
+      ['fast', 'Too fast'],
+      ['pauses', 'Pauses weird'],
+      ['clinical', 'Too clinical'],
+    ].forEach(([feeling, label]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-secondary';
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        recordVoiceFeedback(pendingVoice.id, feeling);
+        renderCheckIn();
+        renderSmartPick();
+        if (activeTab === 'sleep') renderSleepInsights();
+      });
+      actions.appendChild(btn);
+    });
+
+    checkinCard.append(head, actions);
+    return;
+  }
+
   const pending = getPendingCheckIn();
   if (!pending || engine.isPlaying) {
     checkinCard.hidden = true;
@@ -436,7 +529,7 @@ function renderCheckIn() {
   title.textContent = `How did "${pending.title}" work for you?`;
   const sub = document.createElement('p');
   sub.className = 'checkin-sub';
-  sub.textContent = `Started ${formatRelativeDate(pending.startedAt)} · Tap to improve your Smart Pick`;
+  sub.textContent = `Started ${formatRelativeDate(pending.startedAt)} · Tap to help choose tonight’s pick`;
   left.append(title, sub);
 
   const closeBtn = document.createElement('button');
@@ -474,7 +567,7 @@ function renderCheckIn() {
   checkinCard.append(head, actions);
 }
 
-// --- Smart Pick ---
+// --- Tonight’s Pick ---
 function renderSmartPick() {
   const { portal, reason } = getSmartPick();
   const locked = isPortalLocked(portal.id);
@@ -485,7 +578,7 @@ function renderSmartPick() {
   btn.style.setProperty('--portal-accent', portal.accent);
   btn.innerHTML = `
     <span>
-      <span class="smart-pick-eyebrow">Smart Pick for Tonight</span>
+      <span class="smart-pick-eyebrow">Tonight’s Pick</span>
       <span class="smart-pick-title">${portal.emoji} ${portal.title}</span>
       <span class="smart-pick-reason">${reason}</span>
     </span>
@@ -1045,7 +1138,7 @@ function startPortal(portalId) {
 
   if (isPortalLocked(portal.id)) {
     openPlusModal(
-      `Unlock "${portal.title}" and all 10 bespoke sleep soundscapes with independent voice & ambience mixing.`
+      `Unlock "${portal.title}" and all 10 sleep soundscapes, with separate voice and ambience controls.`
     );
     return;
   }
@@ -1056,14 +1149,21 @@ function startPortal(portalId) {
   };
   const timerMins = Number(sleepTimerSelect.value) || 0;
 
-  recordSession({
+  const portalSession = recordSession({
     kind: 'portal',
     itemId: portal.id,
     soundscapeId: portal.id,
     title: portal.title,
     timerMinutes: timerMins,
     preflights,
+    voiceLabel: 'Soft female guide',
+    voiceSpeed,
+    outputMode: outputSelect.value === 'speaker' ? 'speaker' : 'headphones',
   });
+  activeSessionId = portalSession.id;
+  activeListenedSec = 0;
+  activeDurationSec = 0;
+  startListenTicker();
 
   engine.start(portalId, preflights, timerMins);
   openNight({
@@ -1080,7 +1180,7 @@ function startEpisode(episodeId) {
 
   if (isEpisodeLocked(ep.id)) {
     openPlusModal(
-      `Unlock "${ep.title}" and all 20 ad-free Yoga Nidra, Savasana, deep meditation, and Night Library sessions.`
+      `Unlock "${ep.title}" and all 20 Yoga Nidra, Savasana, guided meditation, and Night Library sessions.`
     );
     return;
   }
@@ -1101,13 +1201,20 @@ function startEpisode(episodeId) {
     resumeNote = 'Resuming 15s back for a gentle re-entry';
   }
 
-  recordSession({
+  const episodeSession = recordSession({
     kind: 'episode',
     itemId: ep.id,
     soundscapeId,
     title: ep.title,
     timerMinutes: timerMins,
+    voiceLabel: ep.voiceLabel,
+    voiceSpeed,
+    outputMode: outputSelect.value === 'speaker' ? 'speaker' : 'headphones',
   });
+  activeSessionId = episodeSession.id;
+  activeListenedSec = 0;
+  activeDurationSec = libraryManifest[ep.id]?.durationSec || ep.approxMin * 60;
+  startListenTicker();
 
   epElapsed.textContent = formatClock(startAt);
   epDuration.textContent = formatClock(savedProg?.duration || libraryManifest[ep.id]?.durationSec || ep.approxMin * 60);

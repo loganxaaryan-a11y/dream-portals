@@ -1,4 +1,4 @@
-// Local, private Sleep Proof check-in, session history, favorites, and adaptive "Smart Pick".
+// Local, private sleep check-in, session history, favorites, and Tonight’s Pick.
 
 import { PORTALS, PORTAL_BY_ID } from './portals.js';
 
@@ -7,6 +7,9 @@ const FAV_KEY = 'dream-favorites';
 const MAX_ENTRIES = 90;
 
 const RATING_WEIGHT = { fast: 3, slow: 1, awake: -1 };
+const VOICE_WEIGHT = { soothing: 1.5, okay: 0.3, harsh: -1.5, fast: -1, pauses: -0.7, clinical: -1.2 };
+export const VOICE_FEELINGS = ['soothing', 'okay', 'harsh', 'fast', 'pauses', 'clinical'];
+const MIN_LISTEN_FOR_VOICE_FEEDBACK = 45;
 
 function readLog() {
   try {
@@ -23,7 +26,7 @@ function writeLog(entries) {
   } catch {}
 }
 
-export function recordSession({ kind, itemId, soundscapeId = null, title, timerMinutes = 0, preflights = {} }) {
+export function recordSession({ kind, itemId, soundscapeId = null, title, timerMinutes = 0, preflights = {}, voiceLabel = null, voiceSpeed = 1, outputMode = null }) {
   const entries = readLog();
   const entry = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -39,6 +42,14 @@ export function recordSession({ kind, itemId, soundscapeId = null, title, timerM
     startedAt: Date.now(),
     rating: null,
     dismissed: false,
+    voiceLabel,
+    voiceSpeed,
+    outputMode,
+    listenedSec: 0,
+    endedAt: null,
+    completed: false,
+    voiceFeedback: null,
+    voiceDismissed: false,
   };
   entries.unshift(entry);
   writeLog(entries);
@@ -71,6 +82,49 @@ export function clearSleepLog() {
 
 export function getSleepLog() {
   return readLog();
+}
+
+export function updateSessionEnd(sessionId, { listenedSec = 0, completed = false } = {}) {
+  const entries = readLog();
+  const item = entries.find((e) => e.id === sessionId);
+  if (!item) return null;
+  item.listenedSec = Math.max(item.listenedSec || 0, Math.round(listenedSec));
+  item.endedAt = Date.now();
+  item.completed = Boolean(completed);
+  writeLog(entries);
+  return item;
+}
+
+export function recordVoiceFeedback(sessionId, feeling) {
+  if (!VOICE_FEELINGS.includes(feeling)) return null;
+  const entries = readLog();
+  const item = entries.find((e) => e.id === sessionId);
+  if (!item) return null;
+  item.voiceFeedback = feeling;
+  item.voiceRatedAt = Date.now();
+  item.voiceDismissed = false;
+  writeLog(entries);
+  return item;
+}
+
+export function dismissVoiceFeedback(sessionId) {
+  const entries = readLog();
+  const item = entries.find((e) => e.id === sessionId);
+  if (!item) return;
+  item.voiceDismissed = true;
+  writeLog(entries);
+}
+
+export function getPendingVoiceFeedback() {
+  const entries = readLog();
+  return (
+    entries.find(
+      (e) =>
+        !e.voiceFeedback &&
+        !e.voiceDismissed &&
+        (e.listenedSec || 0) >= MIN_LISTEN_FOR_VOICE_FEEDBACK
+    ) || null
+  );
 }
 
 export function getPendingCheckIn() {
@@ -120,6 +174,7 @@ export function getSleepInsights() {
       if (e.rating === 'fast') cur.fast++;
       cur.score += RATING_WEIGHT[e.rating] || 0;
     }
+    if (e.voiceFeedback) cur.score += VOICE_WEIGHT[e.voiceFeedback] || 0;
     byItem.set(key, cur);
   }
 
@@ -148,7 +203,8 @@ export function getSmartPick() {
 
   for (const e of entries) {
     if (e.kind !== 'portal' || !scores.has(e.itemId)) continue;
-    const w = e.rating ? RATING_WEIGHT[e.rating] : 0.4;
+    let w = e.rating ? RATING_WEIGHT[e.rating] : 0.4;
+    if (e.voiceFeedback) w += VOICE_WEIGHT[e.voiceFeedback] || 0;
     scores.set(e.itemId, scores.get(e.itemId) + w);
   }
   for (const key of favs) {

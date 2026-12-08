@@ -1,4 +1,4 @@
-// OLED-safe ultra-dim procedural Canvas visual scenes for each of the 10 Dream Portals
+// OLED-safe ultra-dim night scenes for each of the 10 Dream Portals
 // plus an optional slow Breathing Pacer halo (4-6 calm exhale or 4-7-8 deep relax).
 
 function hexToRgb(hex) {

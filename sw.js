@@ -1,7 +1,7 @@
 // Offline PWA Service Worker for Dream Portals (app shell + runtime MP3 caching for Airplane Mode).
 
-const SHELL_CACHE = 'dream-portals-shell-v4';
-const AUDIO_CACHE = 'dream-portals-audio-v3';
+const SHELL_CACHE = 'dream-portals-shell-v5';
+const AUDIO_CACHE = 'dream-portals-audio-v4';
 
 const SHELL_ASSETS = [
   './',
