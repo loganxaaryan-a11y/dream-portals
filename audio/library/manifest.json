@@ -56,27 +56,27 @@
     "voice": "narration"
   },
   "nidra_deep_sleep": {
-    "durationSec": 597.0,
+    "durationSec": 1313.9,
     "voice": "guide"
   },
   "nidra_resilience": {
-    "durationSec": 549.5,
+    "durationSec": 641.4,
     "voice": "guide"
   },
   "nidra_personal_restoration": {
-    "durationSec": 342.5,
+    "durationSec": 1840.1,
     "voice": "guide"
   },
   "savasana_winddown": {
-    "durationSec": 270.4,
+    "durationSec": 308.6,
     "voice": "guide"
   },
   "meditation_body_scan": {
-    "durationSec": 336.0,
+    "durationSec": 390.1,
     "voice": "guide"
   },
   "meditation_478_anxiety": {
-    "durationSec": 324.2,
+    "durationSec": 374.5,
     "voice": "guide"
   }
 }

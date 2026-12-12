@@ -41,7 +41,7 @@ import {
 import { DreamAudioEngine } from './audio-engine.js';
 import { NightVisualEngine } from './visuals.js';
 
-const AUDIO_CACHE_NAME = 'dream-portals-audio-v4';
+const AUDIO_CACHE_NAME = 'dream-portals-audio-v5';
 
 // Active session tracking for immediate voice feedback (ask after one real listen)
 let activeSessionId = null;
