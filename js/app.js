@@ -72,7 +72,7 @@ function finalizeActiveSession() {
   activeDurationSec = 0;
 }
 const DEFAULT_PLUS_CONTEXT =
-  'Unlock the full collection of Yoga Nidra, Savasana, guided meditation, and Night Library listens. Mix any voice with any soundscape, or listen to the voice alone. No ads.';
+  'Unlock the full collection of Yoga Nidra, Savasana, guided meditation, and Night Library listens. Mix any voice with any soundscape, or listen to the voice alone.';
 
 const PLAY_ICON_SVG =
   '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
@@ -386,12 +386,12 @@ function renderPlanCards() {
     plusCta.textContent = activePlan.cta;
     plusReassure.textContent = 'Apple Pay, Google Pay & cards via Stripe · Cancel anytime';
   } else if (m.tier === 'trial') {
-    plusCta.textContent = `Continue 7-Day Trial (${m.daysLeft}d remaining)`;
+    plusCta.textContent = `Continue 30-Day Trial (${m.daysLeft}d remaining)`;
     plusReassure.textContent = 'All 20 guided sessions & 10 portals are unlocked during your preview.';
   } else {
     plusCta.textContent =
-      activePlan.id === 'annual' ? 'Start 7-Day Free Trial' : `${activePlan.cta} · Free 7-Day Preview`;
-    plusReassure.textContent = 'Instant 7-day full access · Ready for Apple Pay & Stripe checkout';
+      activePlan.id === 'annual' ? 'Start 30-Day Free Trial' : `${activePlan.cta} · Free 30-Day Preview`;
+    plusReassure.textContent = 'Instant 30-day full access · Ready for Apple Pay & Stripe checkout';
   }
 }
 
@@ -1330,7 +1330,7 @@ plusCta.addEventListener('click', () => {
   }
   startFreeTrial();
   plusModal.close();
-  refreshMembershipViews('7-day Dream Portals+ trial active — all 20 sessions & 10 portals unlocked.');
+  refreshMembershipViews('30-day Dream Portals+ trial active — all 20 sessions & 10 portals unlocked.');
 });
 
 redeemForm.addEventListener('submit', (event) => {

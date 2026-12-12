@@ -18,14 +18,14 @@ export const PLANS = [
     name: 'Annual',
     price: '$29.99',
     cadence: '/ year',
-    sub: '$2.50 / mo · 7-day free trial',
+    sub: '$2.50 / mo · 30-day free trial',
     badge: 'Most Popular',
-    cta: 'Start 7-Day Free Trial',
+    cta: 'Start 30-Day Free Trial',
   },
   {
     id: 'monthly',
     name: 'Monthly',
-    price: '$4.99',
+    price: '$3.99',
     cadence: '/ month',
     sub: 'Cancel anytime · Apple Pay & cards',
     badge: null,
@@ -34,9 +34,9 @@ export const PLANS = [
   {
     id: 'lifetime',
     name: 'Lifetime Pass',
-    price: '$49',
+    price: '$120',
     cadence: 'once',
-    sub: 'Early supporter · No subscription ever',
+    sub: 'Every future session included · No subscription ever',
     badge: 'Limited',
     cta: 'Unlock Lifetime Access',
   },
@@ -62,7 +62,7 @@ export const FREE_EPISODE_IDS = new Set([
 ]);
 
 const STORAGE_KEY = 'dream-portals-membership-v1';
-const TRIAL_DAYS = 7;
+const TRIAL_DAYS = 30;
 
 export function getMembership() {
   try {
@@ -137,7 +137,7 @@ export function redeemPassCode(rawCode) {
     code === 'DREAMPORTALS-FOUNDER' ||
     code === 'NIDRA-VIP';
   if (!validFormat) {
-    return { ok: false, message: 'Code not recognized. Check your confirmation email or start a 7-day trial.' };
+    return { ok: false, message: 'Code not recognized. Check your confirmation email or start a 30-day trial.' };
   }
   activatePro('lifetime', 'pass-code');
   return { ok: true, message: 'Dream Portals+ unlocked. Welcome to full rest.' };
