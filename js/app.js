@@ -807,13 +807,7 @@ function renderLibraryCards() {
     const durEl = document.createElement('span');
     durEl.textContent = durLabel;
 
-    const sep2 = document.createElement('span');
-    sep2.setAttribute('aria-hidden', 'true');
-    sep2.textContent = '·';
-    const voiceEl = document.createElement('span');
-    voiceEl.textContent = ep.voiceLabel;
-
-    metaLine.append(sep1, durEl, sep2, voiceEl);
+    metaLine.append(sep1, durEl);
 
     if (!pro) {
       const tier = document.createElement('span');

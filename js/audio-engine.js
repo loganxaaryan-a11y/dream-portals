@@ -2062,10 +2062,10 @@ export class DreamAudioEngine {
     }, 500);
 
     this._updateMediaSession(
-      { title: episode.title, artist: `Dream Portals · ${episode.category}`, subtitle: episode.voiceLabel },
+      { title: episode.title, artist: `Dream Portals · ${episode.category}`, subtitle: 'Dream Portals' },
       'playing'
     );
-    this.onStatus(`${episode.category} · ${episode.voiceLabel}`);
+    this.onStatus(episode.category);
     this.setSleepTimer(sleepTimerMinutes);
 
     this.onStateChange({
