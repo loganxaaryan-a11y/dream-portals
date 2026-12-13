@@ -1917,12 +1917,12 @@ export class DreamAudioEngine {
       this.prefetchClip(depPath, token);
     }
 
+    this.onStatus(`Settling into ${portal.title}...`);
     if (portal.ordered) {
       this.prefetchClip(portal.audioDir + '/cue_1.mp3', token);
       await this.roomReady;
       if (!this.isPlaying || token !== this.sessionToken) return;
     }
-    this.onStatus(`Settling into ${portal.title}...`);
     if (!(await this.waitSeconds(3, token))) return;
 
     await this._runPreflights(preflights, depPath, token);

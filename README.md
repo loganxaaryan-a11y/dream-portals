@@ -60,6 +60,12 @@ Open `ios/DreamPortals.xcodeproj` in Xcode with the complete audio directory che
 
 ### Night Windows
 
+[Listen to the one-minute stereo preview](https://loganxaaryan-a11y.github.io/dream-portals/docs/night-windows-preview.mp3)
+
+- [Midnight Tokyo](https://loganxaaryan-a11y.github.io/dream-portals/?world=midnight_tokyo) opens the sampler with rain and a passing train.
+- [Norwegian Cabin](https://loganxaaryan-a11y.github.io/dream-portals/?world=norwegian_cabin) starts at 0:24 with a birch log settling in the stove.
+- [Underwater Hotel](https://loganxaaryan-a11y.github.io/dream-portals/?world=underwater_hotel) starts at 0:46 with a whale singing beyond the window.
+
 Choose Tokyo, Cabin or Ocean at the top of Tonight. Each has a guided story and a stereo ambience mode. Pick Immersive in playback settings for the moving scene. The default display goes black. For a direct link use the world selector and copy the page address.
 
 The scripts in `tools/worlds` are ordered by paragraph. The first paragraph plays as the arrival, followed by 14 scenes and a closing line. Cues accompany the opening, fifth scene and tenth scene. The 96-second stereo room loops independently and the soundscape volume controls all effects. In sounds-only mode, the time between details varies. Narration uses the same Kokoro voice and speed as Bus to the Moon, rendered once with no runtime voice service.

@@ -1,5 +1,5 @@
 // Cache only this app. GitHub Pages projects share origin storage.
-const SHELL = 'dream-portals-shell-v12';
+const SHELL = 'dream-portals-shell-v13';
 const AUDIO = 'dream-portals-audio-v5';
 const assets = [
   './','./index.html','./styles.css','./night.css','./privacy.html','./icon.svg',
