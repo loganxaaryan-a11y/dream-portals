@@ -1,0 +1,70 @@
+name: Render Night Windows audio for review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/worlds/**', '.github/workflows/render-worlds.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/worlds
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Set up the local speech and audio tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng
+          python -m pip install -q kokoro-onnx==0.4.9 numpy==2.2.6 scipy==1.15.3
+          for asset in kokoro-v1.0.onnx voices-v1.0.bin; do
+            curl -fsSL --retry 3 "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$asset" -o "$asset"
+          done
+      - name: Render stereo rooms and story cues
+        run: python tools/worlds/rooms.py
+      - name: Render Nicole at Moon Bus pace
+        env:
+          OMP_NUM_THREADS: '3'
+        run: python tools/worlds/narrate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: night-windows
+          path: audio/*/*.mp3
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+  stage:
+    needs: render
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: night-windows
+          path: ${{ runner.temp }}/rendered
+      - name: Stage only the 60 expected tracks in a new review branch
+        run: |
+          set -euo pipefail
+          for world in midnight_tokyo norwegian_cabin underwater_hotel; do
+            mkdir -p "audio/$world"
+            for track in departure_1 drift_{01..14} lucid_seed_1 room cue_{1..3}; do
+              input="$RUNNER_TEMP/rendered/$world/$track.mp3"
+              test -f "$input" && test ! -L "$input" && test "$(stat -c%s "$input")" -lt 2000000 || exit 1
+              install -m 644 "$input" "audio/$world/$track.mp3"
+              git add -- "audio/$world/$track.mp3"
+            done
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Stage three Night Windows soundtracks for review'
+          git push origin "HEAD:refs/heads/render-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
