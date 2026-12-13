@@ -2,6 +2,12 @@
 
 The native app is an iPhone build for iOS 17 and later. All ten guided worlds and twenty library sessions play from the app bundle. Four original loopable backgrounds can be mixed with narration. The browser version has separate procedural soundscapes and the optional sleep log.
 
+<img alt="Tonight on the iPhone simulator, showing the moon bus, rainforest train and Sounds only switch" src="docs/iphone.jpg" width="320">
+
+[Simulator run and playback checks](https://github.com/loganxaaryan-a11y/dream-portals/actions/runs/49058455586) · [Open the iPhone screenshot](docs/iphone.jpg)
+
+The unsigned build passed the simulator check. It loaded all covers and opened one recording for each of the thirty items. The test played a guided session over a background, paused, resumed, saved and removed a mix, sought within a library recording, and stopped an ambience session on a timer. It also checked that a locked item could not start without an entitlement. It did not simulate a purchase, test headphones on a physical phone or confirm the commercial rights to any recording.
+
 ## First run
 
 1. Check out the full repository, including the audio directory. Open `ios/DreamPortals.xcodeproj` in Xcode. Select an iPhone simulator and run DreamPortals. There are no external Swift packages.
