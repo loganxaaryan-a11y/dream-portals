@@ -1,5 +1,35 @@
 [
   {
+    "id": "midnight_tokyo",
+    "name": "Midnight Tokyo",
+    "subtitle": "Rain on glass · Distant trains",
+    "cover": "midnight_tokyo",
+    "file": "audio/midnight_tokyo",
+    "count": 14,
+    "bed": "midnight_tokyo",
+    "free": true
+  },
+  {
+    "id": "norwegian_cabin",
+    "name": "Norwegian Cabin",
+    "subtitle": "Birch fire · Snow in the pines",
+    "cover": "norwegian_cabin",
+    "file": "audio/norwegian_cabin",
+    "count": 14,
+    "bed": "norwegian_cabin",
+    "free": true
+  },
+  {
+    "id": "underwater_hotel",
+    "name": "Underwater Hotel",
+    "subtitle": "Ocean currents · Whale song",
+    "cover": "underwater_hotel",
+    "file": "audio/underwater_hotel",
+    "count": 14,
+    "bed": "underwater_hotel",
+    "free": true
+  },
+  {
     "id": "moon_bus",
     "name": "Bus to the Moon",
     "subtitle": "Guided journey",

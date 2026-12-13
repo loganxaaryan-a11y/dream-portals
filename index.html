@@ -82,14 +82,20 @@
 
     <!-- TAB 2: Sound Portals -->
     <section id="view-portals" role="tabpanel" aria-labelledby="tab-portals" hidden>
-      <section id="feature">
+      <section id="feature" aria-labelledby="featured-title">
+        <div id="window-picker" role="group" aria-label="Night Windows">
+          <button type="button" data-world="midnight_tokyo" aria-pressed="true">Tokyo</button>
+          <button type="button" data-world="norwegian_cabin" aria-pressed="false">Cabin</button>
+          <button type="button" data-world="underwater_hotel" aria-pressed="false">Ocean</button>
+        </div>
         <div class="feature-copy">
-          <span class="overline">Tonight’s journey</span>
-          <h2>Bus to the Moon</h2>
-          <p>A warm seat by the window. A quiet engine hum. Watch the city lights disappear beneath the clouds.</p>
+          <span class="overline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg> Night Windows</span>
+          <h2 id="featured-title" aria-live="polite">Midnight Tokyo</h2>
+          <p>Curl up by a rain-streaked window as a ribbon of train lights winds through Tokyo.</p>
           <div class="feature-actions">
             <button type="button" id="board"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2.5v15L17 10Z"/></svg><span>Play journey</span></button>
             <button type="button" id="timer-open"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 1M9 2h6"/></svg><span>Timer</span></button>
+            <button type="button" id="feature-fav" aria-label="Add Midnight Tokyo favorite" aria-pressed="false">☆</button>
           </div>
         </div>
       </section>
@@ -285,7 +291,7 @@
       </p>
 
       <ul class="plus-perks">
-        <li>All ten narrated worlds and their sounds-only mixes</li>
+        <li>All thirteen narrated worlds and their sounds-only mixes</li>
         <li>All twenty guided sessions and stories</li>
         <li>Save library sessions for offline listening</li>
       </ul>

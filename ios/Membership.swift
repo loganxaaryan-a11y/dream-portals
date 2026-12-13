@@ -87,7 +87,7 @@ struct PlusSheet: View {
                 VStack(alignment: .leading, spacing: 18) {
                     Artwork(cover: "attic_library").frame(height: 180).clipShape(RoundedRectangle(cornerRadius: 20))
                     Text("Dream Portals+").font(.largeTitle.bold())
-                    Text("All 10 worlds and 20 stories and guided sessions, ready to play offline.")
+                    Text("All 13 worlds and 20 stories and guided sessions, ready to play offline.")
                     if store.active {
                         Text("Your monthly subscription is active.")
                     } else if let plan = store.product {
@@ -98,7 +98,7 @@ struct PlusSheet: View {
                             Task { await store.buy() }
                         }.buttonStyle(.borderedProminent).disabled(store.busy)
                     } else {
-                        Text("Subscriptions are unavailable right now. Four worlds and eight sessions are always free.")
+                        Text("Subscriptions are unavailable right now. Seven worlds and eight sessions are always free.")
                         Button("Try again") { Task { await store.refresh() } }
                     }
                     if !store.note.isEmpty { Text(store.note) }

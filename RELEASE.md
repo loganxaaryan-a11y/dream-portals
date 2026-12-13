@@ -1,12 +1,12 @@
 # Dream Portals for iPhone
 
-The native app is an iPhone build for iOS 17 and later. All ten guided worlds and twenty library sessions play from the app bundle. Four original loopable backgrounds can be mixed with narration. The browser version has separate procedural soundscapes and the optional sleep log.
+The native app is an iPhone build for iOS 17 and later. All thirteen guided worlds and twenty library sessions play from the app bundle. Seven original loopable backgrounds can be mixed with narration. The browser version has separate procedural soundscapes and the optional sleep log.
 
 <img alt="Tonight on the iPhone simulator, showing the moon bus, rainforest train and Sounds only switch" src="docs/iphone.jpg" width="320">
 
 [Simulator run and playback checks](https://github.com/loganxaaryan-a11y/dream-portals/actions/runs/49058455586) · [Open the iPhone screenshot](docs/iphone.jpg)
 
-The unsigned build passed the simulator check. It loaded all covers and opened one recording for each of the thirty items. The test played a guided session over a background, paused, resumed, saved and removed a mix, sought within a library recording, and stopped an ambience session on a timer. It also checked that a locked item could not start without an entitlement. It did not simulate a purchase, test headphones on a physical phone or confirm the commercial rights to any recording.
+The earlier unsigned build passed the simulator check. It loaded all covers and opened one recording for each of the thirty items. The test played a guided session over a background, paused, resumed, saved and removed a mix, sought within a library recording, and stopped an ambience session on a timer. It also checked that a locked item could not start without an entitlement. It did not simulate a purchase, test headphones on a physical phone or confirm the commercial rights to any recording.
 
 ## First run
 
@@ -17,7 +17,7 @@ The unsigned build passed the simulator check. It loaded all covers and opened o
 
 ## Subscription test
 
-Four worlds and eight library sessions stay free. Plus gives access to the remaining six worlds and twelve sessions. The local simulation uses the Canadian storefront, a monthly price of 3.99 and a one-month introductory trial. The website gives a separate browser-local 30-day preview with no billing.
+Seven worlds and eight library sessions stay free. Plus gives access to the remaining six worlds and twelve sessions. The local simulation uses the Canadian storefront, a monthly price of 3.99 and a one-month introductory trial. The website gives a separate browser-local 30-day preview with no billing.
 
 - For local StoreKit testing, add `ios/DreamPortals.storekit` as a file reference with no target membership if it is absent from the project navigator. In Edit Scheme, select Run, Options, then choose this file under StoreKit Configuration. The product ID is `com.saucestudio.dreamportals.plus.monthly`.
 - Check an eligible trial, an ineligible renewal, cancellation before checkout, a pending purchase, an expired subscription, refund, restore and loss of connectivity. Verify localized price, trial language and renewal terms on the sheet. A user who cannot load the product should still be able to play free sessions.
@@ -50,7 +50,7 @@ Try a guided journey, browse short bedtime stories and longer Yoga Nidra session
 
 Every recording travels with you. Listen offline, use lock-screen controls, or dim the display while the timer fades the sound.
 
-Four worlds and eight library sessions are included free. A monthly Dream Portals+ subscription unlocks the full collection. Eligible new subscribers see any introductory offer and their local renewal price before subscribing. Manage or cancel in your Apple Account.
+Seven worlds and eight library sessions are included free. A monthly Dream Portals+ subscription unlocks the full collection. Eligible new subscribers see any introductory offer and their local renewal price before subscribing. Manage or cancel in your Apple Account.
 
 **Launch checks**
 

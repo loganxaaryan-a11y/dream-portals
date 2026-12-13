@@ -8,6 +8,7 @@ struct Listen: Codable, Identifiable {
     let count: Int
     let free: Bool
     var isWorld: Bool { count > 0 }
+    var isWindow: Bool { isWorld && bed == id }
     static let all: [Listen] = {
         guard let url = Bundle.main.url(forResource: "catalog", withExtension: "json"),
               let data = try? Data(contentsOf: url) else { return [] }
@@ -35,6 +36,10 @@ final class BedsidePlayer: ObservableObject {
     @Published var problem: String?
     private var voice: AVAudioPlayer?
     private var background: AVAudioPlayer?
+    private var detail: AVAudioPlayer?
+    private var nextDetail = 0.0
+    private var ambientCue = 1
+    private var spokenGain = 1.0
     private var queue = [String]()
     private var clock: Timer?
     private var previous = 0.0
@@ -88,11 +93,14 @@ final class BedsidePlayer: ObservableObject {
             if !mix.soundOnly {
                 if item.isWorld {
                     let dir = item.file
-                    queue = ["\(dir)/departure_\(Int.random(in: 1...3)).mp3"]
-                    queue += (1...item.count).shuffled().prefix(16).map {
+                    let opening = item.isWindow ? 1 : Int.random(in: 1...3)
+                    let ending = item.isWindow ? 1 : Int.random(in: 1...3)
+                    let numbers = Array(1...item.count)
+                    queue = ["\(dir)/departure_\(opening).mp3"]
+                    queue += (item.isWindow ? numbers : numbers.shuffled()).prefix(16).map {
                         dir + String(format: "/drift_%02d.mp3", $0)
                     }
-                    queue.append("\(dir)/lucid_seed_\(Int.random(in: 1...3)).mp3")
+                    queue.append("\(dir)/lucid_seed_\(ending).mp3")
                 } else {
                     queue = [item.file]
                 }
@@ -114,18 +122,46 @@ final class BedsidePlayer: ObservableObject {
 
     private func nextVoice() throws {
         guard !queue.isEmpty else { return }
-        let clip = try file(queue.removeFirst())
-        clip.volume = Float(mix.voice)
+        let path = queue.removeFirst()
+        let clip = try file(path)
+        spokenGain = 1
+        if let item = track, item.isWindow {
+            let key = String(path.split(separator: "/").last ?? "")
+            if key.hasPrefix("drift") { spokenGain = 0.92 }
+            if key.hasPrefix("lucid") { spokenGain = 0.69 }
+            if mix.bed == item.bed,
+               let number = ["departure_1.mp3":1, "drift_05.mp3":2, "drift_10.mp3":3][key] {
+                try playDetail(number)
+            }
+        }
+        clip.volume = Float(mix.voice * spokenGain)
         voice = clip
         duration = clip.duration
         if !paused && !clip.play() { throw CocoaError(.fileReadUnknown) }
     }
 
+    private var windowBed: Listen? {
+        Listen.all.first { $0.isWindow && $0.id == mix.bed }
+    }
+
+    private func playDetail(_ number: Int) throws {
+        guard let room = windowBed else { return }
+        let sound = try file("\(room.file)/cue_\(number).mp3")
+        sound.volume = Float(mix.ambience)
+        detail = sound
+        if !paused && !sound.play() { throw CocoaError(.fileReadUnknown) }
+    }
+
     private func loadBed() throws {
+        detail?.stop()
+        detail = nil
+        nextDetail = 3
+        ambientCue = 1
         background?.stop()
         background = nil
         if mix.bed == "none" { return }
-        let player = try file("Beds/\(mix.bed).m4a")
+        let url = windowBed.map { $0.file + "/room.mp3" } ?? "Beds/\(mix.bed).m4a"
+        let player = try file(url)
         player.numberOfLoops = -1
         player.volume = 0
         background = player
@@ -147,13 +183,27 @@ final class BedsidePlayer: ObservableObject {
         previous = now
         remaining = max(0, remaining - dt)
         if remaining <= 0 { stop(); return }
+        if let detail, !detail.isPlaying { self.detail = nil }
+        if windowBed != nil && (mix.soundOnly || mix.bed != item.id) && remaining > 35 {
+            nextDetail -= dt
+            if nextDetail <= 0 {
+                do { try playDetail(ambientCue) } catch { fail(); return }
+                ambientCue = ambientCue % 3 + 1
+                nextDetail = Double.random(in: 64...113)
+            }
+        }
         if let current = voice {
             position = current.currentTime
             if !current.isPlaying {
                 voice = nil
                 if queue.isEmpty {
                     if background == nil { stop(); return }
-                    remaining = min(remaining, 45)
+                    if !item.isWindow { remaining = min(remaining, 45) }
+                } else if item.isWindow {
+                    // Opening, 14 ordered scenes, then one last goodnight.
+                    if queue.count == 1 { wait = Double.random(in: 28...35) }
+                    else if queue.count > 8 { wait = Double.random(in: 9...16) }
+                    else { wait = Double.random(in: 18...28) }
                 } else {
                     wait = Double.random(in: 12...24)
                 }
@@ -167,8 +217,9 @@ final class BedsidePlayer: ObservableObject {
         let release = min(1,remaining/30)
         if let voice {
             let fade = min(1,max(0,(remaining-15)/15))
-            voice.setVolume(Float(mix.voice * fade), fadeDuration: 0.23)
+            voice.setVolume(Float(mix.voice * spokenGain * fade), fadeDuration: 0.23)
         }
+        detail?.setVolume(Float(mix.ambience * release), fadeDuration: 0.23)
         background?.setVolume(Float(mix.ambience * release), fadeDuration: 0.23)
         if !item.isWorld, voice == nil && background == nil { stop() }
     }
@@ -186,10 +237,11 @@ final class BedsidePlayer: ObservableObject {
         if paused {
             voice?.pause()
             background?.pause()
+            detail?.pause()
         } else {
             do { try session.setActive(true) } catch { fail(); return }
             previous = ProcessInfo.processInfo.systemUptime
-            if voice?.play() == false || background?.play() == false { fail(); return }
+            if voice?.play() == false || background?.play() == false || detail?.play() == false { fail(); return }
         }
         nowPlaying()
     }
@@ -221,6 +273,8 @@ final class BedsidePlayer: ObservableObject {
         clock?.invalidate()
         clock = nil
         voice?.stop()
+        detail?.stop()
+        detail = nil
         background?.stop()
         voice = nil
         background = nil
@@ -245,14 +299,37 @@ extension BedsidePlayer {
             try? results.joined(separator: "\n").write(to: report, atomically:true, encoding:.utf8)
         }
         record("App launched")
-        guard Listen.all.count == 30, Listen.all.filter({$0.free}).count == 12 else { return }
+        guard Listen.all.count == 33, Listen.all.filter({$0.free}).count == 15 else { return }
         for item in Listen.all {
             guard let url = Bundle.main.url(forResource:item.cover, withExtension:"webp", subdirectory:"covers"),
                   UIImage(contentsOfFile:url.path) != nil else { return }
             let fileName = item.isWorld ? item.file + "/departure_1.mp3" : item.file
             guard let clip = try? file(fileName), clip.duration > 0 else { return }
         }
-        record("Decoded covers and opened 30 recordings")
+        record("Decoded covers and opened 33 recordings")
+        let windows = Listen.all.filter { $0.isWindow }
+        guard windows.count == 3 else { return }
+        for room in windows {
+            start(room, settings: Mix(id:room.id, bed:room.bed), hasPlus:false)
+            try? await Task.sleep(for:.milliseconds(750))
+            guard voice?.isPlaying == true, detail?.isPlaying == true,
+                  detail?.numberOfChannels == 2, background?.numberOfChannels == 2,
+                  background?.isPlaying == true, queue.count == 15 else { return }
+            for path in queue {
+                guard let clip = try? file(path), clip.duration > 1 else { return }
+            }
+            setPaused(true)
+            guard detail?.isPlaying == false else { return }
+            setPaused(false)
+            guard detail?.isPlaying == true else { return }
+            stop()
+            start(room, settings:Mix(id:room.id, bed:room.bed, soundOnly:true), hasPlus:false)
+            nextDetail = 0
+            tick()
+            guard voice == nil, detail?.isPlaying == true, background?.isPlaying == true else { return }
+            stop()
+            record(room.name + " stereo ambience, cues, guided and sounds only passed")
+        }
         guard let world = Listen.all.first, let story = Listen.all.first(where: { !$0.isWorld && $0.free }),
               let premium = Listen.all.first(where: { !$0.free }) else { return }
         start(premium,settings:Mix(id:premium.id, bed:premium.bed),hasPlus:false)

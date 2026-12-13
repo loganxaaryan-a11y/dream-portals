@@ -490,8 +490,9 @@ export class DreamAudioEngine {
 
   setEyelidPhase(phase, token) {
     if (token !== this.sessionToken || !this.audioCtx || !this.bedFilter) return;
-    const target =
-      phase === 'departure' ? 1600 : phase === 'early' ? 1100 : phase === 'late' ? 700 : 380;
+    const target = PORTAL_BY_ID[this.activeSoundscapeId]?.ordered
+      ? ({ departure: 9100, early: 7600, late: 4900, lucid: 3300 })[phase]
+      : phase === 'departure' ? 1600 : phase === 'early' ? 1100 : phase === 'late' ? 700 : 380;
     rampParam(this.bedFilter.frequency, target, 3, this.audioCtx.currentTime);
   }
 
@@ -585,6 +586,11 @@ export class DreamAudioEngine {
 
         this.duckBed(true, token);
         source.start();
+        const room = PORTAL_BY_ID[this.activePortalId];
+        const number = room?.roomCues?.[clipKey];
+        if (number && this.activeSoundscapeId === room.id) {
+          this._playRoomDetail(room, number, token);
+        }
 
         if (cueMap && clipKey && cueMap[clipKey]) {
           this._schedulePortalCues(cueMap[clipKey], token);
@@ -824,7 +830,61 @@ export class DreamAudioEngine {
     }
   }
 
-  _startSoundscape(portalId, token, targetMasterGain = null) {
+  async _playRoomDetail(room, number, token) {
+    const version = this.soundscapeToken;
+    const path = room.audioDir + '/cue_' + number + '.mp3';
+    try {
+      const buffer = await this._loadClipBuffer(path, token);
+      if (!buffer || version !== this.soundscapeToken || token !== this.sessionToken) return;
+      const detail = this._trackSource(this.audioCtx.createBufferSource());
+      detail.buffer = buffer;
+      detail.connect(this.masterGain);
+      detail.onended = () => {
+        detail.disconnect();
+        this.soundscapeSources = this.soundscapeSources.filter(item => item !== detail);
+      };
+      detail.start();
+    } catch (error) {
+      console.warn('Room detail unavailable', path, error);
+    }
+  }
+
+  async _startRoom(room, token, standalone) {
+    const version = this.soundscapeToken;
+    const ctx = this.audioCtx;
+    const path = room.audioDir + '/room.mp3';
+    const current = () => this.isPlaying && this.sessionToken === token && this.soundscapeToken === version;
+    try {
+      const buffer = await this._loadClipBuffer(path, token);
+      if (!buffer || !current()) return;
+      this.clipCache.delete(path);
+      const layer = this._trackSource(ctx.createBufferSource());
+      layer.buffer = buffer;
+      layer.loop = true;
+      // Keep the soundscape slider independent of the centred narrator.
+      const fade = ctx.createGain();
+      fade.gain.setValueAtTime(0, ctx.currentTime);
+      fade.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.75);
+      layer.connect(fade).connect(this.masterGain);
+      layer.start();
+      if (standalone) {
+        let number = 1;
+        const playNext = () => {
+          if (!current() || this.sleepFadeTriggered) return;
+          this._playRoomDetail(room, number, token);
+          number = number % 3 + 1;
+          this.schedule(playNext, randomBetween(64,113)*1000, token, 'soundscape');
+        };
+        this.schedule(playNext, 3000, token, 'soundscape');
+      }
+    } catch (error) {
+      if (!current()) return;
+      if (this.sessionKind === 'episode') this.switchSoundscape('none');
+      else this.stop('Could not load this soundscape. Check your connection and try again.');
+    }
+  }
+
+  _startSoundscape(portalId, token, targetMasterGain = null, standalone = false) {
     const ctx = this.audioCtx;
     const now = ctx.currentTime;
     this.soundscapeToken++;
@@ -839,6 +899,12 @@ export class DreamAudioEngine {
     this.masterGain.gain.linearRampToValueAtTime(baseGain, now + 3.5);
     this.masterGain.connect(this.bedHighpass);
 
+    const portal = PORTAL_BY_ID[portalId];
+    rampParam(this.bedFilter.frequency, portal?.ordered ? 9100 : 1600, 0.25, now);
+    if (portal?.ordered) {
+      this.roomReady = this._startRoom(portal, token, standalone || this.sessionKind === 'episode');
+      return;
+    }
     this.pinkBuffer = getPinkNoiseBuffer(ctx, 18);
     if (['desert_caravan', 'lighthouse_watch', 'attic_library', 'nebula_cruiser'].includes(portalId)) {
       this.brownBuffer = getBrownNoiseBuffer(ctx, 18);
@@ -1841,7 +1907,7 @@ export class DreamAudioEngine {
   }
 
   async _runPortalSequence(portal, preflights, token) {
-    const depChoice = randomBetween(1, 3);
+    const depChoice = portal.ordered ? 1 : randomBetween(1, 3);
     const depKey = `departure_${depChoice}`;
     const depPath = `${portal.audioDir}/${depKey}.${AUDIO_EXT}`;
 
@@ -1851,6 +1917,11 @@ export class DreamAudioEngine {
       this.prefetchClip(depPath, token);
     }
 
+    if (portal.ordered) {
+      this.prefetchClip(portal.audioDir + '/cue_1.mp3', token);
+      await this.roomReady;
+      if (!this.isPlaying || token !== this.sessionToken) return;
+    }
     this.onStatus(`Settling into ${portal.title}...`);
     if (!(await this.waitSeconds(3, token))) return;
 
@@ -1861,14 +1932,14 @@ export class DreamAudioEngine {
       this.setPortalAtmosphere(portal.atmosphere.departure);
     }
     this.setEyelidPhase('departure', token);
-    this.onStatus(`Phase 1: ${portal.boardingLabel}...`);
+    this.onStatus(portal.ordered ? portal.boardingLabel : `Phase 1: ${portal.boardingLabel}...`);
 
     const allDrifts = Array.from(
       { length: portal.driftPool },
       (_, i) => `drift_${String(i + 1).padStart(2, '0')}`
     );
-    const tonightDrifts = shuffle(allDrifts).slice(0, portal.driftCount);
-    const seedChoice = randomBetween(1, 3);
+    const tonightDrifts = portal.ordered ? allDrifts : shuffle(allDrifts).slice(0, portal.driftCount);
+    const seedChoice = portal.ordered ? 1 : randomBetween(1, 3);
     const seedPath = `${portal.audioDir}/lucid_seed_${seedChoice}.${AUDIO_EXT}`;
 
     const playedDep = await this.playVoicePath(
@@ -1879,6 +1950,10 @@ export class DreamAudioEngine {
       portal.cueMap,
       portal.lpHz
     );
+    if (!playedDep && portal.ordered && this.isPlaying && token === this.sessionToken) {
+      this.stop('Narration unavailable. Try again or choose Sounds only.');
+      return;
+    }
     if (!playedDep && depChoice !== 1 && this.isPlaying && token === this.sessionToken) {
       await this.playVoicePath(
         `${portal.audioDir}/departure_1.${AUDIO_EXT}`,
@@ -1895,10 +1970,12 @@ export class DreamAudioEngine {
       const clipKey = tonightDrifts[i];
       const clipPath = `${portal.audioDir}/${clipKey}.${AUDIO_EXT}`;
       this.prefetchClip(clipPath, token);
+      const detail = portal.roomCues?.[clipKey];
+      if (detail) this.prefetchClip(portal.audioDir + '/cue_' + detail + '.mp3', token);
 
       const [minGap, maxGap] = i < portal.lateIndex ? portal.gaps.early : portal.gaps.late;
       const gap = randomBetween(minGap, maxGap);
-      this.onStatus(`Phase 2: ${portal.driftLabel} (${i + 1}/${tonightDrifts.length}) — ${portal.pauseNote}`);
+      this.onStatus(portal.ordered ? (i < portal.lateIndex ? portal.driftLabel : portal.pauseNote) : `Phase 2: ${portal.driftLabel} (${i + 1}/${tonightDrifts.length}) — ${portal.pauseNote}`);
       if (!(await this.waitSeconds(gap, token))) return;
 
       if (i === 0) {
@@ -1916,7 +1993,7 @@ export class DreamAudioEngine {
         this.setEyelidPhase('late', token);
       }
 
-      this.onStatus(`Phase 2: ${portal.driftLabel} (${i + 1}/${tonightDrifts.length})`);
+      this.onStatus(portal.ordered ? (i < portal.lateIndex ? portal.driftLabel : portal.pauseNote) : `Phase 2: ${portal.driftLabel} (${i + 1}/${tonightDrifts.length})`);
       await this.playVoicePath(clipPath, portal.volumes.drift, token, clipKey, portal.cueMap, portal.lpHz);
     }
 
@@ -1926,13 +2003,18 @@ export class DreamAudioEngine {
     }
     this.setEyelidPhase('lucid', token);
     this.prefetchClip(seedPath, token);
-    this.onStatus('Phase 3: Deepening Hypnagogia...');
+    this.onStatus(portal.ordered ? 'Settling into the quiet' : 'Phase 3: Deepening Hypnagogia...');
     if (!(await this.waitSeconds(randomBetween(portal.gaps.seed[0], portal.gaps.seed[1]), token))) return;
 
-    this.onStatus('Phase 3: Planting Lucid Seed...');
+    this.onStatus(portal.ordered ? 'Goodnight' : 'Phase 3: Planting Lucid Seed...');
     await this.playVoicePath(seedPath, portal.volumes.seed, token, null, null, portal.lpHz);
 
-    this._fadeOutSoundscape(token, 480, 'Phase 4: 8-Minute Soundscape Fade to Silence');
+    if (token !== this.sessionToken || !this.isPlaying) return;
+    if (portal.ordered && this.sleepTimerMinutes > 0) {
+      this.onStatus(portal.pauseNote);
+      return;
+    }
+    this._fadeOutSoundscape(token, 480, portal.ordered ? 'Fading into silence' : 'Phase 4: 8-Minute Soundscape Fade to Silence');
   }
 
   _fadeOutSoundscape(token, fadeSeconds = 480, label = 'Fading to silence...') {
@@ -1992,7 +2074,7 @@ export class DreamAudioEngine {
     }
 
     this._initBuses();
-    this._startSoundscape(portalId, token);
+    this._startSoundscape(portalId, token, null, preflights.soundsOnly);
     this._startKeepalive();
     this._updateMediaSession({ title: portal.title, subtitle: portal.subtitle }, 'playing');
 

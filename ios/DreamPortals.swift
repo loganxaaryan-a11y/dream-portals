@@ -81,15 +81,26 @@ struct Shelf: View {
                         Toggle("Sounds only",isOn:$ambience).tint(.indigo)
                     }
                     if Listen.all.isEmpty { Text("The catalogue is unavailable.") }
+                    if !library {
+                        HStack {
+                            Text("Night Windows").font(.system(.title2,design:.serif))
+                            Spacer()
+                            Label("Stereo", systemImage:"headphones").font(.footnote).foregroundStyle(gold)
+                        }
+                    }
                     LazyVStack(spacing:18) {
                         ForEach(Listen.all.filter { $0.isWorld != library }) { item in
+                            if item.id == "moon_bus" {
+                                Text("Explore worlds").font(.system(.title2,design:.serif))
+                                    .frame(maxWidth:.infinity,alignment:.leading).padding(.top,8)
+                            }
                             Button { play(item) } label: {
                                 ZStack(alignment: .bottomLeading) {
                                     Artwork(cover:item.cover)
                                     LinearGradient(colors:[.clear,.black.opacity(0.87)], startPoint:.center, endPoint:.bottom)
                                     HStack {
                                         VStack(alignment:.leading,spacing:5) {
-                                            Text(item.isWorld && ambience ? "Sounds only" : item.subtitle)
+                                            Text(item.isWorld && ambience && !item.isWindow ? "Sounds only" : item.subtitle)
                                                 .font(.subheadline).foregroundStyle(gold)
                                             Text(item.name).font(.system(.title2,design:.serif))
                                                 .multilineTextAlignment(.leading)
@@ -137,7 +148,11 @@ struct Controls: View {
             } else if let item = player.track {
                 ScrollView {
                     VStack(spacing:20) {
-                        Artwork(cover:item.cover).frame(height:175).clipShape(RoundedRectangle(cornerRadius:18))
+                        Artwork(cover:item.cover)
+                            .overlay {
+                                if item.isWindow && !player.paused { WindowWeather(world:item.id) }
+                            }
+                            .frame(height:item.isWindow ? 218 : 175).clipShape(RoundedRectangle(cornerRadius:18))
                         Text(item.name).font(.system(.title,design:.serif))
                         Text(String(format:"%d:%02d remaining",Int(player.remaining)/60,Int(player.remaining)%60))
                             .monospacedDigit().foregroundStyle(gold)
@@ -160,6 +175,9 @@ struct Controls: View {
                         }
                         Picker("Background",selection:$player.mix.bed) {
                             if !item.isWorld { Text("Voice only").tag("none") }
+                            ForEach(Listen.all.filter { $0.isWindow }) { world in
+                                Text(world.name).tag(world.bed)
+                            }
                             Text("Rain").tag("rain")
                             Text("Ocean").tag("tide")
                             Text("Night train").tag("cabin")
@@ -176,5 +194,35 @@ struct Controls: View {
                 }
             }
         }.tint(gold)
+    }
+}
+
+// A light layer over the illustration. Respect Reduce Motion and the black dim screen.
+private struct WindowWeather: View {
+    let world: String
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    var body: some View {
+        if !reduce {
+            TimelineView(.animation(minimumInterval:1.0/20)) { frame in
+                Canvas { context, size in
+                    let t = frame.date.timeIntervalSinceReferenceDate
+                    let rain = world == "midnight_tokyo"
+                    let sea = world == "underwater_hotel"
+                    let height = Double(size.height) * (rain ? 0.80 : 0.70)
+                    let width = Double(size.width) * (world == "norwegian_cabin" ? 0.63 : 1)
+                    for i in 0..<64 {
+                        let f = Double(i)
+                        let speed = (rain ? 57.0 : 8.0) + f.truncatingRemainder(dividingBy: 11)
+                        let drift = rain ? 0 : 6 * sin(t * 0.47 + f)
+                        let x = (f * 137.51).truncatingRemainder(dividingBy:width) + drift
+                        let pos = (t * speed + f * 97.43).truncatingRemainder(dividingBy:height)
+                        let y = sea ? height - pos : pos
+                        let alpha = (rain ? 0.19 : 0.37) * sin(.pi * pos / height)
+                        let rect = CGRect(x:CGFloat(x),y:CGFloat(y),width:rain ? 0.8 : 2,height:rain ? 9 : 2)
+                        context.fill(Path(ellipseIn:rect),with:.color(.white.opacity(alpha)))
+                    }
+                }
+            }.allowsHitTesting(false).accessibilityHidden(true)
+        }
     }
 }

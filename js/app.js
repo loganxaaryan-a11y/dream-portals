@@ -3,7 +3,7 @@
 // Sound Portals, Sleep Log, Voice Pace, Auto-Rewind, OLED Auto-Dim,
 // Offline PWA caching, and Dream Portals+ browser preview.
 
-import { PORTALS, PORTAL_BY_ID } from './portals.js';
+import { PORTALS, PORTAL_BY_ID, NIGHT_WINDOWS } from './portals.js';
 import {
   EPISODES,
   EPISODE_BY_ID,
@@ -310,7 +310,7 @@ function openPlusModal(contextText = DEFAULT_PLUS_CONTEXT) {
   const m = getMembership();
   plusContext.textContent = m.available ? contextText : m.daysLeft
     ? `You have ${m.daysLeft} days left on this browser. Enjoy the full collection.`
-    : 'Your preview has ended. You can keep four worlds and eight library sessions free.';
+    : 'Your preview has ended. You can keep seven worlds and eight library sessions free.';
   plusCta.textContent = m.available ? 'Start 30-day preview' : 'Back to listening';
   plusReassure.textContent = 'No card, charges or automatic renewal. This preview is saved in this browser only.';
   if (!plusModal.open) plusModal.showModal();
@@ -467,7 +467,7 @@ function renderCheckIn() {
 // --- Tonight’s Pick ---
 function renderSmartPick() {
   const { portal, reason } = getSmartPick();
-  smartPickSlot.hidden = getFavorites().size === 0 || portal.id === 'moon_bus';
+  smartPickSlot.hidden = getFavorites().size === 0 || portal.id === featured.id;
   const locked = isPortalLocked(portal.id);
   smartPickSlot.replaceChildren();
   const btn = document.createElement('button');
@@ -489,6 +489,11 @@ function renderSmartPick() {
 // --- Portal Cards (with Favorites pinned to top) ---
 function renderPortalCards() {
   const favs = getFavorites();
+  const starred = favs.has('portal:' + featured.id);
+  const favorite = $('#feature-fav');
+  favorite.setAttribute('aria-label', (starred ? 'Remove ' : 'Add ') + featured.title + ' favorite');
+  favorite.setAttribute('aria-pressed', String(starred));
+  favorite.textContent = starred ? '★' : '☆';
   const sorted = [...PORTALS].sort((a, b) => {
     const af = favs.has(`portal:${a.id}`) ? 1 : 0;
     const bf = favs.has(`portal:${b.id}`) ? 1 : 0;
@@ -500,7 +505,7 @@ function renderPortalCards() {
 
   const frag = document.createDocumentFragment();
   for (const portal of sorted) {
-    if (portal.id === 'moon_bus') continue;
+    if (portal.id === featured.id) continue;
     const isFav = favs.has(`portal:${portal.id}`);
     const locked = isPortalLocked(portal.id);
     const row = document.createElement('div');
@@ -1062,7 +1067,7 @@ function startPortal(portalId) {
 
   if (isPortalLocked(portal.id)) {
     openPlusModal(
-      `Unlock "${portal.title}" and all 10 sleep soundscapes, with separate voice and ambience controls.`
+      `Unlock "${portal.title}" and all ${PORTALS.length} sleep soundscapes, with separate voice and ambience controls.`
     );
     return;
   }
@@ -1269,8 +1274,40 @@ function coverFor(ep) {
 }
 
 let soundsOnly = false;
+const windowButtons = [...document.querySelectorAll('#window-picker button')];
+const feature = $('#feature');
+let featured = NIGHT_WINDOWS[0];
+function showWindow(id) {
+  featured = NIGHT_WINDOWS.find(item => item.id === id) || NIGHT_WINDOWS[0];
+  feature.dataset.world = featured.id;
+  feature.style.setProperty('--accent', featured.accent);
+  feature.style.backgroundImage = 'url("covers/' + featured.id + '.webp")';
+  $('#featured-title').textContent = featured.title;
+  $('.feature-copy p').textContent = soundsOnly ? featured.subtitle : featured.description;
+  for (const button of windowButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.world === featured.id));
+  }
+}
+for (const button of windowButtons) {
+  button.onclick = () => {
+    showWindow(button.dataset.world);
+    const url = new URL(location.href);
+    url.searchParams.set('world', featured.id);
+    history.replaceState(null, '', url);
+    renderPortalCards();
+    renderSmartPick();
+  };
+}
+$('#feature-fav').onclick = () => {
+  toggleFavorite('portal:' + featured.id);
+  renderPortalCards();
+  renderSmartPick();
+};
+showWindow(new URLSearchParams(location.search).get('world'));
+
 function changeJourneyMode(ambient) {
   soundsOnly = ambient;
+  $('.feature-copy p').textContent = ambient ? featured.subtitle : featured.description;
   $('#narrated').setAttribute('aria-pressed', String(!ambient));
   $('#ambient').setAttribute('aria-pressed', String(ambient));
   $('#ambient-note').hidden = !ambient;
@@ -1281,7 +1318,7 @@ function changeJourneyMode(ambient) {
 $('#ambient').onclick = () => changeJourneyMode(true);
 $('#narrated').onclick = () => changeJourneyMode(false);
 $('#tone').onchange = () => applyAudioPrefs();
-$('#board').onclick = () => startPortal('moon_bus');
+$('#board').onclick = () => startPortal(featured.id);
 $('#fine').ontoggle = () => scheduleHide(7000);
 for(const button of document.querySelectorAll('#timer-open,.quiet-footer .settings-btn,.world-head .settings-btn')) {
   button.onclick = () => $('#preferences').showModal();

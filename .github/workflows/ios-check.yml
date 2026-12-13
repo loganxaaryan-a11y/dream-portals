@@ -20,6 +20,7 @@ jobs:
           set -euo pipefail
           plutil -lint ios/Info.plist
           node tests/web.mjs
+          node tests/windows.mjs
           node tools/catalog.mjs
           git diff --exit-code ios/catalog.json
           xcodebuild -project ios/DreamPortals.xcodeproj -target DreamPortals -configuration Debug -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO SYMROOT="$RUNNER_TEMP/Build" build

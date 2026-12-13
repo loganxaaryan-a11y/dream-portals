@@ -1,4 +1,4 @@
-// Declarative configuration and described-action SFX cue maps for all 10 Dream Portals.
+// Declarative configuration and described-action SFX cue maps for all Dream Portals.
 
 export const AUDIO_EXT = 'mp3';
 
@@ -58,7 +58,38 @@ export const LANTERN_SFX_CUES = {
   drift_27: [{ type: 'bridge_hollow', delay: 1.8, gain: 0.08 }],
 };
 
+// Night Windows has a continuous narrative. The order and the three effects
+// correspond to paragraphs 1, 6 and 11 of each script in tools/worlds.
+export const NIGHT_WINDOWS = [
+  {
+    id: 'midnight_tokyo', title: 'Midnight Tokyo', emoji: '🌃', accent: '#ffbccc',
+    subtitle: 'Rain on glass · Distant trains',
+    description: 'Curl up by a rain-streaked window as a ribbon of train lights winds through Tokyo.',
+    boardingLabel: 'Above the rooftops', driftLabel: 'City lights', pauseNote: 'Rain on glass',
+  },
+  {
+    id: 'norwegian_cabin', title: 'Norwegian Cabin', emoji: '🏔️', accent: '#a3dfcd',
+    subtitle: 'Birch fire · Snow in the pines',
+    description: 'A birch fire settles in the stove. Across the fjord, the northern lights unfurl over the snow.',
+    boardingLabel: 'By the fire', driftLabel: 'Northern lights', pauseNote: 'Snow in the pines',
+  },
+  {
+    id: 'underwater_hotel', title: 'Underwater Hotel', emoji: '🐋', accent: '#86dfe7',
+    subtitle: 'Ocean currents · Whale song',
+    description: 'Watch moonlight ripple across the sheets as a whale and her calf glide past your window.',
+    boardingLabel: 'Below the waves', driftLabel: 'Moonlit water', pauseNote: 'Ocean currents',
+  },
+].map(world => ({
+  ...world, ordered: true, audioDir: 'audio/' + world.id,
+  driftPool: 14, driftCount: 14, lateIndex: 7,
+  volumes: { departure: 0.85, drift: 0.78, seed: 0.59 },
+  gaps: { early: [9, 16], late: [18, 28], seed: [28, 35] },
+  atmosphere: { init: 1, departure: 1, early: 1, late: 0.91, lucid: 0.82 },
+  roomCues: { departure_1: 1, drift_05: 2, drift_10: 3 },
+}));
+
 export const PORTALS = [
+  ...NIGHT_WINDOWS,
   {
     id: 'moon_bus',
     emoji: '🚌',

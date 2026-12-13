@@ -8,7 +8,7 @@ import {recordSession,getPendingCheckIn,getPendingVoiceFeedback,updateSessionEnd
 import {DreamAudioEngine} from '../js/audio-engine.js';
 const memory=new Map();
 globalThis.localStorage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
-assert.equal(PORTALS.filter(p=>!isPortalLocked(p.id)).length,4);
+assert.equal(PORTALS.filter(p=>!isPortalLocked(p.id)).length,7);
 assert.equal(EPISODES.filter(e=>!isEpisodeLocked(e.id)).length,8);
 const key='dream-portals-membership-v1';
 memory.set(key,JSON.stringify({tier:'pro',plan:'annual'}));

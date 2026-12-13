@@ -1,6 +1,6 @@
 // The public site is a preview. It never verifies payments or issues purchases.
 // Native paid access requires a verified StoreKit transaction and is kept separate.
-export const FREE_PORTAL_IDS = new Set(['moon_bus','attic_library','rainforest','sailboat']);
+export const FREE_PORTAL_IDS = new Set(['midnight_tokyo','norwegian_cabin','underwater_hotel','moon_bus','attic_library','rainforest','sailboat']);
 export const FREE_EPISODE_IDS = new Set([
   'nidra_deep_sleep','savasana_winddown','stoic_evening','silk_road_caravans',
   'sleeping_brain','voyager_interstellar','deep_sea_trenches','bamboo_cutter',

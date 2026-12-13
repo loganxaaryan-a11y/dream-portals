@@ -1,12 +1,12 @@
 // Cache only this app. GitHub Pages projects share origin storage.
-const SHELL = 'dream-portals-shell-v11';
+const SHELL = 'dream-portals-shell-v12';
 const AUDIO = 'dream-portals-audio-v5';
 const assets = [
   './','./index.html','./styles.css','./night.css','./privacy.html','./icon.svg',
   './icon-180.png','./icon-192.png','./icon-512.png','./manifest.webmanifest',
   './audio/library/manifest.json',
   ...['app','membership','audio-engine','library','portals','sleep-log','visuals'].map(n=>'./js/'+n+'.js'),
-  ...['moon_bus','airship','attic_library','desert_caravan','rainforest','sailboat',
+  ...['midnight_tokyo','norwegian_cabin','underwater_hotel','moon_bus','airship','attic_library','desert_caravan','rainforest','sailboat',
     'nebula_cruiser','lighthouse_watch','lantern','snowpiercer'].map(n=>'./covers/'+n+'.webp')
 ];
 

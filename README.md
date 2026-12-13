@@ -6,7 +6,7 @@ Live site: <https://loganxaaryan-a11y.github.io/dream-portals/>
 
 ## Modes
 
-### 1. Dream Portals (10 Zero-Thought Sleep Journeys)
+### 1. Dream Portals (13 Sleep Journeys)
 1. **Bus to the Moon** — Low cabin hum, subtle binaural drift, soft starlight air hiss
 2. **Train to the Rainforest** — Warm rain on a glass sleeper roof, organic rail clack, distant frogs and canopy breeze
 3. **Sailboat on a Quiet Bay** — Cedar hull resonance, gentle water lap, night cove wind
@@ -17,17 +17,20 @@ Live site: <https://loganxaaryan-a11y.github.io/dream-portals/>
 8. **Snowpiercer Observatory** — Heavy rail cadence, muffled blizzard wind, radiator warmth
 9. **Lantern Canal** — Gentle oar dips, canal water lap, soft night air
 10. **Deep-Space Nebula Cruiser** — Beatless brown-noise dust wash, low hull thrum, warm cabin air
+11. **Midnight Tokyo** — Rain on the window, passing trains and distant traffic
+12. **Norwegian Cabin** — A birch fire, snow in the pines and a settling timber
+13. **Underwater Hotel** — A whale and her calf, silver fish and slow currents
 
 Optional pre-flights: `+ 3m Body Unwind` (10 steps) and `+ 5m Mind Shuffle` (25 randomized cognitive shuffle prompts).
 
 ### 2. Night Library (20 Guided Sessions & Bedtime Listens + Mix & Match)
-Calm bedtime listens across **Philosophy**, **History**, **Psychology**, **Cosmology**, **Nature & Earth**, and **Stories & Myth**. Pair any listen with **any of the 10 soundscapes**, or listen to the voice alone. Includes scrubbing, gentle resume, and offline saving.
+Calm bedtime listens across **Philosophy**, **History**, **Psychology**, **Cosmology**, **Nature & Earth**, and **Stories & Myth**. Pair any listen with **any of the 13 soundscapes**, or listen to the voice alone. Includes scrubbing, gentle resume, and offline saving.
 
 ### 3. Sleep Log & Tonight’s Pick
 A private, on-device morning check-in (*Fell asleep fast / Took a while / Still awake*) that remembers which journeys work best for you and suggests **Tonight’s Pick**.
 
 ## Key Features
-- **Immersive Animations Mode (`js/visuals.js`):** 10 gentle, ultra-dim OLED night scenes + optional **Breathing Pacer** (`4–6 Calm` / `4–7–8 Deep`), while **Sleep Mode** remains true `#000` black with no animation.
+- **Immersive Animations Mode (`js/visuals.js`):** 13 gentle, ultra-dim OLED night scenes + optional **Breathing Pacer** (`4–6 Calm` / `4–7–8 Deep`), while **Sleep Mode** remains true `#000` black with no animation.
 - **Headphone vs. Nightstand Speaker Mix:** Speaker mode filters sub-bass (`115 Hz` high-pass), removes binaural beats to avoid mono phase beating, adds subtle mid-range vocal clarity, and applies a gentle ceiling compressor.
 - **Bedside Controls:** Pause/Resume (freezes Web Audio + timers + episodes), separate Voice & Ambience sliders, Sleep Timer (`5`/`15`/`30`/`45`/`60 min` with gentle 20s fade), Media Session lock-screen controls, Screen Wake Lock in Immersive mode, and Favorites.
 - **Offline PWA (`sw.js`, `manifest.webmanifest`):** Caches the app shell and explicitly saved library MP3s for Airplane Mode.
@@ -47,10 +50,18 @@ A private, on-device morning check-in (*Fell asleep fast / Took a while / Still 
 
 Tonight offers guided journeys or sounds alone. The automatic timer ends at the track boundary or runs for 30 minutes for standalone ambience. Save a bedside mix to replay it with your voice tone, levels, timer, display and background. The filters change the existing sound, not the speaker.
 
-Four worlds and eight sessions are free. The other sessions and offline saves have a 30-day, browser-local preview. There is no purchase, renewal or billing on the website. A public static host cannot protect the recordings or enforce paid access. Do not ship commercial masters to this public directory without distribution rights.
+Seven worlds and eight sessions are free. The other sessions and offline saves have a 30-day, browser-local preview. There is no purchase, renewal or billing on the website. A public static host cannot protect the recordings or enforce paid access. Do not ship commercial masters to this public directory without distribution rights.
 
 Run `node tests/web.mjs` with Node 22 or later from this directory. Bump the shell version in sw.js whenever changing the offline assets or app code. Preserve the audio cache for saved sessions.
 
 ## iPhone
 
 Open `ios/DreamPortals.xcodeproj` in Xcode with the complete audio directory checked out. Read the [iPhone release guide](RELEASE.md) for local StoreKit testing, the proposed monthly plan, voice production and the App Store draft.
+
+### Night Windows
+
+Choose Tokyo, Cabin or Ocean at the top of Tonight. Each has a guided story and a stereo ambience mode. Pick Immersive in playback settings for the moving scene. The default display goes black. For a direct link use the world selector and copy the page address.
+
+The scripts in `tools/worlds` are ordered by paragraph. The first paragraph plays as the arrival, followed by 14 scenes and a closing line. Cues accompany the opening, fifth scene and tenth scene. The 96-second stereo room loops independently and the soundscape volume controls all effects. In sounds-only mode, the time between details varies. Narration uses the same Kokoro voice and speed as Bus to the Moon, rendered once with no runtime voice service.
+
+The audio workflow builds 60 MP3 files in a separate review branch. Check the audio before incorporating it into a release. Use `node tests/web.mjs`, `node tests/windows.mjs` and `node tools/catalog.mjs` from the repository root to check a full checkout and refresh the iPhone catalogue.

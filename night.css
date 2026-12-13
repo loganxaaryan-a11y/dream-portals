@@ -18,7 +18,7 @@ button,select{touch-action:manipulation}
 .tab-btn,.tab-btn.active{position:relative;padding:0 9px;font-size:1rem;background:none;box-shadow:none;font-weight:500}
 .tab-btn.active{color:var(--accent)}
 .tab-btn.active:after{content:'';position:absolute;bottom:0;left:12%;right:12%;height:2px;background:var(--accent);border-radius:10px}
-#feature{min-height:clamp(340px,33vw,470px);padding:clamp(32px,5vw,76px);border-radius:26px;display:flex;align-items:center;isolation:isolate;position:relative;overflow:hidden;background:#0d1735 url("covers/moon_bus.webp") 66% 60%/cover}
+#feature{min-height:clamp(340px,33vw,470px);padding:clamp(32px,5vw,76px);border-radius:26px;display:flex;align-items:center;isolation:isolate;position:relative;overflow:hidden;background:#0d1735 url("covers/midnight_tokyo.webp") 66% 60%/cover}
 #feature:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#060d27a8,transparent 70%),linear-gradient(0deg,#08143055,transparent 35%);z-index:-1}
 .feature-copy{max-width:58%}
 .overline{font:600 .8rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
@@ -140,3 +140,49 @@ button,select{touch-action:manipulation}
   #feature:before{background:linear-gradient(0deg,#101d3c 0%,#101d3c 34%,#101d3cc9 45%,transparent 59%)}
 }
 @media(max-width:380px){#feature{background-size:auto 59%}}
+
+/* Night Windows */
+#feature{--accent:#ffbccc;--focus:75%;background-position:var(--focus) 45%}
+#feature[data-world="norwegian_cabin"]{--focus:88%}
+#feature[data-world="underwater_hotel"]{--focus:78%}
+#feature .overline{display:flex;align-items:center;gap:9px}
+#feature h2{font-size:clamp(2.65rem,5.3vw,4.8rem)}
+#feature:before{background:linear-gradient(90deg,#040d23cf,transparent 69%),linear-gradient(0deg,#080c1952,transparent 36%)}
+#feature-fav{width:46px;height:46px;min-height:46px;padding:0;font-size:1.55rem;color:white}
+#feature-fav:hover,#feature-fav[aria-pressed="true"]{color:var(--accent)}
+#window-picker{display:flex;position:absolute;bottom:24px;right:24px;border:1px solid #ffffff40;backdrop-filter:blur(18px);background:#061125b8;border-radius:40px;padding:3px;box-shadow:0 3px 24px #0002}
+#window-picker button{border:0;border-radius:40px;background:transparent;padding:0 18px;min-height:42px;font:550 .94rem var(--sans);color:#f3f6ff;cursor:pointer}
+#window-picker button:hover{background:#ffffff1a}
+#window-picker button[aria-pressed="true"]{background:var(--accent);color:#12192c}
+.portal-card img{object-position:72% center}
+@media(max-width:760px){
+  #feature{background-position:var(--focus) top;min-height:460px;background-size:auto 70%}
+  #feature:before{background:linear-gradient(0deg,#0e1b36 0%,#0e1b36 30%,#0e1b36bc 46%,transparent 66%)}
+  #feature h2{font-size:clamp(1.96rem,8.8vw,3.1rem)}
+  #window-picker{top:16px;left:50%;transform:translateX(-50%);bottom:auto;right:auto}
+  #window-picker button{font-size:.9rem;padding:0 15px}
+  #feature-fav{margin-left:auto}
+  .feature-copy{width:100%;text-shadow:0 1px 12px #030c21}
+  .feature-copy p{max-width:40ch;min-height:4.2em}
+}
+@media(max-width:370px){
+  #feature h2{font-size:8.18vw}
+  .feature-actions{gap:5px}
+  .feature-actions button{padding:0 10px}
+  #feature-fav{width:39px}
+  #window-picker button{padding:0 11px}
+}
+#scene-canvas[data-scene="midnight_tokyo"]{background:url("covers/midnight_tokyo.webp") 72% 46%/cover}
+#scene-canvas[data-scene="norwegian_cabin"]{background:url("covers/norwegian_cabin.webp") 78% 46%/cover}
+#scene-canvas[data-scene="underwater_hotel"]{background:url("covers/underwater_hotel.webp") 71% 46%/cover}
+.feature-actions button{white-space:nowrap;flex-shrink:0}
+@media(max-width:440px){
+  .feature-actions{gap:6px}
+  .feature-actions button{font-size:.88rem;padding:0 13px;gap:6px}
+  #feature-fav{width:40px}
+}
+@media(max-width:354px){
+  #board,#timer-open{padding:0 9px;font-size:.83rem}
+  #board svg{width:14px}
+  #timer-open svg{display:none}
+}

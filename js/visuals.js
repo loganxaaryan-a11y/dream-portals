@@ -1,4 +1,4 @@
-// OLED-safe ultra-dim night scenes for each of the 10 Dream Portals
+// OLED-safe ultra-dim night scenes for each Dream Portal
 // plus an optional slow Breathing Pacer halo (4-6 calm exhale or 4-7-8 deep relax).
 
 function hexToRgb(hex) {
@@ -41,6 +41,7 @@ export class NightVisualEngine {
   configure({ sceneId, accent, animate, breathMode }) {
     const sceneChanged = sceneId && sceneId !== this.sceneId;
     if (sceneId) this.sceneId = sceneId;
+    this.canvas.dataset.scene = this.sceneId;
     if (accent) {
       this.accent = accent;
       this.rgb = hexToRgb(accent);
@@ -53,7 +54,10 @@ export class NightVisualEngine {
     }
     this._updateBreathLabel('');
     if (this.running) {
-      this.drawFrame(performance.now());
+      if (!this.rafId && (this.animate || this.breathMode !== 'off')) {
+        this.stop();
+        this.start();
+      } else this.drawFrame(performance.now());
     }
   }
 
@@ -166,6 +170,11 @@ export class NightVisualEngine {
     ctx.fillRect(0, 0, w, h);
 
     switch (this.sceneId) {
+      case 'midnight_tokyo':
+      case 'norwegian_cabin':
+      case 'underwater_hotel':
+        this._drawWindow(ctx, w, h, t);
+        break;
       case 'moon_bus':
       case 'nebula_cruiser':
         this._drawSpace(ctx, w, h, t, r, g, b, this.sceneId === 'nebula_cruiser');
@@ -201,6 +210,70 @@ export class NightVisualEngine {
     } else {
       this._updateBreathLabel('');
     }
+  }
+
+  _drawWindow(ctx, w, h, t) {
+    // Artwork stays still. Work in image coordinates so weather stays on
+    // the glass when the viewport switches between landscape and portrait.
+    const rain = this.sceneId === 'midnight_tokyo';
+    const sea = this.sceneId === 'underwater_hotel';
+    const artHeight = rain || sea ? 681 : 682;
+    const scale = Math.max(w/1600, h/artHeight);
+    const left = (w-1600*scale) * (rain ? .72 : sea ? .71 : .78);
+    const top = (h-artHeight*scale) * .46;
+    ctx.save();
+    ctx.translate(left,top);
+    ctx.scale(scale,scale);
+    if (!rain && !sea) {
+      const glow = ctx.createRadialGradient(1398,477,4,1398,477,251);
+      glow.addColorStop(0, 'rgba(255,158,56,'+(.25+.06*Math.sin(t*3.7)+.03*Math.cos(t*5.7))+')');
+      glow.addColorStop(1,'rgba(244,112,22,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(1147,226,502,502);
+    }
+    ctx.beginPath();
+    if (rain) ctx.rect(396,0,1175,526);
+    else if (sea) ctx.rect(450,0,1130,448);
+    else ctx.rect(526,0,744,430);
+    ctx.clip();
+    if (sea) {
+      for (let i=0; i<7; i++) {
+        const x = 947 + i*117 + 31*Math.sin(t*.21 + i*.81);
+        const beam = ctx.createLinearGradient(x,0,x-174,422);
+        beam.addColorStop(0,'rgba(152,244,255,'+(.12+.061*Math.sin(t*.33+i))+')');
+        beam.addColorStop(1,'rgba(110,245,255,0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(x,-8);
+        ctx.lineTo(x+19,-8);
+        ctx.lineTo(x-166,433);
+        ctx.lineTo(x-270,433);
+        ctx.fill();
+      }
+    }
+    for (const p of this.particles) {
+      const drift = Math.sin(p.phase + t*(.2+p.speed*.27));
+      const x = (rain ? 396 : sea ? 450 : 526) + p.x/w*(rain ? 1175 : sea ? 1130 : 744);
+      if (rain) {
+        // Thin rivulets linger before running down the window.
+        const cycle = (p.y/h + t*(.028+p.speed*.054))%1;
+        const y = 595*cycle**1.75;
+        ctx.fillStyle = 'rgba(236,212,255,'+p.alpha*.83+')';
+        ctx.beginPath();
+        ctx.ellipse(x+drift,y,p.r*.66,p.r,0,0,Math.PI*2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(217,208,255,'+p.alpha*.51+')';
+        ctx.fillRect(x+drift,y-p.len*cycle,.72,p.len*cycle);
+      } else {
+        const y = (p.y/h*475 + t*(sea ? 5 : 19)*(.45+p.speed)) % 475;
+        ctx.fillStyle = sea ? '#b7ffff' : '#eefbff';
+        ctx.globalAlpha = p.alpha*(.73+.25*drift);
+        ctx.beginPath();
+        ctx.arc(x+drift*p.len*.53,sea ? 460-y : y,p.r*(sea ? .59 : 1),0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
   }
 
   _drawSpace(ctx, w, h, t, r, g, b, nebula) {
