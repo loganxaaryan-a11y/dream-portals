@@ -68,7 +68,7 @@ function finalizeActiveSession() {
   activeDurationSec = 0;
 }
 const DEFAULT_PLUS_CONTEXT =
-  'Unlock the full collection of Yoga Nidra, Savasana, guided meditation, and Night Library listens. Mix any voice with any soundscape, or listen to the voice alone.';
+  'Try the full collection for 30 days. Listen to a guided meditation or bedtime story with your choice of background sounds.';
 
 const PLAY_ICON_SVG =
   '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
@@ -309,10 +309,10 @@ function updateMembershipBadge() {
 function openPlusModal(contextText = DEFAULT_PLUS_CONTEXT) {
   const m = getMembership();
   plusContext.textContent = m.available ? contextText : m.daysLeft
-    ? `You have ${m.daysLeft} days left on this browser. Enjoy the full collection.`
-    : 'Your preview has ended. You can keep seven worlds and eight library sessions free.';
+    ? `Your preview ends in ${m.daysLeft} ${m.daysLeft === 1 ? "day" : "days"}.`
+    : 'Your preview has ended. You can still listen to 7 journeys and 8 library sessions for free.';
   plusCta.textContent = m.available ? 'Start 30-day preview' : 'Back to listening';
-  plusReassure.textContent = 'No card, charges or automatic renewal. This preview is saved in this browser only.';
+  plusReassure.textContent = 'The preview applies only to this browser. It ends automatically and costs nothing.';
   if (!plusModal.open) plusModal.showModal();
 }
 function refreshMembershipViews(statusMessage) {
@@ -364,10 +364,10 @@ function renderCheckIn() {
     const left = document.createElement('div');
     const title = document.createElement('p');
     title.className = 'checkin-title';
-    title.textContent = 'How did that voice feel?';
+    title.textContent = 'How did the narration sound?';
     const sub = document.createElement('p');
     sub.className = 'checkin-sub';
-    sub.textContent = `"${pendingVoice.title}" · One tap helps pick better nights`;
+    sub.textContent = `"${pendingVoice.title}" · Your feedback helps choose future sessions`;
     left.append(title, sub);
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
@@ -387,7 +387,7 @@ function renderCheckIn() {
       ['okay', 'Okay'],
       ['harsh', 'Too harsh'],
       ['fast', 'Too fast'],
-      ['pauses', 'Pauses weird'],
+      ['pauses', 'Awkward pauses'],
       ['clinical', 'Too clinical'],
     ].forEach(([feeling, label]) => {
       const btn = document.createElement('button');
@@ -426,7 +426,7 @@ function renderCheckIn() {
   title.textContent = `How did "${pending.title}" work for you?`;
   const sub = document.createElement('p');
   sub.className = 'checkin-sub';
-  sub.textContent = `Started ${formatRelativeDate(pending.startedAt)} · Tap to help choose tonight’s pick`;
+  sub.textContent = `Started ${formatRelativeDate(pending.startedAt)} · Your rating helps choose tonight’s session`;
   left.append(title, sub);
 
   const closeBtn = document.createElement('button');
@@ -641,7 +641,7 @@ async function refreshCachedAudioSet() {
 async function saveEpisodeOffline(episode, btn) {
   if (!isPro()) {
     openPlusModal(
-      'Save any Yoga Nidra, meditation, or Night Library episode for true Airplane Mode offline playback with Dream Portals+.'
+      'With Dream Portals+, you can save Night Library sessions to listen offline.'
     );
     return;
   }
@@ -658,7 +658,7 @@ async function saveEpisodeOffline(episode, btn) {
     await cache.put(episode.audioPath, res);
     await refreshCachedAudioSet();
     renderLibraryCards();
-    setStatus(`Saved "${episode.title}" for Airplane Mode`);
+    setStatus(`Saved "${episode.title}" for offline listening`);
   } catch {
     btn.disabled = false;
     btn.textContent = 'Retry save';
@@ -813,7 +813,7 @@ function renderSleepInsights() {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
     empty.innerHTML =
-      'No sleep sessions logged yet.<br>Start any Yoga Nidra, Night Library session, or Sound Portal tonight — next time you open the app, you can tap a 1-second sleep rating to discover what helps you fall asleep fastest.';
+      'Your sleep log is empty.<br>After you listen, come back to rate how quickly you fell asleep. Your ratings stay on this device.';
     sleepInsightsRoot.appendChild(empty);
     return;
   }
@@ -1067,7 +1067,7 @@ function startPortal(portalId) {
 
   if (isPortalLocked(portal.id)) {
     openPlusModal(
-      `Unlock "${portal.title}" and all ${PORTALS.length} sleep soundscapes, with separate voice and ambience controls.`
+      `Try “${portal.title}” and all ${PORTALS.length} journeys with or without narration.`
     );
     return;
   }
@@ -1113,7 +1113,7 @@ function startEpisode(episodeId) {
 
   if (isEpisodeLocked(ep.id)) {
     openPlusModal(
-      `Unlock "${ep.title}" and all 20 Yoga Nidra, Savasana, guided meditation, and Night Library sessions.`
+      `Listen to “${ep.title}” and the rest of the Night Library during your preview.`
     );
     return;
   }
@@ -1128,10 +1128,10 @@ function startEpisode(episodeId) {
   let resumeNote = '';
   if (startAt > 150) {
     startAt = Math.max(0, startAt - 120);
-    resumeNote = 'Resuming 2m back so you never lose the thread';
+    resumeNote = 'Replaying the last 2 minutes';
   } else if (startAt > 20) {
     startAt = Math.max(0, startAt - 15);
-    resumeNote = 'Resuming 15s back for a gentle re-entry';
+    resumeNote = 'Replaying the last 15 seconds';
   }
 
   const episodeSession = recordSession({

@@ -16,7 +16,7 @@ export const EPISODES = [
   {
     id: 'nidra_deep_sleep',
     title: 'Yoga Nidra for Deep Sleep',
-    subtitle: 'Permission to put the day down, slow breath counting, and a full body rotation into deep sleep.',
+    subtitle: 'Count your breaths, then bring your attention to each part of your body.',
     category: 'Yoga Nidra',
     emoji: '🌙',
     accent: '#7ec4a7',
@@ -29,7 +29,7 @@ export const EPISODES = [
   {
     id: 'nidra_resilience',
     title: 'Yoga Nidra for Steady Rest',
-    subtitle: 'Warmth and coolness, slow breath, and a steady twilight feeling for evening rest.',
+    subtitle: 'Notice warmth and coolness as you follow your breath.',
     category: 'Yoga Nidra',
     emoji: '🌿',
     accent: '#7ec4a7',
@@ -42,7 +42,7 @@ export const EPISODES = [
   {
     id: 'nidra_personal_restoration',
     title: 'Deep Rest Reset',
-    subtitle: 'A long lying-down restoration: orienting, intention, full body rotation, and images to rest with.',
+    subtitle: 'Set an intention, scan your body and picture a series of restful scenes.',
     category: 'Yoga Nidra',
     emoji: '✨',
     accent: '#9bd8be',
@@ -54,8 +54,8 @@ export const EPISODES = [
   },
   {
     id: 'savasana_winddown',
-    title: 'Savasana — Post-Yoga Rest',
-    subtitle: 'Lie down, let every point of contact melt into the bed, and rest without effort.',
+    title: 'Savasana After Yoga',
+    subtitle: 'Rest on your back after yoga and feel where your body meets the floor or bed.',
     category: 'Meditation',
     emoji: '🕊️',
     accent: '#d9b77c',
@@ -68,7 +68,7 @@ export const EPISODES = [
   {
     id: 'meditation_body_scan',
     title: 'Deep Body Scan',
-    subtitle: 'A quiet head-to-toe scan for the evening, one part of the body at a time.',
+    subtitle: 'Follow a guided body scan from head to toe.',
     category: 'Meditation',
     emoji: '🪷',
     accent: '#d9b77c',
@@ -81,7 +81,7 @@ export const EPISODES = [
   {
     id: 'meditation_478_anxiety',
     title: '4-7-8 Breath & Quiet Mind',
-    subtitle: 'Four slow rounds of 4-7-8 breathing, then open, quiet rest for a busy mind.',
+    subtitle: 'Practise four rounds of 4-7-8 breathing, then rest in silence.',
     category: 'Meditation',
     emoji: '🌬️',
     accent: '#8ab4e8',
@@ -94,7 +94,7 @@ export const EPISODES = [
   {
     id: 'stoic_evening',
     title: 'Marcus Aurelius & the Quiet Mind',
-    subtitle: 'Evening reflections from a tent by the Danube — sorting what you hold and closing the day’s ledger.',
+    subtitle: 'By the Danube, Marcus Aurelius reflects on what he can control and what he can leave until morning.',
     category: 'Philosophy',
     emoji: '🏛️',
     accent: '#e8c07a',
@@ -106,8 +106,8 @@ export const EPISODES = [
   },
   {
     id: 'tao_water',
-    title: 'Water & Stillness — Notes from the Tao',
-    subtitle: 'Wu wei, letting muddy water clear on its own, the value of empty space, and the uncarved block.',
+    title: 'Water and Stillness in the Tao',
+    subtitle: 'A Taoist reflection on effortless action, illustrated by a bowl of muddy water left to settle.',
     category: 'Philosophy',
     emoji: '🌊',
     accent: '#7dcfff',
@@ -120,7 +120,7 @@ export const EPISODES = [
   {
     id: 'silk_road_caravans',
     title: 'Caravans of the Ancient Silk Road',
-    subtitle: 'Dusk marches under Polaris, stone caravanserais, saffron tea, and quiet courtyards beyond Samarkand.',
+    subtitle: 'Follow a caravan past Samarkand as travellers navigate by the stars and stop for saffron tea.',
     category: 'History',
     emoji: '🐪',
     accent: '#e09a5a',
@@ -133,7 +133,7 @@ export const EPISODES = [
   {
     id: 'library_alexandria',
     title: 'The Lost Scrolls of Alexandria',
-    subtitle: 'Cedarwood cubbies, harbor lamps, Eratosthenes measuring Earth with a shadow, and the quiet halls of the Mouseion.',
+    subtitle: 'Visit the library of Alexandria and learn how Eratosthenes used shadows to measure the Earth.',
     category: 'History',
     emoji: '📜',
     accent: '#e8c07a',
@@ -146,7 +146,7 @@ export const EPISODES = [
   {
     id: 'edo_night_watch',
     title: 'Night Watchmen of Old Edo',
-    subtitle: 'Wooden clappers along dark canal lanes, persimmon paper lanterns, soba carts, and how a million-person city rested.',
+    subtitle: 'Walk the canals of old Edo with the night watchmen, past lanterns and late-night soba carts.',
     category: 'History',
     emoji: '🏮',
     accent: '#ffb86b',
@@ -159,7 +159,7 @@ export const EPISODES = [
   {
     id: 'sleeping_brain',
     title: 'How the Brain Rests in Sleep',
-    subtitle: 'How sleep sorts the day, softens feelings, and leaves the mind clearer by morning.',
+    subtitle: 'Explore the role of sleep in memory and emotion.',
     category: 'Psychology',
     emoji: '🧠',
     accent: '#73daca',
@@ -172,7 +172,7 @@ export const EPISODES = [
   {
     id: 'calm_biases',
     title: 'The Quiet Map of Cognitive Biases',
-    subtitle: 'Why the mind jumps to conclusions at night, and how noticing it makes the thoughts quieter.',
+    subtitle: 'Why do we jump to conclusions? Explore the mental shortcuts behind everyday judgments.',
     category: 'Psychology',
     emoji: '🧭',
     accent: '#a0d8ff',
@@ -185,7 +185,7 @@ export const EPISODES = [
   {
     id: 'voyager_interstellar',
     title: 'Voyager 1 Beyond the Sun',
-    subtitle: 'A 176-year alignment, Saturn’s ice rings, the Pale Blue Dot, and a Golden Record drifting between stars.',
+    subtitle: 'Follow Voyager 1 past Saturn and into interstellar space with the Golden Record on board.',
     category: 'Cosmology',
     emoji: '🛰️',
     accent: '#a78bfa',
@@ -198,7 +198,7 @@ export const EPISODES = [
   {
     id: 'how_stars_are_born',
     title: 'Inside a Stellar Nursery',
-    subtitle: 'Cold hydrogen clouds in Orion, the million-year birth of a sun, and how ancient stars forged the iron in our blood.',
+    subtitle: 'See how stars form in the gas clouds of Orion and where the iron in our blood comes from.',
     category: 'Cosmology',
     emoji: '✨',
     accent: '#c0a0ff',
@@ -211,7 +211,7 @@ export const EPISODES = [
   {
     id: 'deep_sea_trenches',
     title: 'Lanterns of the Midnight Zone',
-    subtitle: 'Marine snow, bioluminescent jellies, century-old whale falls, and timeless stillness miles beneath the waves.',
+    subtitle: 'Descend into the deep ocean to meet glowing jellyfish and the creatures that feed on whale remains.',
     category: 'Nature & Earth',
     emoji: '🌌',
     accent: '#7dcfff',
@@ -224,7 +224,7 @@ export const EPISODES = [
   {
     id: 'secret_trees',
     title: 'How Old Forests Share the Dark',
-    subtitle: 'Old forests at night: roots, fog, moss, and branches resting in the dark.',
+    subtitle: 'Explore an old forest after dark, from the moss around its roots to the fog in its branches.',
     category: 'Nature & Earth',
     emoji: '🌲',
     accent: '#73daca',
@@ -237,7 +237,7 @@ export const EPISODES = [
   {
     id: 'bamboo_cutter',
     title: 'The Bamboo Cutter & the Moon',
-    subtitle: 'A slow, atmospheric retelling of Japan’s oldest lunar folktale — misty groves and autumn moonlight.',
+    subtitle: 'In this Japanese folktale, a bamboo cutter finds a tiny girl inside a glowing stalk.',
     category: 'Stories & Myth',
     emoji: '🎋',
     accent: '#ffb86b',
@@ -250,7 +250,7 @@ export const EPISODES = [
   {
     id: 'orpheus_constellations',
     title: 'The Night Sky of Greek Myth',
-    subtitle: 'How ancient sailors and shepherds stitched the Great Bear, the Seven Sisters, Lyra, and Orion into the dark.',
+    subtitle: 'Hear the Greek myths behind the Great Bear, the Seven Sisters, Lyra and Orion.',
     category: 'Stories & Myth',
     emoji: '🌠',
     accent: '#e09a5a',
@@ -263,7 +263,7 @@ export const EPISODES = [
   {
     id: 'starlight_clockmaker',
     title: 'The Watchmaker of Tidewater Point',
-    subtitle: 'An original quiet bedtime story of a coastal watchmaker restoring a brass tide-clock that only keeps time with the moon.',
+    subtitle: 'A coastal watchmaker repairs a brass tide clock that keeps time with the moon.',
     category: 'Stories & Myth',
     emoji: '🕰️',
     accent: '#ffd166',

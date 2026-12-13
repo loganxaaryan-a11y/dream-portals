@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Dream Portals — Yoga Nidra, Deep Sleep &amp; Night Library</title>
+  <title>Dream Portals | Sleep Sounds, Meditation and Bedtime Stories</title>
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dream Portals — Yoga Nidra, Deep Sleep &amp; Night Library" />
-  <meta property="og:description" content="Yoga Nidra, Savasana, guided meditation, quiet sleep soundscapes, and a Night Library of philosophy, history, and bedtime stories. Ad-free." />
+  <meta property="og:title" content="Dream Portals | Sleep Sounds, Meditation and Bedtime Stories" />
+  <meta property="og:description" content="Listen to bedtime stories, Yoga Nidra and guided meditations without ads. Adjust the narration and background sounds separately or play sounds alone." />
   <meta property="og:url" content="https://loganxaaryan-a11y.github.io/dream-portals/" />
   <meta property="og:image" content="https://loganxaaryan-a11y.github.io/dream-portals/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dream Portals — Yoga Nidra, Deep Sleep &amp; Night Library" />
-  <meta name="twitter:description" content="Yoga Nidra, Savasana, guided meditation, quiet sleep soundscapes, and a Night Library of bedtime listens. Ad-free." />
+  <meta name="twitter:title" content="Dream Portals | Sleep Sounds, Meditation and Bedtime Stories" />
+  <meta name="twitter:description" content="Listen to bedtime stories, Yoga Nidra and guided meditations without ads. Adjust the narration and background sounds separately or play sounds alone." />
   <meta name="twitter:image" content="https://loganxaaryan-a11y.github.io/dream-portals/og-image.jpg" />
-  <meta name="description" content="Yoga Nidra, Savasana, guided meditation, quiet sleep soundscapes, and a Night Library of philosophy, history, and bedtime stories. Ad-free." />
+  <meta name="description" content="Listen to bedtime stories, Yoga Nidra and guided meditations without ads. Adjust the narration and background sounds separately or play sounds alone." />
   <meta name="theme-color" content="#090e1d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -61,7 +61,7 @@
 
     <!-- TAB 1: Guided Rest, Yoga Nidra & Night Library -->
     <section id="view-library" role="tabpanel" aria-labelledby="tab-library" hidden>
-      <div class="world-head"><h2>Night library</h2><button class="settings-btn">Playback settings</button></div>
+      <div class="world-head"><h2>Night Library</h2><button class="settings-btn">Playback settings</button></div>
       <div class="library-controls">
         <div class="category-bar" id="category-bar" role="group" aria-label="Filter topics"></div>
         <label class="mix-select-row" for="librarySoundscape">
@@ -71,7 +71,7 @@
               <circle cx="6" cy="18" r="3" />
               <circle cx="18" cy="16" r="3" />
             </svg>
-            Ambient bed
+            Background sound
           </span>
           <select id="librarySoundscape"></select>
         </label>
@@ -91,7 +91,7 @@
         <div class="feature-copy">
           <span class="overline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg> Night Windows</span>
           <h2 id="featured-title" aria-live="polite">Midnight Tokyo</h2>
-          <p>Curl up by a rain-streaked window as a ribbon of train lights winds through Tokyo.</p>
+          <p>Rain taps against the window as the last trains pass through Tokyo.</p>
           <div class="feature-actions">
             <button type="button" id="board"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2.5v15L17 10Z"/></svg><span>Play journey</span></button>
             <button type="button" id="timer-open"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 1M9 2h6"/></svg><span>Timer</span></button>
@@ -102,7 +102,7 @@
       <div id="smart-pick-slot"></div>
       <div class="world-head"><h2>Explore worlds</h2>
       <div class="choice" role="group" aria-label="Journey mode"><button id="narrated" aria-pressed="true">Guided</button><button id="ambient" aria-pressed="false">Sounds only</button></div></div>
-      <p id="ambient-note" hidden>Just the soundscape. It plays for 30 minutes unless you choose another timer.</p>
+      <p id="ambient-note" hidden>Sounds play for 30 minutes by default. Change the timer to listen longer or stop sooner.</p>
 
       <main class="portal-grid" id="portal-grid" aria-label="Sleep journeys"></main>
     </section>
@@ -149,7 +149,7 @@
     </div>
 
 
-      <p>Automatic ends with the track, or after 30 minutes for sounds only.</p>
+      <p>The automatic timer stops when the recording ends or after 30 minutes in Sounds only mode.</p>
       <h3>Before a guided journey</h3>      <div class="toggles" role="group" aria-label="Optional pre-flight exercises">
         <button type="button" class="toggle-btn" id="pill-unwind" aria-pressed="false">
           <span class="toggle-dot" aria-hidden="true"></span>
@@ -277,7 +277,7 @@
       <div class="plus-head">
         <div>
           <p class="plus-kicker">Dream Portals+</p>
-          <h2 id="plus-title">Explore every world.</h2>
+          <h2 id="plus-title">Full collection</h2>
         </div>
         <button type="button" class="icon-close" id="plus-close" aria-label="Close membership dialog">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -287,12 +287,12 @@
       </div>
 
       <p class="plus-lead" id="plus-context">
-        Unlock the full collection of Yoga Nidra, Savasana, guided meditation, and Night Library listens. Mix any voice with any soundscape, or listen to the voice alone.
+        Try the full collection for 30 days. Listen to a guided meditation or bedtime story with your choice of background sounds.
       </p>
 
       <ul class="plus-perks">
-        <li>All thirteen narrated worlds and their sounds-only mixes</li>
-        <li>All twenty guided sessions and stories</li>
+        <li>13 journeys with or without narration</li>
+        <li>20 guided sessions and stories</li>
         <li>Save library sessions for offline listening</li>
       </ul>
       <button type="button" class="btn-primary plus-cta" id="plus-cta">Start 30-day preview</button>
