@@ -23,6 +23,7 @@ import {
   clearSleepLog,
   getPendingCheckIn,
   getSleepInsights,
+  getSleepLog,
   getSmartPick,
   getFavorites,
   toggleFavorite,
@@ -68,7 +69,7 @@ function finalizeActiveSession() {
   activeDurationSec = 0;
 }
 const DEFAULT_PLUS_CONTEXT =
-  'Unlock the full collection of Yoga Nidra, Savasana, guided meditation, and Night Library listens. Mix any voice with any soundscape, or listen to the voice alone.';
+  'Try the full collection for 30 days. Listen to a guided meditation or bedtime story with your choice of background sounds.';
 
 const PLAY_ICON_SVG =
   '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
@@ -81,6 +82,7 @@ const $ = (sel) => document.querySelector(sel);
 const tabBtns = document.querySelectorAll('.tab-btn');
 const views = {
   portals: $('#view-portals'),
+  journeys: $('#view-journeys'),
   library: $('#view-library'),
   sleep: $('#view-sleep'),
 };
@@ -282,6 +284,8 @@ const engine = new DreamAudioEngine({
     if (!isPlaying) {
       renderMix();
       finalizeActiveSession();
+      renderRecent();
+      renderSmartPick();
       clearTimeout(revealTimer);
       visuals.stop();
       if (night.open) night.close();
@@ -309,10 +313,10 @@ function updateMembershipBadge() {
 function openPlusModal(contextText = DEFAULT_PLUS_CONTEXT) {
   const m = getMembership();
   plusContext.textContent = m.available ? contextText : m.daysLeft
-    ? `You have ${m.daysLeft} days left on this browser. Enjoy the full collection.`
-    : 'Your preview has ended. You can keep seven worlds and eight library sessions free.';
+    ? `Your preview ends in ${m.daysLeft} ${m.daysLeft === 1 ? "day" : "days"}.`
+    : 'Your preview has ended. You can still listen to 7 journeys and 8 library sessions for free.';
   plusCta.textContent = m.available ? 'Start 30-day preview' : 'Back to listening';
-  plusReassure.textContent = 'No card, charges or automatic renewal. This preview is saved in this browser only.';
+  plusReassure.textContent = 'The preview applies only to this browser. It ends automatically and costs nothing.';
   if (!plusModal.open) plusModal.showModal();
 }
 function refreshMembershipViews(statusMessage) {
@@ -320,13 +324,22 @@ function refreshMembershipViews(statusMessage) {
   renderSmartPick();
   renderPortalCards();
   renderLibraryCards();
+  renderRecent();
+  if (activeTab === 'sleep') renderFavourites();
   if (statusMessage) setStatus(statusMessage);
 }
 
 function switchTab(tabId) {
   activeTab = tabId;
+  window.scrollTo(0, 0);
+  const home = tabId === 'portals';
+  if (home) views.portals.prepend(checkinCard);
+  else $('#view-sleep .world-head').after(checkinCard);
+  checkinCard.after($('#saved'));
+  if (home) renderRecent();
   tabBtns.forEach((btn) => {
     const active = btn.dataset.tab === tabId;
+    btn.tabIndex = active ? 0 : -1;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-selected', active ? 'true' : 'false');
   });
@@ -364,10 +377,10 @@ function renderCheckIn() {
     const left = document.createElement('div');
     const title = document.createElement('p');
     title.className = 'checkin-title';
-    title.textContent = 'How did that voice feel?';
+    title.textContent = 'How did the narration sound?';
     const sub = document.createElement('p');
     sub.className = 'checkin-sub';
-    sub.textContent = `"${pendingVoice.title}" · One tap helps pick better nights`;
+    sub.textContent = `"${pendingVoice.title}" · Your feedback helps choose future sessions`;
     left.append(title, sub);
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
@@ -387,7 +400,7 @@ function renderCheckIn() {
       ['okay', 'Okay'],
       ['harsh', 'Too harsh'],
       ['fast', 'Too fast'],
-      ['pauses', 'Pauses weird'],
+      ['pauses', 'Awkward pauses'],
       ['clinical', 'Too clinical'],
     ].forEach(([feeling, label]) => {
       const btn = document.createElement('button');
@@ -426,7 +439,7 @@ function renderCheckIn() {
   title.textContent = `How did "${pending.title}" work for you?`;
   const sub = document.createElement('p');
   sub.className = 'checkin-sub';
-  sub.textContent = `Started ${formatRelativeDate(pending.startedAt)} · Tap to help choose tonight’s pick`;
+  sub.textContent = `Started ${formatRelativeDate(pending.startedAt)} · Your rating helps choose tonight’s session`;
   left.append(title, sub);
 
   const closeBtn = document.createElement('button');
@@ -467,7 +480,7 @@ function renderCheckIn() {
 // --- Tonight’s Pick ---
 function renderSmartPick() {
   const { portal, reason } = getSmartPick();
-  smartPickSlot.hidden = getFavorites().size === 0 || portal.id === featured.id;
+  smartPickSlot.hidden = (!getFavorites().size && !getSleepLog().some(e => e.rating)) || portal.id === featured.id;
   const locked = isPortalLocked(portal.id);
   smartPickSlot.replaceChildren();
   const btn = document.createElement('button');
@@ -477,10 +490,10 @@ function renderSmartPick() {
   btn.innerHTML = `
     <span>
       <span class="smart-pick-eyebrow">Tonight’s Pick</span>
-      <span class="smart-pick-title">${portal.emoji} ${portal.title}</span>
+      <span class="smart-pick-title">${portal.title}</span>
       <span class="smart-pick-reason">${reason}</span>
     </span>
-    <span class="smart-pick-go">${locked ? `${LOCK_ICON_SVG} Unlock` : `${PLAY_ICON_SVG} Drift`}</span>
+    <span class="smart-pick-go">${locked ? `${LOCK_ICON_SVG} Unlock` : `${PLAY_ICON_SVG} Play`}</span>
   `;
   btn.addEventListener('click', () => startPortal(portal.id));
   smartPickSlot.appendChild(btn);
@@ -505,7 +518,7 @@ function renderPortalCards() {
 
   const frag = document.createDocumentFragment();
   for (const portal of sorted) {
-    if (portal.id === featured.id) continue;
+
     const isFav = favs.has(`portal:${portal.id}`);
     const locked = isPortalLocked(portal.id);
     const row = document.createElement('div');
@@ -618,7 +631,10 @@ function renderCategories() {
     btn.setAttribute('aria-pressed',String(selectedCategory === cat));
     btn.addEventListener('click', () => {
       selectedCategory = cat;
-      renderCategories();
+      for (const chip of categoryBar.children) {
+        chip.classList.toggle('active', chip === btn);
+        chip.setAttribute('aria-pressed', String(chip === btn));
+      }
       renderLibraryCards();
     });
     frag.appendChild(btn);
@@ -641,7 +657,7 @@ async function refreshCachedAudioSet() {
 async function saveEpisodeOffline(episode, btn) {
   if (!isPro()) {
     openPlusModal(
-      'Save any Yoga Nidra, meditation, or Night Library episode for true Airplane Mode offline playback with Dream Portals+.'
+      'With Dream Portals+, you can save Night Library sessions to listen offline.'
     );
     return;
   }
@@ -658,7 +674,7 @@ async function saveEpisodeOffline(episode, btn) {
     await cache.put(episode.audioPath, res);
     await refreshCachedAudioSet();
     renderLibraryCards();
-    setStatus(`Saved "${episode.title}" for Airplane Mode`);
+    setStatus(`Saved "${episode.title}" for offline listening`);
   } catch {
     btn.disabled = false;
     btn.textContent = 'Retry save';
@@ -806,6 +822,7 @@ function renderLibraryCards() {
 
 // --- Sleep Log & Insights ---
 function renderSleepInsights() {
+  renderFavourites();
   const stats = getSleepInsights();
   sleepInsightsRoot.replaceChildren();
 
@@ -813,7 +830,7 @@ function renderSleepInsights() {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
     empty.innerHTML =
-      'No sleep sessions logged yet.<br>Start any Yoga Nidra, Night Library session, or Sound Portal tonight — next time you open the app, you can tap a 1-second sleep rating to discover what helps you fall asleep fastest.';
+      'Your sleep log is empty.<br>After you listen, come back to rate how quickly you fell asleep. Your ratings stay on this device.';
     sleepInsightsRoot.appendChild(empty);
     return;
   }
@@ -1067,7 +1084,7 @@ function startPortal(portalId) {
 
   if (isPortalLocked(portal.id)) {
     openPlusModal(
-      `Unlock "${portal.title}" and all ${PORTALS.length} sleep soundscapes, with separate voice and ambience controls.`
+      `Try “${portal.title}” and all ${PORTALS.length} journeys with or without narration.`
     );
     return;
   }
@@ -1113,7 +1130,7 @@ function startEpisode(episodeId) {
 
   if (isEpisodeLocked(ep.id)) {
     openPlusModal(
-      `Unlock "${ep.title}" and all 20 Yoga Nidra, Savasana, guided meditation, and Night Library sessions.`
+      `Listen to “${ep.title}” and the rest of the Night Library during your preview.`
     );
     return;
   }
@@ -1128,10 +1145,10 @@ function startEpisode(episodeId) {
   let resumeNote = '';
   if (startAt > 150) {
     startAt = Math.max(0, startAt - 120);
-    resumeNote = 'Resuming 2m back so you never lose the thread';
+    resumeNote = 'Replaying the last 2 minutes';
   } else if (startAt > 20) {
     startAt = Math.max(0, startAt - 15);
-    resumeNote = 'Resuming 15s back for a gentle re-entry';
+    resumeNote = 'Replaying the last 15 seconds';
   }
 
   const episodeSession = recordSession({
@@ -1308,6 +1325,8 @@ showWindow(new URLSearchParams(location.search).get('world'));
 function changeJourneyMode(ambient) {
   soundsOnly = ambient;
   $('.feature-copy p').textContent = ambient ? featured.subtitle : featured.description;
+  $('#home-guided').setAttribute('aria-pressed', String(!ambient));
+  $('#home-sounds').setAttribute('aria-pressed', String(ambient));
   $('#narrated').setAttribute('aria-pressed', String(!ambient));
   $('#ambient').setAttribute('aria-pressed', String(ambient));
   $('#ambient-note').hidden = !ambient;
@@ -1315,12 +1334,14 @@ function changeJourneyMode(ambient) {
   $('.toggles').hidden = ambient;
   $('#preferences h3').hidden = ambient;
 }
+$('#home-guided').onclick = () => changeJourneyMode(false);
+$('#home-sounds').onclick = () => changeJourneyMode(true);
 $('#ambient').onclick = () => changeJourneyMode(true);
 $('#narrated').onclick = () => changeJourneyMode(false);
 $('#tone').onchange = () => applyAudioPrefs();
 $('#board').onclick = () => startPortal(featured.id);
 $('#fine').ontoggle = () => scheduleHide(7000);
-for(const button of document.querySelectorAll('#timer-open,.quiet-footer .settings-btn,.world-head .settings-btn')) {
+for(const button of document.querySelectorAll('#timer-open,.settings-btn')) {
   button.onclick = () => $('#preferences').showModal();
 }
 
@@ -1331,7 +1352,7 @@ function readMix() {
 function renderMix() {
   const mix = readMix();
   const item = mix && (mix.episode ? EPISODE_BY_ID[mix.id] : PORTAL_BY_ID[mix.id]);
-  $('#saved').hidden = !item || activeTab !== 'portals';
+  $('#saved').hidden = !item || !['portals','sleep'].includes(activeTab);
   if (item) $('#replay').textContent = '▶   My mix  ·  ' + item.title + (mix.ambient ? '  ·  Sounds only' : '');
 }
 $('#save-mix').onclick = () => {
@@ -1345,7 +1366,7 @@ $('#save-mix').onclick = () => {
   };
   try {
     localStorage.setItem(MIX_KEY,JSON.stringify(mix));
-    $('#save-mix').textContent = 'Saved to Tonight';
+    $('#save-mix').textContent = 'Mix saved';
     renderMix();
   } catch { $('#save-mix').textContent = 'Storage unavailable'; }
 };
@@ -1385,7 +1406,108 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
+// Compact shortcuts use the same playback and access checks as the full catalogues.
+function track(item, kind, { favourite = false, recent = null } = {}) {
+  const episode = kind === 'episode';
+  const locked = episode ? isEpisodeLocked(item.id) : isPortalLocked(item.id);
+  const row = document.createElement('div');
+  row.className = 'track';
+  const play = document.createElement('button');
+  play.type = 'button';
+  const art = new Image();
+  art.alt = '';
+  art.src = episode ? coverFor(item) : 'covers/' + item.id + '.webp';
+  const label = document.createElement('span');
+  const title = document.createElement('strong');
+  title.textContent = item.title;
+  const detail = document.createElement('small');
+  const duration = libraryManifest[item.id]?.durationSec;
+  detail.textContent = episode ? item.category + ' · ' + (duration ? Math.round(duration / 60) : '~' + item.approxMin) + ' min'
+    : recent ? (recent.voiceLabel === null ? 'Sounds only' : 'Guided journey') : item.subtitle;
+  label.append(title, detail);
+  const action = document.createElement('span');
+  action.className = 'world-play';
+  action.innerHTML = locked ? LOCK_ICON_SVG : PLAY_ICON_SVG;
+  play.setAttribute('aria-label', (locked ? 'Preview options for ' : 'Play ') + item.title);
+  play.append(art, label, action);
+  play.onclick = () => {
+    if (episode) {
+      if (!recent?.soundscapeId) return startEpisode(item.id);
+      const previous = librarySoundscapeSelect.value;
+      librarySoundscapeSelect.value = recent.soundscapeId;
+      if (!librarySoundscapeSelect.value) librarySoundscapeSelect.value = 'default';
+      try { startEpisode(item.id); }
+      finally { librarySoundscapeSelect.value = previous; }
+      return;
+    }
+    if (recent && !locked) changeJourneyMode(recent.voiceLabel === null);
+    startPortal(item.id);
+  };
+  row.append(play);
+  if (favourite) {
+    const remove = document.createElement('button');
+    remove.className = 'fav-btn is-fav';
+    remove.setAttribute('aria-label', 'Remove ' + item.title + ' from favourites');
+    remove.textContent = '★';
+    remove.onclick = () => {
+      toggleFavorite(kind + ':' + item.id);
+      refreshMembershipViews();
+    };
+    row.append(remove);
+  }
+  return row;
+}
+
+function renderFavourites() {
+  const list = $('#favourites');
+  list.replaceChildren();
+  for (const key of getFavorites()) {
+    const [kind, id] = key.split(':');
+    const item = kind === 'episode' ? EPISODE_BY_ID[id] : PORTAL_BY_ID[id];
+    if (item) list.append(track(item, kind, { favourite: true }));
+  }
+  if (!list.childElementCount) {
+    const hint = document.createElement('p');
+    hint.textContent = 'Tap the star on a journey or library session to save it here.';
+    list.append(hint);
+  }
+}
+
+function renderRecent() {
+  const list = $('#recent .tracks');
+  const seen = new Set();
+  list.replaceChildren();
+  for (const entry of getSleepLog()) {
+    const item = entry.kind === 'episode' ? EPISODE_BY_ID[entry.itemId] : PORTAL_BY_ID[entry.itemId];
+    if (!item || seen.has(item.id)) continue;
+    seen.add(item.id);
+    list.append(track(item, entry.kind, { recent: entry }));
+    if (seen.size === 3) break;
+  }
+  $('#recent').hidden = !seen.size;
+}
+
+for (const button of document.querySelectorAll('[data-open]')) {
+  button.onclick = () => {
+    if (button.dataset.open === 'library') {
+      selectedCategory = 'All';
+      renderCategories();
+      categoryBar.scrollLeft = 0;
+    }
+    switchTab(button.dataset.open);
+    $('#tab-' + activeTab).focus({ preventScroll: true });
+  };
+}
+for (const id of ['moon_bus', 'rainforest', 'sailboat']) {
+  $('#journey-preview').append(track(PORTAL_BY_ID[id], 'portal'));
+}
+function renderLibraryPreview() {
+  const ids = ['nidra_deep_sleep', 'silk_road_caravans', 'voyager_interstellar'];
+  $('#library-preview').replaceChildren(...ids.map(id => track(EPISODE_BY_ID[id], 'episode')));
+}
+
 // --- Boot ---
+renderLibraryPreview();
 updateMembershipBadge();
 populateSoundscapeSelects();
 renderCategories();
@@ -1401,5 +1523,6 @@ switchTab('portals');
 
 Promise.all([loadLibraryManifest(), refreshCachedAudioSet()]).then(([manifest]) => {
   libraryManifest = manifest || {};
+  renderLibraryPreview();
   renderLibraryCards();
 });
