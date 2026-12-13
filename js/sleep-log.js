@@ -120,7 +120,7 @@ export function getPendingVoiceFeedback() {
   return (
     entries.find(
       (e) =>
-        !e.voiceFeedback &&
+        e.voiceLabel && !e.voiceFeedback &&
         !e.voiceDismissed &&
         (e.listenedSec || 0) >= MIN_LISTEN_FOR_VOICE_FEEDBACK
     ) || null
@@ -129,7 +129,7 @@ export function getPendingVoiceFeedback() {
 
 export function getPendingCheckIn() {
   const entries = readLog();
-  return entries.find((e) => !e.rating && !e.dismissed) || null;
+  return entries.find((e) => !e.rating && !e.dismissed && e.listenedSec >= 120 && Date.now() - e.startedAt >= 3600000) || null;
 }
 
 export function getSleepInsights() {

@@ -1,17 +1,15 @@
 {
+  "id": "./",
   "name": "Dream Portals",
   "short_name": "Dream Portals",
-  "description": "Ad-free clinical Yoga Nidra, Savasana, deep meditation, Night Library listens, and 10 sleep soundscapes.",
+  "description": "Bedtime stories, guided rest and sleep soundscapes.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#070709",
-  "theme_color": "#070709",
+  "background_color": "#090e1d",
+  "theme_color": "#090e1d",
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    {"src":"icon-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"icon-512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}
   ]
 }

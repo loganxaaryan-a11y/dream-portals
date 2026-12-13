@@ -17,16 +17,15 @@
   <meta name="twitter:description" content="Yoga Nidra, Savasana, guided meditation, quiet sleep soundscapes, and a Night Library of bedtime listens. Ad-free." />
   <meta name="twitter:image" content="https://loganxaaryan-a11y.github.io/dream-portals/og-image.jpg" />
   <meta name="description" content="Yoga Nidra, Savasana, guided meditation, quiet sleep soundscapes, and a Night Library of philosophy, history, and bedtime stories. Ad-free." />
-  <meta name="theme-color" content="#070709" />
+  <meta name="theme-color" content="#090e1d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="canonical" href="https://loganxaaryan-a11y.github.io/dream-portals/" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="night.css" />
 </head>
 <body>
   <div class="ambient-wash" aria-hidden="true"></div>
@@ -42,112 +41,27 @@
         </span>
         <div>
           <h1>Dream Portals</h1>
-          <p class="tagline">Yoga Nidra, guided rest, and quiet night worlds</p>
+          
         </div>
       </div>
 
       <button type="button" class="plus-trigger" id="plus-trigger" aria-label="Open Dream Portals Plus membership">
-        <span class="plus-dot" aria-hidden="true"></span>
+        <span aria-hidden="true">✦</span>
         <span id="plus-trigger-label">Portals+</span>
       </button>
-    </header>
-
-    <!-- 1-Tap Mood Start Strip -->
-    <section class="mood-strip" aria-label="Quick start by mood">
-      <button type="button" class="mood-card" data-mood="nidra">
-        <span class="mood-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7v5l3 2" />
-          </svg>
-        </span>
-        <span class="mood-copy">
-          <span class="mood-title">Yoga Nidra</span>
-          <span class="mood-sub">Deep rest &amp; sleep</span>
-        </span>
-      </button>
-
-      <button type="button" class="mood-card" data-mood="calm">
-        <span class="mood-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
-          </svg>
-        </span>
-        <span class="mood-copy">
-          <span class="mood-title">Quiet Mind</span>
-          <span class="mood-sub">Savasana &amp; breath</span>
-        </span>
-      </button>
-
-      <button type="button" class="mood-card" data-mood="stories">
-        <span class="mood-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-          </svg>
-        </span>
-        <span class="mood-copy">
-          <span class="mood-title">Night Library</span>
-          <span class="mood-sub">History &amp; essays</span>
-        </span>
-      </button>
-
-      <button type="button" class="mood-card" data-mood="portals">
-        <span class="mood-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-          </svg>
-        </span>
-        <span class="mood-copy">
-          <span class="mood-title">Soundscapes</span>
-          <span class="mood-sub">10 sleep worlds</span>
-        </span>
-      </button>
-    </section>
-
-    <!-- Primary View Switcher -->
-    <nav class="tab-bar" role="tablist" aria-label="App sections">
-      <button type="button" class="tab-btn active" role="tab" id="tab-library" aria-selected="true" aria-controls="view-library" data-tab="library">Guided &amp; Library</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-portals" aria-selected="false" aria-controls="view-portals" data-tab="portals">Sound Portals</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-sleep" aria-selected="false" aria-controls="view-sleep" data-tab="sleep">Sleep Log</button>
+<nav class="tab-bar" role="tablist" aria-label="App sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-portals" aria-selected="false" aria-controls="view-portals" data-tab="portals">Tonight</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-library" aria-selected="false" aria-controls="view-library" data-tab="library">Library</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-sleep" aria-selected="false" aria-controls="view-sleep" data-tab="sleep">Sleep log</button>
     </nav>
-
+    </header>
+    <section id="saved" hidden aria-label="Saved mix"><button id="replay"></button><button id="forget" aria-label="Remove saved mix">×</button></section>
     <!-- 1-Tap Next-Morning Sleep Check-In Banner -->
     <section id="checkin-card" class="checkin-card" aria-label="Sleep check-in" hidden></section>
 
-    <!-- Quick Bedtime Setup Bar -->
-    <div class="setup-bar" id="setup-bar">
-      <label class="setup-chip" for="displayMode">
-        <span class="setup-lbl">Display</span>
-        <select id="displayMode">
-          <option value="sleep">OLED Black</option>
-          <option value="immersive">Immersive</option>
-        </select>
-      </label>
-
-      <label class="setup-chip" for="outputMode">
-        <span class="setup-lbl">Audio</span>
-        <select id="outputMode">
-          <option value="headphones">Headphones</option>
-          <option value="speaker">Speaker</option>
-        </select>
-      </label>
-
-      <label class="setup-chip" for="sleepTimer">
-        <span class="setup-lbl">Timer</span>
-        <select id="sleepTimer">
-          <option value="0">End of track</option>
-          <option value="15">15 min</option>
-          <option value="30">30 min</option>
-          <option value="45">45 min</option>
-          <option value="60">60 min</option>
-        </select>
-      </label>
-    </div>
-
     <!-- TAB 1: Guided Rest, Yoga Nidra & Night Library -->
-    <section id="view-library" role="tabpanel" aria-labelledby="tab-library">
+    <section id="view-library" role="tabpanel" aria-labelledby="tab-library" hidden>
+      <div class="world-head"><h2>Night library</h2><button class="settings-btn">Playback settings</button></div>
       <div class="library-controls">
         <div class="category-bar" id="category-bar" role="group" aria-label="Filter topics"></div>
         <label class="mix-select-row" for="librarySoundscape">
@@ -168,9 +82,69 @@
 
     <!-- TAB 2: Sound Portals -->
     <section id="view-portals" role="tabpanel" aria-labelledby="tab-portals" hidden>
+      <section id="feature">
+        <div class="feature-copy">
+          <span class="overline">Tonight’s journey</span>
+          <h2>Bus to the Moon</h2>
+          <p>A warm seat by the window. A quiet engine hum. Watch the city lights disappear beneath the clouds.</p>
+          <div class="feature-actions">
+            <button type="button" id="board"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2.5v15L17 10Z"/></svg><span>Play journey</span></button>
+            <button type="button" id="timer-open"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 1M9 2h6"/></svg><span>Timer</span></button>
+          </div>
+        </div>
+      </section>
       <div id="smart-pick-slot"></div>
+      <div class="world-head"><h2>Explore worlds</h2>
+      <div class="choice" role="group" aria-label="Journey mode"><button id="narrated" aria-pressed="true">Guided</button><button id="ambient" aria-pressed="false">Sounds only</button></div></div>
+      <p id="ambient-note" hidden>Just the soundscape. It plays for 30 minutes unless you choose another timer.</p>
 
-      <div class="toggles" role="group" aria-label="Optional pre-flight exercises">
+      <main class="portal-grid" id="portal-grid" aria-label="Sleep journeys"></main>
+    </section>
+
+    <!-- TAB 3: Sleep Log & Insights -->
+    <section id="view-sleep" role="tabpanel" aria-labelledby="tab-sleep" hidden>
+      <div class="world-head"><h2>Sleep log</h2><button class="settings-btn">Playback settings</button></div><div id="sleep-insights-root"></div>
+    </section>
+
+    <div id="stage-readout" role="status" aria-live="polite">Ready for rest</div>
+    <footer class="quiet-footer"><button class="settings-btn">Playback settings</button><a href="privacy.html">Privacy &amp; support</a></footer>
+  </div>
+  <dialog id="preferences" aria-labelledby="pref-heading">
+    <form method="dialog">
+      <div class="plus-head"><h2 id="pref-heading">Playback settings</h2><button class="icon-close" aria-label="Close settings">×</button></div>
+    <!-- Quick Bedtime Setup Bar -->
+    <div class="setup-bar" id="setup-bar">
+      <label class="setup-chip" for="displayMode">
+        <span class="setup-lbl">Display</span>
+        <select id="displayMode">
+          <option value="sleep">Black screen</option>
+          <option value="immersive">Immersive</option>
+        </select>
+      </label>
+
+      <label class="setup-chip" for="outputMode">
+        <span class="setup-lbl">Audio</span>
+        <select id="outputMode">
+          <option value="headphones">Headphones</option>
+          <option value="speaker">Speaker</option>
+        </select>
+      </label>
+
+      <label class="setup-chip" for="sleepTimer">
+        <span class="setup-lbl">Timer</span>
+        <select id="sleepTimer">
+          <option value="0">Automatic</option>
+          <option value="5">5 min</option><option value="15">15 min</option>
+          <option value="30">30 min</option>
+          <option value="45">45 min</option>
+          <option value="60">60 min</option>
+        </select>
+      </label>
+    </div>
+
+
+      <p>Automatic ends with the track, or after 30 minutes for sounds only.</p>
+      <h3>Before a guided journey</h3>      <div class="toggles" role="group" aria-label="Optional pre-flight exercises">
         <button type="button" class="toggle-btn" id="pill-unwind" aria-pressed="false">
           <span class="toggle-dot" aria-hidden="true"></span>
           <span>+ 3m Body Unwind</span>
@@ -181,24 +155,10 @@
         </button>
       </div>
 
-      <main class="portal-grid" id="portal-grid" aria-label="Sleep journeys"></main>
-    </section>
 
-    <!-- TAB 3: Sleep Log & Insights -->
-    <section id="view-sleep" role="tabpanel" aria-labelledby="tab-sleep" hidden>
-      <div id="sleep-insights-root"></div>
-    </section>
-
-    <div id="stage-readout" role="status" aria-live="polite">Ready for rest</div>
-    <footer class="quiet-footer">
-      <span>20 Guided &amp; Night Library sessions</span>
-      <span aria-hidden="true">·</span>
-      <span>10 Sound Portals</span>
-      <span aria-hidden="true">·</span>
-      <span>100% Ad-Free &amp; Offline-Ready</span>
-    </footer>
-  </div>
-
+      <button value="ok" class="btn-primary">Done</button>
+    </form>
+  </dialog>
   <!-- Fullscreen Sleep / Immersive Playback Modal -->
   <dialog id="night" aria-labelledby="destination">
     <div id="scene" aria-hidden="true">
@@ -208,12 +168,22 @@
     <button type="button" id="veil" aria-label="Show playback controls"></button>
 
     <section id="controls" aria-label="Playback controls">
-      <div class="session-head">
+      <img alt="" id="playing-cover"><div class="session-head">
         <h2 id="destination"></h2>
         <p id="session-stage" role="status" aria-live="polite"></p>
         <span id="timer-badge" class="timer-badge" hidden></span>
       </div>
 
+      <div class="session-actions">
+        <button type="button" class="btn-primary" id="pause-btn" aria-pressed="false">Pause</button>
+        <button type="button" class="btn-secondary" id="hide">Dim screen</button>
+        <button type="button" class="btn-ghost-danger" id="end">End</button>
+      </div>
+
+      <details id="fine"><summary>Mix &amp; timer</summary>
+      <label class="control-field" id="tone-wrap" for="tone">Voice tone
+        <select id="tone"><option value="natural">Natural</option><option value="velvet">Soft</option><option value="clear">Clear</option></select>
+      </label>
       <!-- Episode Scrubber, Voice Pace & Live Mix-and-Match Soundscape -->
       <div id="episode-controls" class="episode-controls" hidden>
         <div class="scrubber-row">
@@ -262,7 +232,7 @@
           <select id="sessionOutput"></select>
         </label>
         <label class="control-field control-field-wide" for="sessionTimer">
-          Sleep timer (voice fades first)
+          Sleep timer
           <select id="sessionTimer"></select>
         </label>
       </div>
@@ -289,12 +259,8 @@
         </div>
       </div>
 
-      <div class="session-actions">
-        <button type="button" class="btn-primary" id="pause-btn" aria-pressed="false">Pause</button>
-        <button type="button" class="btn-secondary" id="hide">Dim screen</button>
-        <button type="button" class="btn-ghost-danger" id="end">End</button>
-      </div>
-
+      </details>
+      <button id="save-mix" class="settings-btn">Save this mix</button>
       <p class="tap-hint">Tap the dark screen anytime to reveal controls</p>
     </section>
   </dialog>
@@ -305,7 +271,7 @@
       <div class="plus-head">
         <div>
           <p class="plus-kicker">Dream Portals+</p>
-          <h2 id="plus-title">Uninterrupted sleep, every night.</h2>
+          <h2 id="plus-title">Explore every world.</h2>
         </div>
         <button type="button" class="icon-close" id="plus-close" aria-label="Close membership dialog">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -319,25 +285,12 @@
       </p>
 
       <ul class="plus-perks">
-        <li>All 20 guided listens: Yoga Nidra, deep rest, meditation, philosophy, and history</li>
-        <li>All 10 sleep soundscapes, with separate voice and ambience controls</li>
-        <li>Offline listening, voice pace control, and gentle fade-out</li>
-        <li>New sessions added over time, included with Plus.</li>
+        <li>All ten narrated worlds and their sounds-only mixes</li>
+        <li>All twenty guided sessions and stories</li>
+        <li>Save library sessions for offline listening</li>
       </ul>
-
-      <div class="plan-grid" id="plan-grid" role="radiogroup" aria-label="Choose a plan"></div>
-
-      <button type="button" class="btn-primary plus-cta" id="plus-cta">Start 30-Day Free Trial</button>
-      <p class="plus-reassure" id="plus-reassure">Apple Pay, Google Pay, and cards · Cancel anytime</p>
-
-      <details class="redeem-box">
-        <summary>Already have a pass code or founder key?</summary>
-        <form class="redeem-form" id="redeem-form">
-          <input type="text" id="redeem-input" placeholder="e.g. DP-XXXX-XXXX" autocomplete="off" aria-label="Pass code" />
-          <button type="submit" class="btn-secondary">Unlock</button>
-        </form>
-        <p class="redeem-msg" id="redeem-msg" role="status" aria-live="polite"></p>
-      </details>
+      <button type="button" class="btn-primary plus-cta" id="plus-cta">Start 30-day preview</button>
+      <p class="plus-reassure" id="plus-reassure" role="status"></p>
     </div>
   </dialog>
 

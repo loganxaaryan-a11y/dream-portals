@@ -110,6 +110,7 @@ export class DreamAudioEngine {
 
     this.audioCtx = null;
     this.voiceBusGain = null;
+    this.clipFilter = null;
     this.voicePresence = null;
     this.bedBusGain = null;
     this.bedHighpass = null;
@@ -257,9 +258,22 @@ export class DreamAudioEngine {
   }
 
   // --- User Mix & Headphone/Speaker Conditioning ---
+  // Frequency shaping only. Never pitch-shift the spoken performance.
+  setTone(tone) {
+    this.tone = tone;
+    const filter = this.episodeLpNode || this.clipFilter;
+    if (filter && this.audioCtx) rampParam(filter.frequency, this.toneHz(), 0.25, this.audioCtx.currentTime);
+  }
+
+  toneHz() {
+    if (this.tone === 'velvet') return 3200;
+    if (this.tone === 'clear') return 9000;
+    return 5700;
+  }
+
   setVoiceMix(level) {
     this.voiceMix = Math.max(0, Math.min(1.5, Number(level)));
-    if (this.voiceBusGain && this.audioCtx) {
+    if (!this.sleepFadeTriggered && this.voiceBusGain && this.audioCtx) {
       rampParam(this.voiceBusGain.gain, this.voiceMix, 0.12, this.audioCtx.currentTime);
     }
   }
@@ -313,6 +327,11 @@ export class DreamAudioEngine {
 
   // --- Sleep Timer (Staggered Voice-First Fade) ---
   setSleepTimer(minutes) {
+    if (this.sleepFadeTriggered && this.audioCtx) {
+      const now = this.audioCtx.currentTime;
+      if (this.voiceBusGain) rampParam(this.voiceBusGain.gain, this.voiceMix, 1, now);
+      if (this.masterGain) rampParam(this.masterGain.gain, this.initialBedLevel, 1, now);
+    }
     this.sleepTimerMinutes = Math.max(0, Number(minutes) || 0);
     this.sleepFadeTriggered = false;
     clearInterval(this.sleepIntervalId);
@@ -455,7 +474,15 @@ export class DreamAudioEngine {
     this.bedFilter.connect(this.bedBusGain);
     this.bedBusGain.connect(this.outputLimiter);
 
-    this.voicePresence.connect(this.voiceBusGain);
+    // Smooth louder syllables before the user volume and fade stages.
+    const voiceLevel = ctx.createDynamicsCompressor();
+    voiceLevel.threshold.value = -20;
+    voiceLevel.knee.value = 10;
+    voiceLevel.ratio.value = 2;
+    voiceLevel.attack.value = 0.012;
+    voiceLevel.release.value = 0.28;
+    this.voicePresence.connect(voiceLevel);
+    voiceLevel.connect(this.voiceBusGain);
     this.voiceBusGain.connect(this.outputLimiter);
 
     this._applyOutputMode();
@@ -530,7 +557,8 @@ export class DreamAudioEngine {
 
         const lowpass = this.audioCtx.createBiquadFilter();
         lowpass.type = 'lowpass';
-        lowpass.frequency.value = lpHz;
+        this.clipFilter = lowpass;
+        lowpass.frequency.value = this.toneHz();
 
         const voiceGain = this.audioCtx.createGain();
         const now = this.audioCtx.currentTime;
@@ -805,6 +833,7 @@ export class DreamAudioEngine {
     this.atmosphereLevel = 1.0;
 
     const baseGain = targetMasterGain ?? (portalId === 'moon_bus' ? 0.25 : 0.28);
+    this.initialBedLevel = baseGain;
     this.masterGain = ctx.createGain();
     this.masterGain.gain.setValueAtTime(0.01, now);
     this.masterGain.gain.linearRampToValueAtTime(baseGain, now + 3.5);
@@ -1969,7 +1998,11 @@ export class DreamAudioEngine {
 
     this.setSleepTimer(sleepTimerMinutes);
     this.onStateChange({ isPlaying: true, isPaused: false, kind: 'portal', portal, episode: null, soundscapeId: portalId });
-    this._runPortalSequence(portal, preflights, token);
+    if (preflights.soundsOnly) {
+      this.onStatus('Sounds only');
+    } else {
+      this._runPortalSequence(portal, preflights, token);
+    }
     return true;
   }
 
@@ -2014,7 +2047,7 @@ export class DreamAudioEngine {
     const srcNode = this.audioCtx.createMediaElementSource(el);
     const lp = this.audioCtx.createBiquadFilter();
     lp.type = 'lowpass';
-    lp.frequency.value = episode.lpHz || 3400;
+    lp.frequency.value = this.toneHz();
     srcNode.connect(lp);
     lp.connect(this.voicePresence);
     this.episodeSourceNode = srcNode;
@@ -2042,12 +2075,14 @@ export class DreamAudioEngine {
 
     el.addEventListener('error', () => {
       if (token !== this.sessionToken) return;
-      this.onStatus('Unable to load episode audio');
+      this.stop('Audio unavailable. Check your connection or play a saved session.');
     });
 
     const playPromise = el.play();
     if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {});
+      playPromise.catch(err => {
+        if (token === this.sessionToken && err.name !== 'AbortError') this.stop('Playback could not start. Try again.');
+      });
     }
 
     clearInterval(this.episodeProgressTimer);
@@ -2198,6 +2233,7 @@ export class DreamAudioEngine {
     this.bedMidFilter = null;
     this.bedFilter = null;
     this.bedBusGain = null;
+    this.clipFilter = null;
     this.voicePresence = null;
     this.voiceBusGain = null;
     this.outputLimiter = null;
