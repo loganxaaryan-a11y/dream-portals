@@ -2,11 +2,15 @@
 
 The native app is an iPhone build for iOS 17 and later. All thirteen guided worlds and twenty library sessions play from the app bundle. Seven original loopable backgrounds can be mixed with narration. The browser version has separate procedural soundscapes and the optional sleep log.
 
-<img alt="Tonight on the iPhone simulator, showing the moon bus, rainforest train and Sounds only switch" src="docs/iphone.jpg" width="320">
+<img alt="Tonight on the iPhone simulator, showing Night Windows, Midnight Tokyo, Norwegian Cabin and the Sounds only switch" src="docs/iphone.jpg" width="320">
 
-[Simulator run and playback checks](https://github.com/loganxaaryan-a11y/dream-portals/actions/runs/49058455586) · [Open the iPhone screenshot](docs/iphone.jpg)
+[Simulator run and playback checks](https://github.com/loganxaaryan-a11y/dream-portals/actions/runs/49065595037) · [Open the iPhone screenshot](docs/iphone.jpg)
 
-The earlier unsigned build passed the simulator check. It loaded all covers and opened one recording for each of the thirty items. The test played a guided session over a background, paused, resumed, saved and removed a mix, sought within a library recording, and stopped an ambience session on a timer. It also checked that a locked item could not start without an entitlement. It did not simulate a purchase, test headphones on a physical phone or confirm the commercial rights to any recording.
+The unsigned build passed the simulator check. It loaded all 33 covers and opening recordings, checked all 60 Night Windows tracks, and played all three new journeys with and without narration. It confirmed that the stereo details paused and resumed with the story. The simulator also passed the existing checks for Bus to the Moon, saved mixes, seeking through a recording, stopping on a timer and blocking a locked session without an entitlement.
+
+[Listen to the one-minute Night Windows sampler](https://loganxaaryan-a11y.github.io/dream-portals/docs/night-windows-preview.mp3). Tokyo opens the mix, the cabin follows at 0:24 and the hotel at 0:46. All three use the Moon Bus narrator, Kokoro af_nicole at 0.78 speed. The room sounds and effects are synthesized in `tools/worlds/rooms.py`.
+
+Physical device playback, purchase testing and commercial rights checks remain open.
 
 ## First run
 
@@ -32,7 +36,7 @@ The existing audio remains the reference take. Natural, Soft and Clear on web ar
 2. With a commercially cleared voice, an appropriate paid plan, FFmpeg and a local environment containing ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID, use `python3 tools/narration.py --render ../moon-audition.mp3`. This sends the selected script to ElevenLabs and spends credits. Keep output, credentials and rights records outside the public checkout.
 3. Compare matched-volume takes on a speaker and headphones in a quiet room. Check consonants, breaths, pause lengths, transitions, artificial phrasing and distracting changes of tone. Audition a whole episode before committing to the voice. Re-time any sound cues affected by replacement clips.
 4. The target master is approximately −24 LUFS and at most −3 dBTP before encoding. Recheck the encoded audio. Save the rights, voice identity, script and master hash alongside production records. Confirm commercial redistribution terms for the existing recordings separately.
-5. Rebuild the native list after catalogue changes with `node tools/catalog.mjs`. To reproduce the four background recordings use `python3 tools/beds.py` with NumPy, SciPy and FFmpeg. Run `node tests/web.mjs` after changing the web catalogue.
+5. Rebuild the native list after catalogue changes with `node tools/catalog.mjs`. To reproduce the four original background recordings use `python3 tools/beds.py` with NumPy, SciPy and FFmpeg. Run `node tests/web.mjs` and `node tests/windows.mjs` after changing the web catalogue.
 
 ## App Store draft
 
@@ -40,7 +44,7 @@ The existing audio remains the reference take. Natural, Soft and Clear on web ar
 
 **Subtitle**  Sleep stories & soundscapes
 
-**Promotional text**  Board a moonbound bus or take a train through the rain. Set the voice and background levels, set a timer, then save it for tomorrow night.
+**Promotional text**  Hear a train cross rainy Tokyo, a birch log settle in a Norwegian cabin, or a whale sing outside your underwater hotel. Save your favourite mix for tomorrow night.
 
 **Description**
 
