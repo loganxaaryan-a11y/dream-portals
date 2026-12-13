@@ -49,19 +49,21 @@
         <span aria-hidden="true">✦</span>
         <span id="plus-trigger-label">Portals+</span>
       </button>
-<nav class="tab-bar" role="tablist" aria-label="App sections">
-      <button type="button" class="tab-btn" role="tab" id="tab-portals" aria-selected="false" aria-controls="view-portals" data-tab="portals">Tonight</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-library" aria-selected="false" aria-controls="view-library" data-tab="library">Library</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-sleep" aria-selected="false" aria-controls="view-sleep" data-tab="sleep">Sleep log</button>
+      <button title="Playback settings" class="settings-btn top-settings" aria-label="Playback settings"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg></button>
+    <nav class="tab-bar" role="tablist" aria-label="App sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-portals" aria-selected="false" aria-controls="view-portals" data-tab="portals"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10M18 2v6m-3-3h6"/></svg>Tonight</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-journeys" aria-selected="false" aria-controls="view-journeys" data-tab="journeys"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V11a9 9 0 0 1 18 0v9H3ZM3 17l6-6 4 4 3-3 5 5M14 8h.1"/></svg>Journeys</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-library" aria-selected="false" aria-controls="view-library" data-tab="library"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16M8 4v16M12 5v15M16 5l4 15"/></svg>Library</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-sleep" aria-selected="false" aria-controls="view-sleep" data-tab="sleep"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8m18 8v-5a2 2 0 0 0-2-2H9v5M3 16h18M6 11a1 1 0 1 0 0-2 1 1 0 1 0 0 2M13 4h4l-4 4h4"/></svg>My Sleep</button>
     </nav>
     </header>
     <section id="saved" hidden aria-label="Saved mix"><button id="replay"></button><button id="forget" aria-label="Remove saved mix">×</button></section>
     <!-- 1-Tap Next-Morning Sleep Check-In Banner -->
     <section id="checkin-card" class="checkin-card" aria-label="Sleep check-in" hidden></section>
 
-    <!-- TAB 1: Guided Rest, Yoga Nidra & Night Library -->
+    <!-- Library -->
     <section id="view-library" role="tabpanel" aria-labelledby="tab-library" hidden>
-      <div class="world-head"><h2>Night Library</h2><button class="settings-btn">Playback settings</button></div>
+      <div class="world-head"><h2>Night Library</h2></div>
       <div class="library-controls">
         <div class="category-bar" id="category-bar" role="group" aria-label="Filter topics"></div>
         <label class="mix-select-row" for="librarySoundscape">
@@ -80,16 +82,16 @@
       <div class="library-grid" id="library-grid" aria-label="Guided rest and Night Library episodes"></div>
     </section>
 
-    <!-- TAB 2: Sound Portals -->
+    <!-- Tonight -->
     <section id="view-portals" role="tabpanel" aria-labelledby="tab-portals" hidden>
       <section id="feature" aria-labelledby="featured-title">
-        <div id="window-picker" role="group" aria-label="Night Windows">
+        <div id="window-picker" role="group" aria-label="Featured journeys">
           <button type="button" data-world="midnight_tokyo" aria-pressed="true">Tokyo</button>
           <button type="button" data-world="norwegian_cabin" aria-pressed="false">Cabin</button>
           <button type="button" data-world="underwater_hotel" aria-pressed="false">Ocean</button>
         </div>
         <div class="feature-copy">
-          <span class="overline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg> Night Windows</span>
+          <span class="overline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg> Tonight’s journey</span>
           <h2 id="featured-title" aria-live="polite">Midnight Tokyo</h2>
           <p>Rain taps against the window as the last trains pass through Tokyo.</p>
           <div class="feature-actions">
@@ -99,21 +101,34 @@
           </div>
         </div>
       </section>
+      <div class="mode-row"><span>Journey audio</span><div class="choice" role="group" aria-label="Journey mode"><button id="home-guided" aria-pressed="true">Guided</button><button id="home-sounds" aria-pressed="false">Sounds only</button></div></div>
       <div id="smart-pick-slot"></div>
-      <div class="world-head"><h2>Explore worlds</h2>
+      <section id="recent" hidden><div class="world-head"><h2>Recently played</h2></div><div class="tracks"></div></section>
+      <section><div class="world-head"><h2>Journeys</h2><button class="browse" data-open="journeys" aria-label="See all 13 journeys">See all 13</button></div>
+        <div class="previews" id="journey-preview"></div>
+      </section>
+      <section><div class="world-head"><h2>Night Library</h2><button class="browse" data-open="library" aria-label="See all 20 library sessions">See all 20</button></div>
+        <div class="tracks" id="library-preview"></div>
+      </section>
+    </section>
+
+    <section id="view-journeys" role="tabpanel" aria-labelledby="tab-journeys" hidden>
+      <div class="world-head"><h2>Journeys</h2>
       <div class="choice" role="group" aria-label="Journey mode"><button id="narrated" aria-pressed="true">Guided</button><button id="ambient" aria-pressed="false">Sounds only</button></div></div>
       <p id="ambient-note" hidden>Sounds play for 30 minutes by default. Change the timer to listen longer or stop sooner.</p>
 
       <main class="portal-grid" id="portal-grid" aria-label="Sleep journeys"></main>
     </section>
 
-    <!-- TAB 3: Sleep Log & Insights -->
+    <!-- My Sleep -->
     <section id="view-sleep" role="tabpanel" aria-labelledby="tab-sleep" hidden>
-      <div class="world-head"><h2>Sleep log</h2><button class="settings-btn">Playback settings</button></div><div id="sleep-insights-root"></div>
+      <div class="world-head"><h2>My Sleep</h2></div>
+      <section id="collection"><h3>Favourites</h3><div id="favourites" class="tracks"></div></section>
+      <h3>Sleep log</h3><div id="sleep-insights-root"></div>
     </section>
 
-    <div id="stage-readout" role="status" aria-live="polite">Ready for rest</div>
-    <footer class="quiet-footer"><button class="settings-btn">Playback settings</button><a href="privacy.html">Privacy &amp; support</a></footer>
+    <div id="stage-readout" role="status" aria-live="polite"></div>
+    <footer class="quiet-footer"><a href="privacy.html">Privacy &amp; support</a></footer>
   </div>
   <dialog id="preferences" aria-labelledby="pref-heading">
     <form method="dialog">

@@ -4,9 +4,10 @@
 
 ## Listening options
 
-- **Tonight** offers 13 journeys. Choose a narrated story or listen to the sounds alone. Before a guided journey, you can add a three-minute body relaxation exercise or a five-minute word exercise.
-- **Night Library** includes 20 sessions, from guided breathing and Savasana to stories about history, nature and space. Listen to the narration on its own or pair it with any of the 13 soundscapes.
-- **Sleep log** lets you rate how quickly you fell asleep. Your ratings stay on your device and help the app suggest a session for the next night.
+- **Tonight** opens with a featured journey, shortcuts to the collection and your recently played sessions.
+- **Journeys** brings together all 13 destinations. Choose a narrated story or listen to the sounds alone. Before a guided journey, you can add a three-minute body relaxation exercise or a five-minute word exercise.
+- **Library** includes 20 sessions, from guided breathing and Savasana to stories about history, nature and space. Listen to the narration on its own or pair it with any of the 13 soundscapes.
+- **My Sleep** keeps your favourites, saved mix and sleep log together. Rate how quickly you fell asleep. Your ratings stay on your device and help the app suggest a session for the next night.
 
 Adjust the voice and background volume separately, choose headphones or a speaker, and save a favourite mix. The screen goes black by default. Choose Immersive for an animated scene and an optional breathing guide.
 
@@ -57,3 +58,4 @@ Open `ios/DreamPortals.xcodeproj` in Xcode with the complete audio directory che
 Each script in `tools/worlds` contains an opening, 14 scenes and a closing line. Sound effects play during the opening and scenes five and ten. A 96-second stereo loop runs independently. In sounds-only mode, the interval between effects varies.
 
 The recordings use the same Kokoro voice and speed as Bus to the Moon. Playback requires no live voice service. The audio workflow produces 60 MP3 files on a separate branch for review before release.
+
