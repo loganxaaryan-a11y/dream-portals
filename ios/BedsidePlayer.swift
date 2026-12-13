@@ -144,10 +144,16 @@ final class BedsidePlayer: ObservableObject {
         Listen.all.first { $0.isWindow && $0.id == mix.bed }
     }
 
+    private var backgroundLevel: Double {
+        // Match the guided web mix while preserving full sounds-only levels.
+        let guidedRoom = windowBed != nil && !mix.soundOnly
+        return mix.ambience * (guidedRoom ? 9.0 / 28.0 : 1.0)
+    }
+
     private func playDetail(_ number: Int) throws {
         guard let room = windowBed else { return }
         let sound = try file("\(room.file)/cue_\(number).mp3")
-        sound.volume = Float(mix.ambience)
+        sound.volume = Float(backgroundLevel)
         detail = sound
         if !paused && !sound.play() { throw CocoaError(.fileReadUnknown) }
     }
@@ -166,7 +172,7 @@ final class BedsidePlayer: ObservableObject {
         player.volume = 0
         background = player
         if !paused && !player.play() { throw CocoaError(.fileReadUnknown) }
-        player.setVolume(Float(mix.ambience), fadeDuration: 1.5)
+        player.setVolume(Float(backgroundLevel), fadeDuration: 1.5)
     }
 
     func changeBed() {
@@ -219,8 +225,8 @@ final class BedsidePlayer: ObservableObject {
             let fade = min(1,max(0,(remaining-15)/15))
             voice.setVolume(Float(mix.voice * spokenGain * fade), fadeDuration: 0.23)
         }
-        detail?.setVolume(Float(mix.ambience * release), fadeDuration: 0.23)
-        background?.setVolume(Float(mix.ambience * release), fadeDuration: 0.23)
+        detail?.setVolume(Float(backgroundLevel * release), fadeDuration: 0.23)
+        background?.setVolume(Float(backgroundLevel * release), fadeDuration: 0.23)
         if !item.isWorld, voice == nil && background == nil { stop() }
     }
 

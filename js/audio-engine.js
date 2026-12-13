@@ -892,7 +892,9 @@ export class DreamAudioEngine {
     this.latePhase = false;
     this.atmosphereLevel = 1.0;
 
-    const baseGain = targetMasterGain ?? (portalId === 'moon_bus' ? 0.25 : 0.28);
+    const baseLevel = targetMasterGain ?? (portalId === 'moon_bus' ? 0.25 : 0.28);
+    // Keep stereo details and ambience about 10 dB lower underneath speech.
+    const baseGain = PORTAL_BY_ID[portalId]?.ordered && !standalone ? baseLevel * (9 / 28) : baseLevel;
     this.initialBedLevel = baseGain;
     this.masterGain = ctx.createGain();
     this.masterGain.gain.setValueAtTime(0.01, now);
