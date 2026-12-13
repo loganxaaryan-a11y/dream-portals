@@ -50,3 +50,7 @@ Tonight offers guided journeys or sounds alone. The automatic timer ends at the 
 Four worlds and eight sessions are free. The other sessions and offline saves have a 30-day, browser-local preview. There is no purchase, renewal or billing on the website. A public static host cannot protect the recordings or enforce paid access. Do not ship commercial masters to this public directory without distribution rights.
 
 Run `node tests/web.mjs` with Node 22 or later from this directory. Bump the shell version in sw.js whenever changing the offline assets or app code. Preserve the audio cache for saved sessions.
+
+## iPhone
+
+Open `ios/DreamPortals.xcodeproj` in Xcode with the complete audio directory checked out. Read the [iPhone release guide](RELEASE.md) for local StoreKit testing, the proposed monthly plan, voice production and the App Store draft.
