@@ -309,28 +309,50 @@ extension BedsidePlayer {
         record("Decoded covers and opened 33 recordings")
         let windows = Listen.all.filter { $0.isWindow }
         guard windows.count == 3 else { return }
+        // Check the files before playback. Opening 15 more decoders while
+        // timing a short cue can outlast the cue itself on a slow simulator.
         for room in windows {
+            let parts = (1...room.count).map { String(format:"drift_%02d", $0) } + ["lucid_seed_1"]
+            let stereo = ["room","cue_1","cue_2","cue_3"]
+            for part in parts + stereo {
+                let path = room.file + "/" + part + ".mp3"
+                guard let clip = try? file(path), clip.duration > 1,
+                      clip.numberOfChannels == (stereo.contains(part) ? 2 : 1) else {
+                    record("Failed to open " + path)
+                    return
+                }
+            }
+            record(room.name + " all files opened")
             start(room, settings: Mix(id:room.id, bed:room.bed), hasPlus:false)
-            try? await Task.sleep(for:.milliseconds(750))
             guard voice?.isPlaying == true, detail?.isPlaying == true,
                   detail?.numberOfChannels == 2, background?.numberOfChannels == 2,
-                  background?.isPlaying == true, queue.count == 15 else { return }
-            for path in queue {
-                guard let clip = try? file(path), clip.duration > 1 else { return }
+                  background?.isPlaying == true, queue.count == 15,
+                  queue == parts.map({ room.file + "/" + $0 + ".mp3" }) else {
+                record(room.name + " guided failed " + (problem ?? "check audio and queue"))
+                return
             }
             setPaused(true)
-            guard detail?.isPlaying == false else { return }
+            guard detail?.isPlaying == false else { record("Detail did not pause"); return }
             setPaused(false)
-            guard detail?.isPlaying == true else { return }
+            guard detail?.isPlaying == true else { record("Detail did not resume"); return }
+            try? await Task.sleep(for:.milliseconds(750))
+            guard (voice?.currentTime ?? 0) > 0, (background?.currentTime ?? 0) > 0 else {
+                record(room.name + " audio clock stalled")
+                return
+            }
+            record(room.name + " guided audio advanced after resume")
             stop()
             start(room, settings:Mix(id:room.id, bed:room.bed, soundOnly:true), hasPlus:false)
             nextDetail = 0
             tick()
-            guard voice == nil, detail?.isPlaying == true, background?.isPlaying == true else { return }
+            guard voice == nil, detail?.isPlaying == true, background?.isPlaying == true else {
+                record(room.name + " sounds only failed")
+                return
+            }
             stop()
             record(room.name + " stereo ambience, cues, guided and sounds only passed")
         }
-        guard let world = Listen.all.first, let story = Listen.all.first(where: { !$0.isWorld && $0.free }),
+        guard let world = Listen.all.first(where: { $0.id == "moon_bus" }), let story = Listen.all.first(where: { !$0.isWorld && $0.free }),
               let premium = Listen.all.first(where: { !$0.free }) else { return }
         start(premium,settings:Mix(id:premium.id, bed:premium.bed),hasPlus:false)
         guard track == nil else { return }

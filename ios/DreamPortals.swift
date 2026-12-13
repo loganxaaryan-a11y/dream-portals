@@ -6,10 +6,23 @@ private let ink = Color(red: 0.04, green: 0.06, blue: 0.12)
 
 struct Artwork: View {
     let cover: String
+    // The playback clock redraws its parent several times a second.
+    // Share decoded stills between the shelf and the player.
+    private static let images: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.totalCostLimit = 24 * 1024 * 1024
+        return cache
+    }()
+    private var artwork: UIImage? {
+        if let image = Self.images.object(forKey: cover as NSString) { return image }
+        guard let url = Bundle.main.url(forResource: cover, withExtension: "webp", subdirectory: "covers"),
+              let photo = UIImage(contentsOfFile: url.path) else { return nil }
+        Self.images.setObject(photo, forKey:cover as NSString, cost:Int(photo.size.width * photo.size.height * 4))
+        return photo
+    }
     var body: some View {
         GeometryReader { box in
-            if let url = Bundle.main.url(forResource: cover, withExtension: "webp", subdirectory: "covers"),
-               let photo = UIImage(contentsOfFile: url.path) {
+            if let photo = artwork {
                 Image(uiImage: photo).resizable().scaledToFill()
                     .frame(width:box.size.width,height:box.size.height,alignment: .trailing).clipped()
             } else {

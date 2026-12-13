@@ -10,7 +10,7 @@ permissions:
 jobs:
   build:
     runs-on: macos-15
-    timeout-minutes: 15
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,7 +33,16 @@ jobs:
         run: |
           set -euo pipefail
           APP="$RUNNER_TEMP/Build/Debug-iphonesimulator/DreamPortals.app"
-          ID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(device["udid"] for runtime in sorted(d, reverse=True) if "iOS-" in runtime for device in d[runtime] if "iPhone" in device["name"]))')
+          ID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          candidates = [(runtime, d["name"], d["udid"])
+                        for runtime in devices if "iOS-" in runtime
+                        for d in devices[runtime] if "iPhone" in d["name"]]
+          # Prefer the compact simulator on a stable iOS 18 runtime if installed.
+          choice = max(candidates, key=lambda x: ("iOS-18-" in x[0], x[0], x[1] in ("iPhone 16e", "iPhone SE (3rd generation)")))
+          print(choice, file=sys.stderr)
+          print(choice[2])')
           xcrun simctl boot "$ID"
           xcrun simctl bootstatus "$ID" -b
           codesign --force --sign - "$APP"
@@ -41,9 +50,12 @@ jobs:
           BUNDLE=com.saucestudio.dreamportals
           xcrun simctl launch "$ID" "$BUNDLE" -PlaybackCheck
           REPORT="$(xcrun simctl get_app_container "$ID" "$BUNDLE" data)/Documents/playback.txt"
-          for attempt in {1..40}; do
-            if test -f "$REPORT" && grep -q 'Playback check complete' "$REPORT"; then break; fi
-            sleep 2
+          for attempt in {1..100}; do
+            if test -f "$REPORT"; then
+              if grep -q 'Playback check complete' "$REPORT"; then break; fi
+              if grep -Eqi 'failed|stalled|did not' "$REPORT"; then break; fi
+            fi
+            sleep 3
           done
           cat "$REPORT"
           grep -q 'Playback check complete' "$REPORT"
