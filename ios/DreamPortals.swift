@@ -31,6 +31,13 @@ struct DreamPortals: App {
                 .environmentObject(player)
                 .preferredColorScheme(.dark)
                 .tint(gold)
+                .task {
+                    #if DEBUG && targetEnvironment(simulator)
+                    if ProcessInfo.processInfo.arguments.contains("-PlaybackCheck") {
+                        await player.checkPlayback()
+                    }
+                    #endif
+                }
                 .task { await store.watch() }
                 .task { await store.refresh() }
                 .onChange(of:phase) { _, state in

@@ -233,3 +233,60 @@ final class BedsidePlayer: ObservableObject {
         try? session.setActive(false,options:.notifyOthersOnDeactivation)
     }
 }
+
+#if DEBUG && targetEnvironment(simulator)
+extension BedsidePlayer {
+    // Runs only in a debug simulator launched by the build check.
+    func checkPlayback() async {
+        var results: [String] = []
+        let report = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("playback.txt")
+        func record(_ name: String) {
+            results.append(name)
+            try? results.joined(separator: "\n").write(to: report, atomically:true, encoding:.utf8)
+        }
+        record("App launched")
+        guard Listen.all.count == 30, Listen.all.filter({$0.free}).count == 12 else { return }
+        for item in Listen.all {
+            guard let url = Bundle.main.url(forResource:item.cover, withExtension:"webp", subdirectory:"covers"),
+                  UIImage(contentsOfFile:url.path) != nil else { return }
+            let fileName = item.isWorld ? item.file + "/departure_1.mp3" : item.file
+            guard let clip = try? file(fileName), clip.duration > 0 else { return }
+        }
+        record("Decoded covers and opened 30 recordings")
+        guard let world = Listen.all.first, let story = Listen.all.first(where: { !$0.isWorld && $0.free }),
+              let premium = Listen.all.first(where: { !$0.free }) else { return }
+        start(premium,settings:Mix(id:premium.id, bed:premium.bed),hasPlus:false)
+        guard track == nil else { return }
+        record("Locked session denied without entitlement")
+        start(world,settings:Mix(id:world.id,bed:world.bed),hasPlus:false)
+        try? await Task.sleep(for:.seconds(2))
+        guard voice?.isPlaying == true, background?.isPlaying == true, position > 0 else {
+            record(problem ?? "No guided playback")
+            return
+        }
+        setPaused(true)
+        guard background?.isPlaying == false, voice?.isPlaying == false else { return }
+        setPaused(false)
+        try? await Task.sleep(for:.seconds(1))
+        guard voice?.isPlaying == true else { return }
+        remember()
+        guard saved?.id == world.id else { return }
+        forget()
+        stop()
+        record("Guided audio, ambience, pause, resume, saved mix and stop passed")
+        start(story,settings:Mix(id:story.id,bed:"none"),hasPlus:false)
+        try? await Task.sleep(for:.seconds(1))
+        seek(to: 25)
+        guard position > 24 && voice?.isPlaying == true else { return }
+        stop()
+        record("Story seek passed")
+        start(world, settings:Mix(id:world.id,bed:"tide",soundOnly:true),hasPlus:false)
+        guard voice == nil && background?.isPlaying == true else { return }
+        remaining = 1
+        try? await Task.sleep(for:.seconds(2))
+        guard track == nil else { return }
+        record("Ambience timer passed")
+        record("Playback check complete")
+    }
+}
+#endif

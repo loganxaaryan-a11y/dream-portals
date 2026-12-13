@@ -1,0 +1,51 @@
+{
+  "identifier": "3F58BC43",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "0",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_CA",
+    "_storefront": "CAN",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "51989763",
+      "localizations": [],
+      "name": "Dream Portals Plus",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "3.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6884073461",
+          "introductoryOffer": {
+            "internalID": "4019260112",
+            "numberOfPeriods": 1,
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1M"
+          },
+          "localizations": [
+            {
+              "description": "All ten worlds and twenty library sessions with offline playback.",
+              "displayName": "Dream Portals+ Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.saucestudio.dreamportals.plus.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Dream Portals+ Monthly",
+          "subscriptionGroupID": "51989763",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
