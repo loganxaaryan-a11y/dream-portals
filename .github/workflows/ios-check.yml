@@ -1,0 +1,30 @@
+name: Check Dream Portals for iPhone
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-check.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate catalogue and build unsigned simulator app
+        run: |
+          set -euo pipefail
+          plutil -lint ios/Info.plist
+          node tests/web.mjs
+          node tools/catalog.mjs
+          git diff --exit-code ios/catalog.json
+          xcodebuild -project ios/DreamPortals.xcodeproj -target DreamPortals -configuration Debug -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO SYMROOT="$RUNNER_TEMP/Build" build
+          APP="$RUNNER_TEMP/Build/Debug-iphonesimulator/DreamPortals.app"
+          test -f "$APP/audio/moon_bus/departure_1.mp3"
+          test -f "$APP/covers/moon_bus.webp"
+          test -f "$APP/Beds/rain.m4a"
+          test -f "$APP/catalog.json"

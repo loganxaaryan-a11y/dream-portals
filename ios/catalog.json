@@ -1,0 +1,302 @@
+[
+  {
+    "id": "moon_bus",
+    "name": "Bus to the Moon",
+    "subtitle": "Guided journey",
+    "cover": "moon_bus",
+    "file": "audio/moon_bus",
+    "count": 20,
+    "bed": "cabin",
+    "free": true
+  },
+  {
+    "id": "rainforest",
+    "name": "Train to the Rainforest",
+    "subtitle": "Guided journey",
+    "cover": "rainforest",
+    "file": "audio/rainforest",
+    "count": 30,
+    "bed": "rain",
+    "free": true
+  },
+  {
+    "id": "sailboat",
+    "name": "Sailboat on a Quiet Bay",
+    "subtitle": "Guided journey",
+    "cover": "sailboat",
+    "file": "audio/sailboat",
+    "count": 30,
+    "bed": "tide",
+    "free": true
+  },
+  {
+    "id": "desert_caravan",
+    "name": "Desert Star-Dune Pavilion",
+    "subtitle": "Guided journey",
+    "cover": "desert_caravan",
+    "file": "audio/desert_caravan",
+    "count": 30,
+    "bed": "orbit",
+    "free": false
+  },
+  {
+    "id": "airship",
+    "name": "Cloud Airship",
+    "subtitle": "Guided journey",
+    "cover": "airship",
+    "file": "audio/cloud_airship",
+    "count": 30,
+    "bed": "orbit",
+    "free": false
+  },
+  {
+    "id": "lighthouse_watch",
+    "name": "Cliffside Lighthouse Watch-Room",
+    "subtitle": "Guided journey",
+    "cover": "lighthouse_watch",
+    "file": "audio/lighthouse_watch",
+    "count": 30,
+    "bed": "tide",
+    "free": false
+  },
+  {
+    "id": "attic_library",
+    "name": "Attic Rain-Loft Library",
+    "subtitle": "Guided journey",
+    "cover": "attic_library",
+    "file": "audio/attic_library",
+    "count": 30,
+    "bed": "rain",
+    "free": true
+  },
+  {
+    "id": "snowpiercer",
+    "name": "Snowpiercer Observatory",
+    "subtitle": "Guided journey",
+    "cover": "snowpiercer",
+    "file": "audio/snowpiercer",
+    "count": 30,
+    "bed": "cabin",
+    "free": false
+  },
+  {
+    "id": "lantern",
+    "name": "Lantern Canal",
+    "subtitle": "Guided journey",
+    "cover": "lantern",
+    "file": "audio/lantern_canal",
+    "count": 30,
+    "bed": "tide",
+    "free": false
+  },
+  {
+    "id": "nebula_cruiser",
+    "name": "Deep-Space Nebula Cruiser",
+    "subtitle": "Guided journey",
+    "cover": "nebula_cruiser",
+    "file": "audio/nebula_cruiser",
+    "count": 30,
+    "bed": "orbit",
+    "free": false
+  },
+  {
+    "id": "nidra_deep_sleep",
+    "name": "Yoga Nidra for Deep Sleep",
+    "subtitle": "Yoga Nidra · 22 min",
+    "cover": "airship",
+    "file": "audio/library/nidra_deep_sleep.mp3",
+    "count": 0,
+    "bed": "none",
+    "free": true
+  },
+  {
+    "id": "nidra_resilience",
+    "name": "Yoga Nidra for Steady Rest",
+    "subtitle": "Yoga Nidra · 11 min",
+    "cover": "airship",
+    "file": "audio/library/nidra_resilience.mp3",
+    "count": 0,
+    "bed": "none",
+    "free": false
+  },
+  {
+    "id": "nidra_personal_restoration",
+    "name": "Deep Rest Reset",
+    "subtitle": "Yoga Nidra · 31 min",
+    "cover": "airship",
+    "file": "audio/library/nidra_personal_restoration.mp3",
+    "count": 0,
+    "bed": "none",
+    "free": false
+  },
+  {
+    "id": "savasana_winddown",
+    "name": "Savasana — Post-Yoga Rest",
+    "subtitle": "Meditation · 5 min",
+    "cover": "sailboat",
+    "file": "audio/library/savasana_winddown.mp3",
+    "count": 0,
+    "bed": "none",
+    "free": true
+  },
+  {
+    "id": "meditation_body_scan",
+    "name": "Deep Body Scan",
+    "subtitle": "Meditation · 7 min",
+    "cover": "sailboat",
+    "file": "audio/library/meditation_body_scan.mp3",
+    "count": 0,
+    "bed": "none",
+    "free": false
+  },
+  {
+    "id": "meditation_478_anxiety",
+    "name": "4-7-8 Breath & Quiet Mind",
+    "subtitle": "Meditation · 6 min",
+    "cover": "sailboat",
+    "file": "audio/library/meditation_478_anxiety.mp3",
+    "count": 0,
+    "bed": "none",
+    "free": false
+  },
+  {
+    "id": "stoic_evening",
+    "name": "Marcus Aurelius & the Quiet Mind",
+    "subtitle": "Philosophy · 7 min",
+    "cover": "attic_library",
+    "file": "audio/library/stoic_evening.mp3",
+    "count": 0,
+    "bed": "rain",
+    "free": true
+  },
+  {
+    "id": "tao_water",
+    "name": "Water & Stillness — Notes from the Tao",
+    "subtitle": "Philosophy · 7 min",
+    "cover": "sailboat",
+    "file": "audio/library/tao_water.mp3",
+    "count": 0,
+    "bed": "tide",
+    "free": false
+  },
+  {
+    "id": "silk_road_caravans",
+    "name": "Caravans of the Ancient Silk Road",
+    "subtitle": "History · 6 min",
+    "cover": "desert_caravan",
+    "file": "audio/library/silk_road_caravans.mp3",
+    "count": 0,
+    "bed": "orbit",
+    "free": true
+  },
+  {
+    "id": "library_alexandria",
+    "name": "The Lost Scrolls of Alexandria",
+    "subtitle": "History · 5 min",
+    "cover": "attic_library",
+    "file": "audio/library/library_alexandria.mp3",
+    "count": 0,
+    "bed": "rain",
+    "free": false
+  },
+  {
+    "id": "edo_night_watch",
+    "name": "Night Watchmen of Old Edo",
+    "subtitle": "History · 5 min",
+    "cover": "lantern",
+    "file": "audio/library/edo_night_watch.mp3",
+    "count": 0,
+    "bed": "tide",
+    "free": false
+  },
+  {
+    "id": "sleeping_brain",
+    "name": "How the Brain Rests in Sleep",
+    "subtitle": "Psychology · 7 min",
+    "cover": "rainforest",
+    "file": "audio/library/sleeping_brain.mp3",
+    "count": 0,
+    "bed": "rain",
+    "free": true
+  },
+  {
+    "id": "calm_biases",
+    "name": "The Quiet Map of Cognitive Biases",
+    "subtitle": "Psychology · 5 min",
+    "cover": "snowpiercer",
+    "file": "audio/library/calm_biases.mp3",
+    "count": 0,
+    "bed": "cabin",
+    "free": false
+  },
+  {
+    "id": "voyager_interstellar",
+    "name": "Voyager 1 Beyond the Sun",
+    "subtitle": "Cosmology · 6 min",
+    "cover": "nebula_cruiser",
+    "file": "audio/library/voyager_interstellar.mp3",
+    "count": 0,
+    "bed": "orbit",
+    "free": true
+  },
+  {
+    "id": "how_stars_are_born",
+    "name": "Inside a Stellar Nursery",
+    "subtitle": "Cosmology · 4 min",
+    "cover": "nebula_cruiser",
+    "file": "audio/library/how_stars_are_born.mp3",
+    "count": 0,
+    "bed": "orbit",
+    "free": false
+  },
+  {
+    "id": "deep_sea_trenches",
+    "name": "Lanterns of the Midnight Zone",
+    "subtitle": "Nature & Earth · 5 min",
+    "cover": "sailboat",
+    "file": "audio/library/deep_sea_trenches.mp3",
+    "count": 0,
+    "bed": "tide",
+    "free": true
+  },
+  {
+    "id": "secret_trees",
+    "name": "How Old Forests Share the Dark",
+    "subtitle": "Nature & Earth · 5 min",
+    "cover": "rainforest",
+    "file": "audio/library/secret_trees.mp3",
+    "count": 0,
+    "bed": "rain",
+    "free": false
+  },
+  {
+    "id": "bamboo_cutter",
+    "name": "The Bamboo Cutter & the Moon",
+    "subtitle": "Stories & Myth · 8 min",
+    "cover": "lantern",
+    "file": "audio/library/bamboo_cutter.mp3",
+    "count": 0,
+    "bed": "tide",
+    "free": true
+  },
+  {
+    "id": "orpheus_constellations",
+    "name": "The Night Sky of Greek Myth",
+    "subtitle": "Stories & Myth · 4 min",
+    "cover": "desert_caravan",
+    "file": "audio/library/orpheus_constellations.mp3",
+    "count": 0,
+    "bed": "orbit",
+    "free": false
+  },
+  {
+    "id": "starlight_clockmaker",
+    "name": "The Watchmaker of Tidewater Point",
+    "subtitle": "Stories & Myth · 5 min",
+    "cover": "lighthouse_watch",
+    "file": "audio/library/starlight_clockmaker.mp3",
+    "count": 0,
+    "bed": "tide",
+    "free": false
+  }
+]

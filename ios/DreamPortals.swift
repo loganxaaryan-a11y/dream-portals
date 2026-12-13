@@ -1,0 +1,173 @@
+import SwiftUI
+import UIKit
+
+private let gold = Color(red: 0.98, green: 0.86, blue: 0.65)
+private let ink = Color(red: 0.04, green: 0.06, blue: 0.12)
+
+struct Artwork: View {
+    let cover: String
+    var body: some View {
+        GeometryReader { box in
+            if let url = Bundle.main.url(forResource: cover, withExtension: "webp", subdirectory: "covers"),
+               let photo = UIImage(contentsOfFile: url.path) {
+                Image(uiImage: photo).resizable().scaledToFill()
+                    .frame(width:box.size.width,height:box.size.height,alignment: .trailing).clipped()
+            } else {
+                LinearGradient(colors: [ink,.indigo], startPoint: .bottom, endPoint: .top)
+            }
+        }.accessibilityHidden(true)
+    }
+}
+
+@main
+struct DreamPortals: App {
+    @StateObject private var store = Membership()
+    @StateObject private var player = BedsidePlayer()
+    @Environment(\.scenePhase) var phase
+    var body: some Scene {
+        WindowGroup {
+            Shelf()
+                .environmentObject(store)
+                .environmentObject(player)
+                .preferredColorScheme(.dark)
+                .tint(gold)
+                .task { await store.watch() }
+                .task { await store.refresh() }
+                .onChange(of:phase) { _, state in
+                    if state == .active { Task { await store.refresh() } }
+                }
+        }
+    }
+}
+
+struct Shelf: View {
+    @EnvironmentObject var store: Membership
+    @EnvironmentObject var player: BedsidePlayer
+    @State private var showPlus = false
+    @State private var library = false
+    @State private var ambience = false
+
+    private func play(_ item: Listen, saved: Mix? = nil) {
+        guard item.free || store.active else { showPlus = true; return }
+        let settings = saved ?? Mix(id:item.id, bed:item.bed, soundOnly:item.isWorld && ambience)
+        player.start(item, settings:settings, hasPlus:store.active)
+    }
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing:20) {
+                    Picker("Listen",selection:$library) {
+                        Text("Tonight").tag(false)
+                        Text("Library").tag(true)
+                    }.pickerStyle(.segmented)
+                    if let mix = player.saved, let item = Listen.all.first(where: { $0.id == mix.id }) {
+                        HStack {
+                            Button { play(item,saved:mix) } label: {
+                                Label("My mix · "+item.name, systemImage:"play.circle.fill")
+                            }
+                            Spacer()
+                            Button { player.forget() } label: { Image(systemName:"xmark") }
+                                .accessibilityLabel("Remove saved mix")
+                        }
+                    }
+                    if !library {
+                        Toggle("Sounds only",isOn:$ambience).tint(.indigo)
+                    }
+                    if Listen.all.isEmpty { Text("The catalogue is unavailable.") }
+                    LazyVStack(spacing:18) {
+                        ForEach(Listen.all.filter { $0.isWorld != library }) { item in
+                            Button { play(item) } label: {
+                                ZStack(alignment: .bottomLeading) {
+                                    Artwork(cover:item.cover)
+                                    LinearGradient(colors:[.clear,.black.opacity(0.87)], startPoint:.center, endPoint:.bottom)
+                                    HStack {
+                                        VStack(alignment:.leading,spacing:5) {
+                                            Text(item.isWorld && ambience ? "Sounds only" : item.subtitle)
+                                                .font(.subheadline).foregroundStyle(gold)
+                                            Text(item.name).font(.system(.title2,design:.serif))
+                                                .multilineTextAlignment(.leading)
+                                        }
+                                        Spacer()
+                                        Image(systemName:item.free || store.active ? "play.circle.fill" : "lock.fill")
+                                            .font(.title2)
+                                    }.padding()
+                                }
+                                .frame(minHeight:item.isWorld ? 235 : 170)
+                                .foregroundStyle(.white)
+                                .clipShape(RoundedRectangle(cornerRadius:22))
+                            }.buttonStyle(.plain)
+                        }
+                    }
+                }.padding()
+            }
+            .background(ink.ignoresSafeArea())
+            .navigationTitle("Dream Portals")
+            .toolbar {
+                ToolbarItem(placement:.topBarTrailing) { Button("Portals+") { showPlus = true } }
+            }
+            .sheet(isPresented:$showPlus) { PlusSheet() }
+            .fullScreenCover(isPresented:Binding(get:{player.track != nil},set:{ if !$0 { player.stop() } })) {
+                Controls()
+            }
+            .alert("Playback unavailable", isPresented: Binding(get:{player.problem != nil},set:{if !$0 { player.problem=nil }})) {
+                Button("OK") { player.problem=nil }
+            } message: { Text(player.problem ?? "") }
+        }
+    }
+}
+
+struct Controls: View {
+    @EnvironmentObject var player: BedsidePlayer
+    @State private var dim = false
+    @State private var saved = false
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            if dim {
+                Button { dim=false } label: {
+                    Color.black.ignoresSafeArea().contentShape(Rectangle())
+                }.accessibilityLabel("Show controls")
+            } else if let item = player.track {
+                ScrollView {
+                    VStack(spacing:20) {
+                        Artwork(cover:item.cover).frame(height:175).clipShape(RoundedRectangle(cornerRadius:18))
+                        Text(item.name).font(.system(.title,design:.serif))
+                        Text(String(format:"%d:%02d remaining",Int(player.remaining)/60,Int(player.remaining)%60))
+                            .monospacedDigit().foregroundStyle(gold)
+                        HStack(spacing:34) {
+                            Button { dim=true } label: { Image(systemName:"moon") }.accessibilityLabel("Dim screen")
+                            Button { player.setPaused(!player.paused) } label: {
+                                Image(systemName:player.paused ? "play.circle.fill" : "pause.circle.fill").font(.system(size:64))
+                            }.accessibilityLabel(player.paused ? "Resume" : "Pause")
+                            Button { player.stop() } label: { Image(systemName:"stop") }.accessibilityLabel("End")
+                        }.font(.title)
+                        if !item.isWorld && player.duration>0 {
+                            Slider(value:Binding(get:{player.position},set:{player.seek(to:$0)}),in:0...player.duration)
+                                .accessibilityLabel("Story progress")
+                        }
+                        Picker("Sleep timer",selection:$player.mix.minutes) {
+                            ForEach([5,15,30,45,60],id:\.self) { Text("\($0)m").tag($0) }
+                        }.pickerStyle(.segmented).onChange(of:player.mix.minutes) { _,_ in player.changeTimer() }
+                        if !player.mix.soundOnly {
+                            LabeledContent("Voice") { Slider(value:$player.mix.voice, in:0.03...1) }
+                        }
+                        Picker("Background",selection:$player.mix.bed) {
+                            if !item.isWorld { Text("Voice only").tag("none") }
+                            Text("Rain").tag("rain")
+                            Text("Ocean").tag("tide")
+                            Text("Night train").tag("cabin")
+                            Text("Orbit").tag("orbit")
+                        }.pickerStyle(.menu).onChange(of:player.mix.bed) { _,_ in player.changeBed() }
+                        if player.mix.bed != "none" {
+                            LabeledContent("Ambience") { Slider(value:$player.mix.ambience, in:0.02...0.8) }
+                        }
+                        Button(saved ? "Saved to Tonight" : "Save this mix") {
+                            player.remember()
+                            saved = true
+                        }.buttonStyle(.bordered)
+                    }.padding(24)
+                }
+            }
+        }.tint(gold)
+    }
+}

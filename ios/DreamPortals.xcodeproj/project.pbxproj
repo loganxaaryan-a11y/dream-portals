@@ -1,0 +1,238 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		39FA391CDBBEE31E40032F1B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "DreamPortals.swift";
+			sourceTree = "<group>";
+		};
+		F675503F0BD0FBB789AC5683 = {
+			isa = "PBXBuildFile";
+			fileRef = 39FA391CDBBEE31E40032F1B;
+		};
+		E61B185F09DCE985DE9662D7 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Membership.swift";
+			sourceTree = "<group>";
+		};
+		716ECD3152929C27A362C840 = {
+			isa = "PBXBuildFile";
+			fileRef = E61B185F09DCE985DE9662D7;
+		};
+		DB1EC761E443B9269C74A636 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "BedsidePlayer.swift";
+			sourceTree = "<group>";
+		};
+		5DBA3C42A80D0022CDF07353 = {
+			isa = "PBXBuildFile";
+			fileRef = DB1EC761E443B9269C74A636;
+		};
+		814D97370630C8797CEB5256 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder";
+			path = "../audio";
+			sourceTree = "<group>";
+		};
+		76089B989CEECCFD6E343D86 = {
+			isa = "PBXBuildFile";
+			fileRef = 814D97370630C8797CEB5256;
+		};
+		2031ABF81724311DD01DF969 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder";
+			path = "../covers";
+			sourceTree = "<group>";
+		};
+		62A1B6FD1DA287107B45FADF = {
+			isa = "PBXBuildFile";
+			fileRef = 2031ABF81724311DD01DF969;
+		};
+		85A5B1C2DE594CE65DA9B7E1 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder";
+			path = "Beds";
+			sourceTree = "<group>";
+		};
+		98E749D0D172B37D4FA4C9A1 = {
+			isa = "PBXBuildFile";
+			fileRef = 85A5B1C2DE594CE65DA9B7E1;
+		};
+		F2BDFC0ADFC8071502772FD2 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder.assetcatalog";
+			path = "Assets.xcassets";
+			sourceTree = "<group>";
+		};
+		35CA8886CBBE24754049F0D0 = {
+			isa = "PBXBuildFile";
+			fileRef = F2BDFC0ADFC8071502772FD2;
+		};
+		81329E83DE7F4E6C120A590E = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.json";
+			path = "catalog.json";
+			sourceTree = "<group>";
+		};
+		B3A687D40DB0D2CF415C3895 = {
+			isa = "PBXBuildFile";
+			fileRef = 81329E83DE7F4E6C120A590E;
+		};
+		A10B95D16E224D351A86C6C8 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.xml";
+			path = "Info.plist";
+			sourceTree = "<group>";
+		};
+		0FF4FBDE76CAA57E6080AEE4 = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "DreamPortals.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		4F8621D7E83D2F172D07777E = {
+			isa = "PBXGroup";
+			children = (39FA391CDBBEE31E40032F1B, E61B185F09DCE985DE9662D7, DB1EC761E443B9269C74A636, 814D97370630C8797CEB5256, 2031ABF81724311DD01DF969, 85A5B1C2DE594CE65DA9B7E1, F2BDFC0ADFC8071502772FD2, 81329E83DE7F4E6C120A590E, A10B95D16E224D351A86C6C8, A9F73B0DBC114775CAFB7531, );
+			sourceTree = "<group>";
+		};
+		A9F73B0DBC114775CAFB7531 = {
+			isa = "PBXGroup";
+			name = "Products";
+			children = (0FF4FBDE76CAA57E6080AEE4, );
+			sourceTree = "<group>";
+		};
+		9FF487C818D8F6A022621275 = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (F675503F0BD0FBB789AC5683, 716ECD3152929C27A362C840, 5DBA3C42A80D0022CDF07353, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		330D1979CB78215743311A82 = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (76089B989CEECCFD6E343D86, 62A1B6FD1DA287107B45FADF, 98E749D0D172B37D4FA4C9A1, 35CA8886CBBE24754049F0D0, B3A687D40DB0D2CF415C3895, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6091DA54715198D87510F8E1 = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		394F57A36A314471B8F9F906 = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				SDKROOT = "iphoneos";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				SWIFT_VERSION = "5.0";
+				CLANG_ENABLE_MODULES = "YES";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+			};
+			name = "Debug";
+		};
+		7974C0077B3E9050AF66956E = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				SDKROOT = "iphoneos";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				SWIFT_VERSION = "5.0";
+				CLANG_ENABLE_MODULES = "YES";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = "Release";
+		};
+		A6CF2852FC43AC6F8F6B546F = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (394F57A36A314471B8F9F906, 7974C0077B3E9050AF66956E, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		5E4B20833C502BC9CBE654D0 = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				PRODUCT_NAME = "DreamPortals";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.saucestudio.dreamportals";
+				CODE_SIGN_STYLE = "Automatic";
+				TARGETED_DEVICE_FAMILY = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				INFOPLIST_FILE = "Info.plist";
+				CURRENT_PROJECT_VERSION = "1";
+				MARKETING_VERSION = "1.0";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			};
+			name = "Debug";
+		};
+		90B67BF20BA60243A49398DC = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				PRODUCT_NAME = "DreamPortals";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.saucestudio.dreamportals";
+				CODE_SIGN_STYLE = "Automatic";
+				TARGETED_DEVICE_FAMILY = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				INFOPLIST_FILE = "Info.plist";
+				CURRENT_PROJECT_VERSION = "1";
+				MARKETING_VERSION = "1.0";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+			};
+			name = "Release";
+		};
+		C42BD18AC461FAC14DAD5889 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (5E4B20833C502BC9CBE654D0, 90B67BF20BA60243A49398DC, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		92926E0FB1882F733AB0370F = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = C42BD18AC461FAC14DAD5889;
+			buildPhases = (9FF487C818D8F6A022621275, 6091DA54715198D87510F8E1, 330D1979CB78215743311A82, );
+			buildRules = ();
+			dependencies = ();
+			name = "DreamPortals";
+			productName = "DreamPortals";
+			productReference = 0FF4FBDE76CAA57E6080AEE4;
+			productType = "com.apple.product-type.application";
+		};
+		651BB5C75AE5975439EB41F6 = {
+			isa = "PBXProject";
+			attributes = {
+				LastUpgradeCheck = "1600";
+				TargetAttributes = {
+					92926E0FB1882F733AB0370F = {
+						CreatedOnToolsVersion = "16.0";
+					};
+				};
+			};
+			buildConfigurationList = A6CF2852FC43AC6F8F6B546F;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "en";
+			hasScannedForEncodings = 0;
+			knownRegions = ("en", "Base", );
+			mainGroup = 4F8621D7E83D2F172D07777E;
+			productRefGroup = A9F73B0DBC114775CAFB7531;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (92926E0FB1882F733AB0370F, );
+		};
+	};
+	rootObject = 651BB5C75AE5975439EB41F6;
+}
