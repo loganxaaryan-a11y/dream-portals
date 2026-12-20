@@ -24,6 +24,9 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="night.css" />
 </head>
@@ -64,20 +67,30 @@
       <div class="world-head"><h2>Night library</h2><button class="settings-btn">Playback settings</button></div>
       <div class="library-controls">
         <div class="category-bar" id="category-bar" role="group" aria-label="Filter topics"></div>
-        <label class="mix-select-row" for="librarySoundscape">
-          <span class="mix-label">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <path d="M9 18V5l12-2v13" />
-              <circle cx="6" cy="18" r="3" />
-              <circle cx="18" cy="16" r="3" />
+        <div class="library-tools-row">
+          <label class="library-search-wrap" for="library-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
             </svg>
-            Ambient bed
-          </span>
-          <select id="librarySoundscape"></select>
-        </label>
+            <input type="search" id="library-search" placeholder="Search Yoga Nidra, stories, philosophy…" autocomplete="off" aria-label="Search Night library" />
+          </label>
+          <label class="mix-select-row" for="librarySoundscape">
+            <span class="mix-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+              Ambient bed
+            </span>
+            <select id="librarySoundscape"></select>
+          </label>
+        </div>
       </div>
 
       <div class="library-grid" id="library-grid" aria-label="Guided rest and Night Library episodes"></div>
+      <div class="empty-state" id="library-empty" hidden>No sessions match that filter yet. Try clearing your search or choosing another topic.</div>
     </section>
 
     <!-- TAB 2: Sound Portals -->
@@ -100,11 +113,27 @@
         </div>
       </section>
       <div id="smart-pick-slot"></div>
-      <div class="world-head"><h2>Explore worlds</h2>
-      <div class="choice" role="group" aria-label="Journey mode"><button id="narrated" aria-pressed="true">Guided</button><button id="ambient" aria-pressed="false">Sounds only</button></div></div>
+      <div class="world-head">
+        <h2>Explore worlds</h2>
+        <div class="world-head-actions">
+          <button type="button" id="surprise-btn" class="surprise-btn" title="Pick a random available world">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+            <span>Surprise me</span>
+          </button>
+          <div class="choice" role="group" aria-label="Journey mode"><button id="narrated" aria-pressed="true">Guided</button><button id="ambient" aria-pressed="false">Sounds only</button></div>
+        </div>
+      </div>
+      <div class="world-filter-bar" id="world-filters" role="group" aria-label="Filter worlds">
+        <button type="button" class="cat-chip active" data-world-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="cat-chip" data-world-filter="saved" aria-pressed="false">Favorites</button>
+        <button type="button" class="cat-chip" data-world-filter="water" aria-pressed="false">Rain &amp; Water</button>
+        <button type="button" class="cat-chip" data-world-filter="cabins" aria-pressed="false">Cabins &amp; Rails</button>
+        <button type="button" class="cat-chip" data-world-filter="open" aria-pressed="false">Open Sky</button>
+      </div>
       <p id="ambient-note" hidden>Just the soundscape. It plays for 30 minutes unless you choose another timer.</p>
 
       <main class="portal-grid" id="portal-grid" aria-label="Sleep journeys"></main>
+      <div class="empty-state" id="world-empty" hidden>No favorite worlds yet. Tap the star on any world to keep it close for late nights.</div>
     </section>
 
     <!-- TAB 3: Sleep Log & Insights -->
@@ -174,14 +203,19 @@
     <button type="button" id="veil" aria-label="Show playback controls"></button>
 
     <section id="controls" aria-label="Playback controls">
-      <img alt="" id="playing-cover"><div class="session-head">
-        <h2 id="destination"></h2>
+      <div class="playing-art-wrap"><img alt="" id="playing-cover"></div>
+      <div class="session-head">
+        <div class="session-title-row">
+          <h2 id="destination"></h2>
+          <span id="session-clock" class="session-clock" aria-label="Elapsed session time">0:00</span>
+        </div>
         <p id="session-stage" role="status" aria-live="polite"></p>
         <span id="timer-badge" class="timer-badge" hidden></span>
       </div>
 
       <div class="session-actions">
         <button type="button" class="btn-primary" id="pause-btn" aria-pressed="false">Pause</button>
+        <button type="button" class="btn-secondary" id="breath-quick" aria-pressed="false" title="Toggle breathing pacer">Breath</button>
         <button type="button" class="btn-secondary" id="hide">Dim screen</button>
         <button type="button" class="btn-ghost-danger" id="end">End</button>
       </div>

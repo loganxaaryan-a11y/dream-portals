@@ -28,6 +28,7 @@ export class NightVisualEngine {
     this.rgb = [122, 162, 247];
     this.animate = true;
     this.breathMode = 'off'; // 'off' | '4-6' | '4-7-8'
+    this.breathOnly = false;
     this.particles = [];
     this.width = 0;
     this.height = 0;
@@ -38,7 +39,7 @@ export class NightVisualEngine {
     window.addEventListener('resize', this._onResize);
   }
 
-  configure({ sceneId, accent, animate, breathMode }) {
+  configure({ sceneId, accent, animate, breathMode, breathOnly }) {
     const sceneChanged = sceneId && sceneId !== this.sceneId;
     if (sceneId) this.sceneId = sceneId;
     this.canvas.dataset.scene = this.sceneId;
@@ -48,6 +49,7 @@ export class NightVisualEngine {
     }
     if (typeof animate === 'boolean') this.animate = animate;
     if (breathMode) this.breathMode = breathMode;
+    if (typeof breathOnly === 'boolean') this.breathOnly = breathOnly;
 
     if (sceneChanged || !this.particles.length) {
       this._initParticles();
@@ -161,48 +163,50 @@ export class NightVisualEngine {
 
     ctx.clearRect(0, 0, w, h);
 
-    // Subtle OLED ambient base wash (kept intentionally dim for bedtime)
-    const wash = ctx.createRadialGradient(w * 0.62, h * 0.3, 10, w * 0.62, h * 0.3, Math.max(w, h) * 0.65);
-    wash.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.22)`);
-    wash.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, 0.05)`);
-    wash.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    ctx.fillStyle = wash;
-    ctx.fillRect(0, 0, w, h);
+    if (!this.breathOnly) {
+      // Subtle OLED ambient base wash (kept intentionally dim for bedtime)
+      const wash = ctx.createRadialGradient(w * 0.62, h * 0.3, 10, w * 0.62, h * 0.3, Math.max(w, h) * 0.65);
+      wash.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.22)`);
+      wash.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, 0.05)`);
+      wash.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = wash;
+      ctx.fillRect(0, 0, w, h);
 
-    switch (this.sceneId) {
-      case 'midnight_tokyo':
-      case 'norwegian_cabin':
-      case 'underwater_hotel':
-        this._drawWindow(ctx, w, h, t);
-        break;
-      case 'moon_bus':
-      case 'nebula_cruiser':
-        this._drawSpace(ctx, w, h, t, r, g, b, this.sceneId === 'nebula_cruiser');
-        break;
-      case 'rainforest':
-      case 'attic_library':
-        this._drawRain(ctx, w, h, t, r, g, b, this.sceneId === 'attic_library');
-        break;
-      case 'sailboat':
-        this._drawWater(ctx, w, h, t, r, g, b);
-        break;
-      case 'desert_caravan':
-        this._drawDesert(ctx, w, h, t, r, g, b);
-        break;
-      case 'airship':
-        this._drawClouds(ctx, w, h, t, r, g, b);
-        break;
-      case 'lighthouse_watch':
-        this._drawLighthouse(ctx, w, h, t, r, g, b);
-        break;
-      case 'snowpiercer':
-        this._drawSnow(ctx, w, h, t, r, g, b);
-        break;
-      case 'lantern':
-        this._drawLanterns(ctx, w, h, t, r, g, b);
-        break;
-      default:
-        this._drawSpace(ctx, w, h, t, r, g, b, false);
+      switch (this.sceneId) {
+        case 'midnight_tokyo':
+        case 'norwegian_cabin':
+        case 'underwater_hotel':
+          this._drawWindow(ctx, w, h, t);
+          break;
+        case 'moon_bus':
+        case 'nebula_cruiser':
+          this._drawSpace(ctx, w, h, t, r, g, b, this.sceneId === 'nebula_cruiser');
+          break;
+        case 'rainforest':
+        case 'attic_library':
+          this._drawRain(ctx, w, h, t, r, g, b, this.sceneId === 'attic_library');
+          break;
+        case 'sailboat':
+          this._drawWater(ctx, w, h, t, r, g, b);
+          break;
+        case 'desert_caravan':
+          this._drawDesert(ctx, w, h, t, r, g, b);
+          break;
+        case 'airship':
+          this._drawClouds(ctx, w, h, t, r, g, b);
+          break;
+        case 'lighthouse_watch':
+          this._drawLighthouse(ctx, w, h, t, r, g, b);
+          break;
+        case 'snowpiercer':
+          this._drawSnow(ctx, w, h, t, r, g, b);
+          break;
+        case 'lantern':
+          this._drawLanterns(ctx, w, h, t, r, g, b);
+          break;
+        default:
+          this._drawSpace(ctx, w, h, t, r, g, b, false);
+      }
     }
 
     if (this.breathMode !== 'off') {

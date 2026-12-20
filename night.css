@@ -1,7 +1,7 @@
 :root{
  --bg:#090e1d;--surface:#111a30;--surface-elevated:#1e2942;--surface-glass:rgba(14,22,43,.96);
  --accent:#f9daa3;--accent-strong:#ffe8bc;--text-bright:#fcf6ec;--text:#d5dceb;--muted:#afbad2;--faint:#99a8c3;
- --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif
+ --sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif
 }
 body{padding:max(18px,env(safe-area-inset-top)) clamp(18px,4.7vw,74px) max(38px,env(safe-area-inset-bottom))}
 body:has(dialog[open]){overflow:hidden}
@@ -185,4 +185,362 @@ button,select{touch-action:manipulation}
   #board,#timer-open{padding:0 9px;font-size:.83rem}
   #board svg{width:14px}
   #timer-open svg{display:none}
+}
+
+/* Dream Portals v3.1 — Nocturnal Polish & Ergonomics */
+#feature{
+  transition:background-image .45s ease,background-position .5s ease;
+  border:1px solid rgba(255,248,235,.09);
+  box-shadow:0 24px 64px rgba(0,0,0,.45);
+}
+#feature:before{
+  background:linear-gradient(90deg,#040b1fe6 0%,#040b1fb3 34%,transparent 72%),linear-gradient(0deg,#070d2075 0%,transparent 40%);
+}
+#feature h2{
+  font-weight:500;
+  letter-spacing:-.02em;
+  text-shadow:0 4px 28px rgba(3,8,22,.6);
+}
+.masthead h1{
+  font-weight:500;
+  letter-spacing:.01em;
+}
+.world-head-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.surprise-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:44px;
+  padding:0 15px;
+  border-radius:999px;
+  border:1px solid rgba(249,218,163,.24);
+  background:rgba(249,218,163,.07);
+  color:var(--accent);
+  font:500 .875rem var(--sans);
+  cursor:pointer;
+  transition:background-color .2s ease,border-color .2s ease,transform .15s ease;
+}
+.surprise-btn:hover{
+  background:rgba(249,218,163,.15);
+  border-color:rgba(249,218,163,.45);
+  color:var(--accent-strong);
+}
+.surprise-btn:active{transform:scale(.97)}
+
+.world-filter-bar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:-4px 0 22px;
+}
+
+/* World Cards — Framed Illustrated Art + Frosted Top-Left Plus Badge */
+.world-media{
+  position:relative;
+  display:block;
+  width:100%;
+  grid-column:1 / -1;
+  border-radius:18px;
+  overflow:hidden;
+  background:#0d152a;
+  border:1px solid rgba(255,248,235,.07);
+  box-shadow:0 12px 30px rgba(0,0,0,.32);
+}
+.world-media::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,11,26,.22) 0%,transparent 36%,rgba(6,11,26,.34) 100%);
+}
+.world-media img{
+  display:block;
+  width:100%;
+  aspect-ratio:1.75;
+  object-fit:cover;
+  object-position:72% center;
+  border-radius:0;
+  transition:transform .55s cubic-bezier(.22,1,.36,1),filter .35s ease;
+}
+.portal-card:hover .world-media img{
+  transform:scale(1.038);
+  filter:brightness(1.07);
+}
+.portal-row.playing .world-media{
+  border-color:color-mix(in srgb,var(--portal-accent,var(--accent)) 65%,transparent);
+}
+.world-tier-badge{
+  position:absolute;
+  top:12px;
+  left:12px;
+  z-index:2;
+  padding:5px 10px;
+  border-radius:999px;
+  font:600 .68rem/1 var(--sans);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--accent-strong);
+  background:rgba(9,16,38,.74);
+  border:1px solid rgba(249,218,163,.32);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.portal-title{
+  font-weight:500;
+  letter-spacing:-.01em;
+  line-height:1.22;
+}
+.portal-sub{
+  line-height:1.4;
+}
+.world-play{
+  width:40px;
+  height:40px;
+  border:1px solid rgba(255,248,235,.18);
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:rgba(22,31,56,.9);
+  color:var(--text-bright);
+  align-self:center;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .18s ease;
+}
+.world-play svg{
+  width:15px;
+  height:15px;
+  display:block;
+}
+.world-play.is-locked{
+  color:var(--accent);
+  border-color:rgba(249,218,163,.26);
+  background:rgba(249,218,163,.06);
+}
+.portal-card:hover .world-play{
+  border-color:rgba(249,218,163,.5);
+  background:rgba(249,218,163,.16);
+  color:var(--accent-strong);
+  transform:scale(1.05);
+}
+
+/* Night Library — Search + Calm Candlelit Card Hierarchy */
+.library-tools-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(240px,.78fr);
+  gap:12px;
+  align-items:stretch;
+}
+.library-search-wrap{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:46px;
+  padding:0 14px;
+  border-radius:14px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--muted);
+  transition:border-color .2s ease,background-color .2s ease;
+}
+.library-search-wrap:focus-within{
+  border-color:rgba(249,218,163,.42);
+  background:#151f38;
+  color:var(--accent);
+}
+.library-search-wrap input{
+  flex:1;
+  min-width:0;
+  border:0;
+  background:transparent;
+  color:var(--text-bright);
+  font:400 .9375rem var(--sans);
+  outline:none;
+}
+.library-search-wrap input::placeholder{
+  color:var(--faint);
+}
+.episode-card{
+  transition:transform .22s ease,border-color .22s ease,background-color .22s ease;
+}
+.episode-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(249,218,163,.22);
+  background:#141f38;
+}
+.episode-title{
+  font-weight:500;
+  letter-spacing:-.01em;
+}
+.episode-play-btn{
+  background:rgba(249,218,163,.13);
+  border:1px solid rgba(249,218,163,.34);
+  color:var(--accent-strong);
+  box-shadow:none;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s ease;
+}
+.episode-play-btn:hover{
+  background:rgba(249,218,163,.24);
+  border-color:rgba(249,218,163,.58);
+  color:#fff6e3;
+}
+.episode-play-btn.is-locked{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,248,235,.14);
+  color:var(--text);
+}
+.episode-play-btn.is-locked:hover{
+  background:rgba(249,218,163,.1);
+  border-color:rgba(249,218,163,.32);
+  color:var(--accent-strong);
+}
+
+/* OLED Night Playback Modal — Sleep-Safe Controls, Clock & Black-Screen Breathing Pacer */
+#night[data-mode="sleep"][data-breath="on"] #scene{
+  opacity:.78;
+  background:#000;
+}
+#night[data-mode="sleep"] #scene-canvas{
+  background:none!important;
+}
+.playing-art-wrap{
+  position:relative;
+  border-radius:15px;
+  overflow:hidden;
+  border:1px solid rgba(255,248,235,.08);
+  transition:height .25s ease,opacity .25s ease;
+}
+.playing-art-wrap::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(6,10,22,.45) 100%);
+  pointer-events:none;
+}
+#playing-cover{
+  display:block;
+  width:100%;
+  object-fit:cover;
+  object-position:70% 58%;
+  height:clamp(92px,20vh,184px);
+  border-radius:0;
+  transition:height .25s ease;
+}
+#controls:has(#fine[open]) #playing-cover{
+  display:block;
+  height:68px;
+}
+.session-title-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.session-clock{
+  font:500 .8rem/1 var(--sans);
+  font-variant-numeric:tabular-nums;
+  padding:4px 9px;
+  border-radius:999px;
+  background:rgba(255,248,235,.06);
+  border:1px solid rgba(255,248,235,.1);
+  color:var(--muted);
+}
+#controls .session-actions{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  padding:4px;
+  background:rgba(9,14,29,.72);
+  border:1px solid rgba(255,248,235,.08);
+  border-radius:999px;
+}
+#controls .session-actions button{
+  min-height:42px;
+  padding:0 10px;
+  font-size:.875rem;
+  white-space:nowrap;
+}
+#controls #pause-btn{
+  background:rgba(249,218,163,.18);
+  border:1px solid rgba(249,218,163,.42);
+  color:var(--accent-strong);
+  box-shadow:none;
+}
+#controls #pause-btn:hover{
+  background:rgba(249,218,163,.28);
+  border-color:rgba(249,218,163,.62);
+}
+#controls #breath-quick.active{
+  background:rgba(126,196,167,.16);
+  border-color:rgba(126,196,167,.44);
+  color:#bcead6;
+}
+
+/* Elevated Sleep Log Empty State */
+.empty-sleep{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  padding:42px 24px;
+  border-radius:22px;
+  background:linear-gradient(180deg,rgba(17,26,48,.85),rgba(11,17,34,.92));
+  border:1px solid rgba(255,248,235,.09);
+  text-align:center;
+}
+.empty-moon{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--accent);
+  background:rgba(249,218,163,.09);
+  border:1px solid rgba(249,218,163,.22);
+}
+.empty-sleep h3{
+  font:500 1.55rem/1.2 var(--serif);
+  color:var(--text-bright);
+  letter-spacing:-.01em;
+}
+.empty-sleep p{
+  max-width:46ch;
+  color:var(--muted);
+  font-size:.95rem;
+  line-height:1.6;
+}
+.empty-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:6px;
+}
+
+@media(max-width:760px){
+  #feature:before{
+    background:linear-gradient(0deg,#0b152c 0%,#0b152ce8 30%,#0b152cb5 48%,transparent 68%);
+  }
+  .library-tools-row{
+    grid-template-columns:1fr;
+  }
+  .world-filter-bar{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    scrollbar-width:none;
+    padding-bottom:4px;
+    margin-bottom:16px;
+  }
+  .world-filter-bar::-webkit-scrollbar{display:none}
+  .world-filter-bar .cat-chip{flex:none}
+  #controls .session-actions{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    border-radius:18px;
+    padding:6px;
+  }
 }
