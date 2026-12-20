@@ -132,6 +132,7 @@
   {
     "id": "nidra_deep_sleep",
     "name": "Yoga Nidra for Deep Sleep",
+    "category": "Yoga Nidra",
     "subtitle": "Yoga Nidra · 22 min",
     "cover": "airship",
     "file": "audio/library/nidra_deep_sleep.mp3",
@@ -142,6 +143,7 @@
   {
     "id": "nidra_resilience",
     "name": "Yoga Nidra for Steady Rest",
+    "category": "Yoga Nidra",
     "subtitle": "Yoga Nidra · 11 min",
     "cover": "airship",
     "file": "audio/library/nidra_resilience.mp3",
@@ -152,6 +154,7 @@
   {
     "id": "nidra_personal_restoration",
     "name": "Deep Rest Reset",
+    "category": "Yoga Nidra",
     "subtitle": "Yoga Nidra · 31 min",
     "cover": "airship",
     "file": "audio/library/nidra_personal_restoration.mp3",
@@ -162,6 +165,7 @@
   {
     "id": "savasana_winddown",
     "name": "Savasana — Post-Yoga Rest",
+    "category": "Meditation",
     "subtitle": "Meditation · 5 min",
     "cover": "sailboat",
     "file": "audio/library/savasana_winddown.mp3",
@@ -172,6 +176,7 @@
   {
     "id": "meditation_body_scan",
     "name": "Deep Body Scan",
+    "category": "Meditation",
     "subtitle": "Meditation · 7 min",
     "cover": "sailboat",
     "file": "audio/library/meditation_body_scan.mp3",
@@ -182,6 +187,7 @@
   {
     "id": "meditation_478_anxiety",
     "name": "4-7-8 Breath & Quiet Mind",
+    "category": "Meditation",
     "subtitle": "Meditation · 6 min",
     "cover": "sailboat",
     "file": "audio/library/meditation_478_anxiety.mp3",
@@ -192,6 +198,7 @@
   {
     "id": "stoic_evening",
     "name": "Marcus Aurelius & the Quiet Mind",
+    "category": "Philosophy",
     "subtitle": "Philosophy · 7 min",
     "cover": "attic_library",
     "file": "audio/library/stoic_evening.mp3",
@@ -202,6 +209,7 @@
   {
     "id": "tao_water",
     "name": "Water & Stillness — Notes from the Tao",
+    "category": "Philosophy",
     "subtitle": "Philosophy · 7 min",
     "cover": "sailboat",
     "file": "audio/library/tao_water.mp3",
@@ -212,6 +220,7 @@
   {
     "id": "silk_road_caravans",
     "name": "Caravans of the Ancient Silk Road",
+    "category": "History",
     "subtitle": "History · 6 min",
     "cover": "desert_caravan",
     "file": "audio/library/silk_road_caravans.mp3",
@@ -222,6 +231,7 @@
   {
     "id": "library_alexandria",
     "name": "The Lost Scrolls of Alexandria",
+    "category": "History",
     "subtitle": "History · 5 min",
     "cover": "attic_library",
     "file": "audio/library/library_alexandria.mp3",
@@ -232,6 +242,7 @@
   {
     "id": "edo_night_watch",
     "name": "Night Watchmen of Old Edo",
+    "category": "History",
     "subtitle": "History · 5 min",
     "cover": "lantern",
     "file": "audio/library/edo_night_watch.mp3",
@@ -242,6 +253,7 @@
   {
     "id": "sleeping_brain",
     "name": "How the Brain Rests in Sleep",
+    "category": "Psychology",
     "subtitle": "Psychology · 7 min",
     "cover": "rainforest",
     "file": "audio/library/sleeping_brain.mp3",
@@ -252,6 +264,7 @@
   {
     "id": "calm_biases",
     "name": "The Quiet Map of Cognitive Biases",
+    "category": "Psychology",
     "subtitle": "Psychology · 5 min",
     "cover": "snowpiercer",
     "file": "audio/library/calm_biases.mp3",
@@ -262,6 +275,7 @@
   {
     "id": "voyager_interstellar",
     "name": "Voyager 1 Beyond the Sun",
+    "category": "Cosmology",
     "subtitle": "Cosmology · 6 min",
     "cover": "nebula_cruiser",
     "file": "audio/library/voyager_interstellar.mp3",
@@ -272,6 +286,7 @@
   {
     "id": "how_stars_are_born",
     "name": "Inside a Stellar Nursery",
+    "category": "Cosmology",
     "subtitle": "Cosmology · 4 min",
     "cover": "nebula_cruiser",
     "file": "audio/library/how_stars_are_born.mp3",
@@ -282,6 +297,7 @@
   {
     "id": "deep_sea_trenches",
     "name": "Lanterns of the Midnight Zone",
+    "category": "Nature & Earth",
     "subtitle": "Nature & Earth · 5 min",
     "cover": "sailboat",
     "file": "audio/library/deep_sea_trenches.mp3",
@@ -292,6 +308,7 @@
   {
     "id": "secret_trees",
     "name": "How Old Forests Share the Dark",
+    "category": "Nature & Earth",
     "subtitle": "Nature & Earth · 5 min",
     "cover": "rainforest",
     "file": "audio/library/secret_trees.mp3",
@@ -302,6 +319,7 @@
   {
     "id": "bamboo_cutter",
     "name": "The Bamboo Cutter & the Moon",
+    "category": "Stories & Myth",
     "subtitle": "Stories & Myth · 8 min",
     "cover": "lantern",
     "file": "audio/library/bamboo_cutter.mp3",
@@ -312,6 +330,7 @@
   {
     "id": "orpheus_constellations",
     "name": "The Night Sky of Greek Myth",
+    "category": "Stories & Myth",
     "subtitle": "Stories & Myth · 4 min",
     "cover": "desert_caravan",
     "file": "audio/library/orpheus_constellations.mp3",
@@ -322,6 +341,7 @@
   {
     "id": "starlight_clockmaker",
     "name": "The Watchmaker of Tidewater Point",
+    "category": "Stories & Myth",
     "subtitle": "Stories & Myth · 5 min",
     "cover": "lighthouse_watch",
     "file": "audio/library/starlight_clockmaker.mp3",

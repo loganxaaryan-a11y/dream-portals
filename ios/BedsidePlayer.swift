@@ -5,6 +5,7 @@ import SwiftUI
 
 struct Listen: Codable, Identifiable {
     let id, name, subtitle, cover, file, bed: String
+    let category: String?
     let count: Int
     let free: Bool
     var isWorld: Bool { count > 0 }

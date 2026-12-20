@@ -170,8 +170,24 @@ const WORLD_MOODS = {
 let revealTimer = null;
 let wakeLock = null;
 let lastStatus = 'Ready for rest';
-let activeTab = 'library';
-let selectedCategory = 'All';
+let activeTab = 'portals';
+const practices = new Set(['Yoga Nidra', 'Meditation']);
+const shelves = {
+  meditations: {
+    title: 'Meditations',
+    note: 'Settle in with Yoga Nidra, Savasana, a body scan or guided breathing.',
+    category: 'All',
+  },
+  library: {
+    title: 'Stories & Ideas',
+    note: 'Fall asleep to folklore, philosophy and quiet explorations of history, nature and space.',
+    category: 'All',
+  },
+};
+let shelf = shelves.library;
+function belongsToShelf(category) {
+  return practices.has(category) === (shelf === shelves.meditations);
+}
 let selectedWorldFilter = 'all';
 let librarySearchQuery = '';
 let voiceSpeed = 1;
@@ -380,11 +396,25 @@ function switchTab(tabId) {
     btn.setAttribute('aria-selected', active ? 'true' : 'false');
   });
   Object.entries(views).forEach(([key, el]) => {
-    el.hidden = key !== tabId;
+    el.hidden = key !== (shelves[tabId] ? 'library' : tabId);
   });
   renderMix();
   if (tabId === 'sleep') renderSleepInsights();
-  if (tabId === 'library') renderLibraryCards();
+  if (shelves[tabId]) {
+    shelf = shelves[tabId];
+    views.library.setAttribute('aria-labelledby', 'tab-' + tabId);
+    $('#listen-heading').textContent = shelf.title;
+    $('#listen-note').textContent = shelf.note;
+    libraryGrid.setAttribute('aria-label', shelf.title);
+    if (librarySearchInput) {
+      librarySearchInput.placeholder =
+        tabId === 'meditations'
+          ? 'Search Yoga Nidra, Savasana, breathing…'
+          : 'Search stories, philosophy, history, space…';
+    }
+    renderCategories();
+    renderLibraryCards();
+  }
 }
 
 tabBtns.forEach((btn) => {
@@ -667,17 +697,17 @@ function populateSoundscapeSelects() {
 
 function renderCategories() {
   const favs = getFavorites();
-  const favCount = EPISODES.filter((e) => favs.has(`episode:${e.id}`)).length;
-  const cats = ['All', 'Favorites', ...LIBRARY_CATEGORIES.filter((c) => c !== 'All')];
+  const favCount = EPISODES.filter((e) => belongsToShelf(e.category) && favs.has(`episode:${e.id}`)).length;
+  const cats = ['All', 'Favorites', ...LIBRARY_CATEGORIES.filter((c) => c !== 'All' && belongsToShelf(c))];
   const frag = document.createDocumentFragment();
   for (const cat of cats) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `cat-chip${selectedCategory === cat ? ' active' : ''}`;
+    btn.className = `cat-chip${shelf.category === cat ? ' active' : ''}`;
     btn.textContent = cat === 'Favorites' && favCount > 0 ? `Favorites · ${favCount}` : cat;
-    btn.setAttribute('aria-pressed', String(selectedCategory === cat));
+    btn.setAttribute('aria-pressed', String(shelf.category === cat));
     btn.addEventListener('click', () => {
-      selectedCategory = cat;
+      shelf.category = cat;
       renderCategories();
       renderLibraryCards();
     });
@@ -731,12 +761,13 @@ function renderLibraryCards() {
   const progressMap = getAllEpisodeProgress();
   const q = librarySearchQuery.trim().toLowerCase();
   const filtered = EPISODES.filter((e) => {
+    if (!belongsToShelf(e.category)) return false;
     const matchesCat =
-      selectedCategory === 'All'
+      shelf.category === 'All'
         ? true
-        : selectedCategory === 'Favorites'
+        : shelf.category === 'Favorites'
           ? favs.has(`episode:${e.id}`)
-          : e.category === selectedCategory;
+          : e.category === shelf.category;
     if (!matchesCat) return false;
     if (!q) return true;
     return `${e.title} ${e.subtitle} ${e.category}`.toLowerCase().includes(q);
@@ -875,9 +906,9 @@ function renderLibraryCards() {
   if (libraryEmpty) {
     libraryEmpty.hidden = filtered.length > 0;
     libraryEmpty.textContent =
-      selectedCategory === 'Favorites' && !q
-        ? 'No favorite sessions yet. Tap the star on any Yoga Nidra, meditation, or story to save it here.'
-        : 'No sessions match that search. Try clearing the search or choosing another topic.';
+      shelf.category === 'Favorites' && !q
+        ? `No favorites in ${shelf.title} yet. Tap the star on any session to save it here.`
+        : `No sessions in ${shelf.title} match that search. Try clearing the search or choosing another topic.`;
   }
 }
 
@@ -896,10 +927,11 @@ function renderSleepInsights() {
         </svg>
       </span>
       <h3>Your nights, remembered softly</h3>
-      <p>Start any Night Window, Sleep World, Yoga Nidra, or Night Library session tonight. Next time you open Dream Portals, a one-tap morning check-in helps surface what helps you fall asleep fastest.</p>
+      <p>Start any Sleep Portal, Meditation, or Stories &amp; Ideas session tonight. Next time you open Dream Portals, a one-tap morning check-in helps surface what helps you fall asleep fastest.</p>
       <div class="empty-actions">
-        <button type="button" class="btn-secondary" data-jump="portals">Explore worlds</button>
-        <button type="button" class="btn-secondary" data-jump="library">Browse Night library</button>
+        <button type="button" class="btn-secondary" data-jump="portals">Portals</button>
+        <button type="button" class="btn-secondary" data-jump="meditations">Meditations</button>
+        <button type="button" class="btn-secondary" data-jump="library">Stories &amp; Ideas</button>
       </div>
     `;
     empty.querySelectorAll('[data-jump]').forEach((btn) => {
@@ -1486,7 +1518,7 @@ $('#save-mix').onclick = () => {
   };
   try {
     localStorage.setItem(MIX_KEY,JSON.stringify(mix));
-    $('#save-mix').textContent = 'Saved to Tonight';
+    $('#save-mix').textContent = 'Saved to Portals';
     renderMix();
   } catch { $('#save-mix').textContent = 'Storage unavailable'; }
 };
@@ -1529,7 +1561,6 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 // --- Boot ---
 updateMembershipBadge();
 populateSoundscapeSelects();
-renderCategories();
 renderSmartPick();
 renderPortalCards();
 renderCheckIn();
