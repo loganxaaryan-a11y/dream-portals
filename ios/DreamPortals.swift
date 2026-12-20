@@ -64,7 +64,26 @@ struct Shelf: View {
     @EnvironmentObject var store: Membership
     @EnvironmentObject var player: BedsidePlayer
     @State private var showPlus = false
-    @State private var library = false
+    private enum Section: String, CaseIterable {
+        case portals = "Portals"
+        case meditations = "Meditations"
+        case stories = "Stories & Ideas"
+
+        var detail: String {
+            switch self {
+            case .portals: return "Guided sleep journeys or soundscapes on their own."
+            case .meditations: return "Yoga Nidra, Savasana, body scans and guided breathing."
+            case .stories: return "Bedtime stories, philosophy, history, nature and space."
+            }
+        }
+
+        func includes(_ item: Listen) -> Bool {
+            if item.isWorld { return self == .portals }
+            let practice = item.category == "Yoga Nidra" || item.category == "Meditation"
+            return self == (practice ? .meditations : .stories)
+        }
+    }
+    @State private var section = Section.portals
     @State private var ambience = false
 
     private func play(_ item: Listen, saved: Mix? = nil) {
@@ -76,11 +95,14 @@ struct Shelf: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing:20) {
-                    Picker("Listen",selection:$library) {
-                        Text("Tonight").tag(false)
-                        Text("Library").tag(true)
+                    Picker("Listen", selection: $section) {
+                        ForEach(Section.allCases, id: \.self) { option in
+                            Text(option.rawValue).tag(option)
+                        }
                     }.pickerStyle(.segmented)
-                    if let mix = player.saved, let item = Listen.all.first(where: { $0.id == mix.id }) {
+                    Text(section.detail).font(.subheadline).foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    if section == .portals, let mix = player.saved, let item = Listen.all.first(where: { $0.id == mix.id }) {
                         HStack {
                             Button { play(item,saved:mix) } label: {
                                 Label("My mix · "+item.name, systemImage:"play.circle.fill")
@@ -90,11 +112,11 @@ struct Shelf: View {
                                 .accessibilityLabel("Remove saved mix")
                         }
                     }
-                    if !library {
+                    if section == .portals {
                         Toggle("Sounds only",isOn:$ambience).tint(.indigo)
                     }
                     if Listen.all.isEmpty { Text("The catalogue is unavailable.") }
-                    if !library {
+                    if section == .portals {
                         HStack {
                             Text("Night Windows").font(.system(.title2,design:.serif))
                             Spacer()
@@ -102,7 +124,7 @@ struct Shelf: View {
                         }
                     }
                     LazyVStack(spacing:18) {
-                        ForEach(Listen.all.filter { $0.isWorld != library }) { item in
+                        ForEach(Listen.all.filter { section.includes($0) }) { item in
                             if item.id == "moon_bus" {
                                 Text("Explore worlds").font(.system(.title2,design:.serif))
                                     .frame(maxWidth:.infinity,alignment:.leading).padding(.top,8)
@@ -199,7 +221,7 @@ struct Controls: View {
                         if player.mix.bed != "none" {
                             LabeledContent("Ambience") { Slider(value:$player.mix.ambience, in:0.02...0.8) }
                         }
-                        Button(saved ? "Saved to Tonight" : "Save this mix") {
+                        Button(saved ? "Saved to Portals" : "Save this mix") {
                             player.remember()
                             saved = true
                         }.buttonStyle(.bordered)

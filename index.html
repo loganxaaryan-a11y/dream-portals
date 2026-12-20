@@ -50,8 +50,9 @@
         <span id="plus-trigger-label">Portals+</span>
       </button>
 <nav class="tab-bar" role="tablist" aria-label="App sections">
-      <button type="button" class="tab-btn" role="tab" id="tab-portals" aria-selected="false" aria-controls="view-portals" data-tab="portals">Tonight</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-library" aria-selected="false" aria-controls="view-library" data-tab="library">Library</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-portals" aria-selected="false" aria-controls="view-portals" data-tab="portals">Portals</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-meditations" aria-selected="false" aria-controls="view-library" data-tab="meditations">Meditations</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-library" aria-selected="false" aria-controls="view-library" data-tab="library">Stories &amp; Ideas</button>
       <button type="button" class="tab-btn" role="tab" id="tab-sleep" aria-selected="false" aria-controls="view-sleep" data-tab="sleep">Sleep log</button>
     </nav>
     </header>
@@ -59,9 +60,10 @@
     <!-- 1-Tap Next-Morning Sleep Check-In Banner -->
     <section id="checkin-card" class="checkin-card" aria-label="Sleep check-in" hidden></section>
 
-    <!-- TAB 1: Guided Rest, Yoga Nidra & Night Library -->
+    <!-- Meditations and Stories & Ideas -->
     <section id="view-library" role="tabpanel" aria-labelledby="tab-library" hidden>
-      <div class="world-head"><h2>Night library</h2><button class="settings-btn">Playback settings</button></div>
+      <div class="world-head"><h2 id="listen-heading">Stories &amp; Ideas</h2><button class="settings-btn">Playback settings</button></div>
+      <p class="listen-note" id="listen-note"></p>
       <div class="library-controls">
         <div class="category-bar" id="category-bar" role="group" aria-label="Filter topics"></div>
         <label class="mix-select-row" for="librarySoundscape">
@@ -80,7 +82,7 @@
       <div class="library-grid" id="library-grid" aria-label="Guided rest and Night Library episodes"></div>
     </section>
 
-    <!-- TAB 2: Sound Portals -->
+    <!-- Sound Portals -->
     <section id="view-portals" role="tabpanel" aria-labelledby="tab-portals" hidden>
       <section id="feature" aria-labelledby="featured-title">
         <div id="window-picker" role="group" aria-label="Night Windows">
@@ -89,7 +91,7 @@
           <button type="button" data-world="underwater_hotel" aria-pressed="false">Ocean</button>
         </div>
         <div class="feature-copy">
-          <span class="overline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg> Night Windows</span>
+          <span class="overline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg> Sleep journeys</span>
           <h2 id="featured-title" aria-live="polite">Midnight Tokyo</h2>
           <p>Curl up by a rain-streaked window as a ribbon of train lights winds through Tokyo.</p>
           <div class="feature-actions">
@@ -100,14 +102,14 @@
         </div>
       </section>
       <div id="smart-pick-slot"></div>
-      <div class="world-head"><h2>Explore worlds</h2>
+      <div class="world-head"><h2>Soundscapes</h2>
       <div class="choice" role="group" aria-label="Journey mode"><button id="narrated" aria-pressed="true">Guided</button><button id="ambient" aria-pressed="false">Sounds only</button></div></div>
       <p id="ambient-note" hidden>Just the soundscape. It plays for 30 minutes unless you choose another timer.</p>
 
       <main class="portal-grid" id="portal-grid" aria-label="Sleep journeys"></main>
     </section>
 
-    <!-- TAB 3: Sleep Log & Insights -->
+    <!-- Sleep Log & Insights -->
     <section id="view-sleep" role="tabpanel" aria-labelledby="tab-sleep" hidden>
       <div class="world-head"><h2>Sleep log</h2><button class="settings-btn">Playback settings</button></div><div id="sleep-insights-root"></div>
     </section>

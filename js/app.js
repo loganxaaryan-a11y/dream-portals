@@ -146,8 +146,24 @@ const endBtn = $('#end');
 let revealTimer = null;
 let wakeLock = null;
 let lastStatus = 'Ready for rest';
-let activeTab = 'library';
-let selectedCategory = 'All';
+let activeTab = 'portals';
+const practices = new Set(['Yoga Nidra', 'Meditation']);
+const shelves = {
+  meditations: {
+    title: 'Meditations',
+    note: 'Settle in with Yoga Nidra, Savasana, a body scan or guided breathing.',
+    category: 'All',
+  },
+  library: {
+    title: 'Stories & Ideas',
+    note: 'Fall asleep to folklore, philosophy and quiet explorations of history, nature and space.',
+    category: 'All',
+  },
+};
+let shelf = shelves.library;
+function belongsToShelf(category) {
+  return practices.has(category) === (shelf === shelves.meditations);
+}
 let voiceSpeed = 1;
 let libraryManifest = {};
 let isScrubbing = false;
@@ -331,11 +347,19 @@ function switchTab(tabId) {
     btn.setAttribute('aria-selected', active ? 'true' : 'false');
   });
   Object.entries(views).forEach(([key, el]) => {
-    el.hidden = key !== tabId;
+    el.hidden = key !== (shelves[tabId] ? 'library' : tabId);
   });
   renderMix();
   if (tabId === 'sleep') renderSleepInsights();
-  if (tabId === 'library') renderLibraryCards();
+  if (shelves[tabId]) {
+    shelf = shelves[tabId];
+    views.library.setAttribute('aria-labelledby', 'tab-' + tabId);
+    $('#listen-heading').textContent = shelf.title;
+    $('#listen-note').textContent = shelf.note;
+    libraryGrid.setAttribute('aria-label', shelf.title);
+    renderCategories();
+    renderLibraryCards();
+  }
 }
 
 tabBtns.forEach((btn) => {
@@ -611,13 +635,14 @@ function populateSoundscapeSelects() {
 function renderCategories() {
   const frag = document.createDocumentFragment();
   for (const cat of LIBRARY_CATEGORIES) {
+    if (cat !== 'All' && !belongsToShelf(cat)) continue;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `cat-chip${selectedCategory === cat ? ' active' : ''}`;
+    btn.className = `cat-chip${shelf.category === cat ? ' active' : ''}`;
     btn.textContent = cat;
-    btn.setAttribute('aria-pressed',String(selectedCategory === cat));
+    btn.setAttribute('aria-pressed',String(shelf.category === cat));
     btn.addEventListener('click', () => {
-      selectedCategory = cat;
+      shelf.category = cat;
       renderCategories();
       renderLibraryCards();
     });
@@ -670,7 +695,7 @@ function renderLibraryCards() {
   const pro = isPro();
   const progressMap = getAllEpisodeProgress();
   const filtered = EPISODES.filter(
-    (e) => selectedCategory === 'All' || e.category === selectedCategory
+    (e) => belongsToShelf(e.category) && (shelf.category === 'All' || e.category === shelf.category)
   ).sort((a, b) => {
     const af = favs.has(`episode:${a.id}`) ? 1 : 0;
     const bf = favs.has(`episode:${b.id}`) ? 1 : 0;
@@ -1345,7 +1370,7 @@ $('#save-mix').onclick = () => {
   };
   try {
     localStorage.setItem(MIX_KEY,JSON.stringify(mix));
-    $('#save-mix').textContent = 'Saved to Tonight';
+    $('#save-mix').textContent = 'Saved to Portals';
     renderMix();
   } catch { $('#save-mix').textContent = 'Storage unavailable'; }
 };
@@ -1388,7 +1413,6 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 // --- Boot ---
 updateMembershipBadge();
 populateSoundscapeSelects();
-renderCategories();
 renderSmartPick();
 renderPortalCards();
 renderCheckIn();

@@ -186,3 +186,15 @@ button,select{touch-action:manipulation}
   #board svg{width:14px}
   #timer-open svg{display:none}
 }
+
+.listen-note{margin:-6px 0 20px;color:var(--muted);line-height:1.55}
+.tab-btn{white-space:nowrap}
+@media(max-width:1080px){
+  .masthead{grid-template-columns:1fr auto;gap:12px 6px}
+  .plus-trigger{grid-column:2}
+  .tab-bar{grid-column:1/-1;grid-row:2;justify-content:space-evenly;border-bottom:1px solid var(--border);border-radius:0;gap:0}
+  .tab-btn,.tab-btn.active{flex:0 1 auto;padding:0 3px;font-size:clamp(.8rem,3.65vw,1rem)}
+}
+@media(max-width:359px){
+  .tab-bar{display:grid;grid-template-columns:1fr 1fr}
+}
